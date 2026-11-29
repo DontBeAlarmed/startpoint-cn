@@ -1,4 +1,6 @@
 import { incrementPlayerCategoryMissionSync } from "../../data/domains/mission"
+import { getRescueQuestRank } from "../rescue-fragment-content"
+import { QuestCategory } from "../types"
 import {
     addMissionCounterSync,
     getMissionCounterValueSync,
@@ -11,7 +13,7 @@ interface RescueMissionRow {
     missionId: number
     category: 1 | 2 | 3
     rangeKind: 2 | 5
-    rank: number | null
+    ranks: readonly number[]
     eventId: number | null
 }
 
@@ -30,9 +32,12 @@ function rescueMissionRows(): readonly RescueMissionRow[] {
                 if (!Number.isSafeInteger(id)) continue
                 if (String(row[2]) !== "20") continue
                 if (kind === "2" && String(row[11]) !== "(None)" && String(row[11]) !== "") {
-                    rows.push({ missionId: id, category, rangeKind: 2, rank: Number(row[11]), eventId: null })
+                    rows.push({ missionId: id, category, rangeKind: 2, ranks: [Number(row[11])], eventId: null })
                 } else if (kind === "5" && String(row[8]) !== "") {
-                    rows.push({ missionId: id, category, rangeKind: 5, rank: null, eventId: Number(row[8]) })
+                    const rankSelector = String(row[10] ?? "").trim()
+                    const ranks = rankSelector === "" || rankSelector === "(None)"
+                        ? [] : rankSelector.split(",").map(Number)
+                    rows.push({ missionId: id, category, rangeKind: 5, ranks, eventId: Number(row[8]) })
                 }
             }
         }
@@ -67,7 +72,7 @@ export function newbieRescueClearQuery(): MissionCounterQuery {
  * - rescue：不限档总量一条（cond20/称号「累计完成救援」）；
  * - 领主战（cat2）追加按难度档的 questRank 限定计数（常驻 rank1-4 任务）；
  * - newbieRescue：新手房主管线独立维度（cond92）。
- * questRank 取领主战 id 末位（= 原始表 stage 索引列，1-5 档）。
+ * questRank 使用客户端关卡表的显式难度字段。
  */
 export function recordRescueBattleMissionCountersSync(
     playerId: number,
@@ -78,30 +83,25 @@ export function recordRescueBattleMissionCountersSync(
         questId: number
     },
 ): void {
-    if (input.rescue) {
-        addMissionCounterSync(playerId, rescueClearQuery())
-        if (input.questCategory === 2) {
-            const questRank = Math.abs(Math.trunc(input.questId)) % 10
-            if (questRank >= 1 && questRank <= 5) {
-                addMissionCounterSync(playerId, rescueClearQuery(questRank))
-            }
-        }
-    }
     if (input.newbieRescue) {
         addMissionCounterSync(playerId, newbieRescueClearQuery())
     }
-    if (!input.rescue && !input.newbieRescue) return
+    if (!input.rescue) return
 
-    // 直接递增匹配的救援任务行（cat1/cat2/cat3 persisted 生产者）：
-    // 领主战 rank 档（id 末位）与降临 eventId（questId 前 4 位=floor(id/1000)）。
-    const rank = Math.abs(Math.trunc(input.questId)) % 10
-    const adventEventId = Math.floor(Math.trunc(input.questId) / 1000)
+    addMissionCounterSync(playerId, rescueClearQuery())
+    const isBoss = input.questCategory === QuestCategory.BOSS_BATTLE
+    const isAdvent = input.questCategory === QuestCategory.ADVENT_EVENT_SINGLE
+        || input.questCategory === QuestCategory.ADVENT_EVENT_MULTI
+    if (!isBoss && !isAdvent) return
+
+    const rank = getRescueQuestRank(input.questCategory, input.questId)
+    if (isBoss && rank !== null && rank >= 1 && rank <= 5) {
+        addMissionCounterSync(playerId, rescueClearQuery(rank))
+    }
+    const adventEventId = Math.floor(Math.abs(input.questId) / 1000)
     for (const row of rescueMissionRows()) {
-        const matched = row.rangeKind === 2
-            ? (input.questCategory === 2 && row.rank !== null && row.rank === rank)
-            : ((input.questCategory === 7 || input.questCategory === 8)
-                && row.eventId !== null && row.eventId === adventEventId)
-        if (!matched) continue
+        const matchesScope = row.rangeKind === 2 ? isBoss : isAdvent && row.eventId === adventEventId
+        if (!matchesScope || (row.ranks.length > 0 && (rank === null || !row.ranks.includes(rank)))) continue
         incrementPlayerCategoryMissionSync(playerId, row.category, row.missionId, 1)
     }
 }

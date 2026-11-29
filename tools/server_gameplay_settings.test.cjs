@@ -51,7 +51,7 @@ test("initializes the singleton gameplay settings row from the legacy environmen
         {
             id: 1,
             drop_multiplier: 10,
-            multi_rescue_fragment_rewards_enabled: 1,
+            multi_rescue_fragment_rewards_enabled: 0,
             multi_rescue_host_rewards_enabled: 1,
         },
     )
@@ -87,7 +87,7 @@ test("gameplay settings domain and API persist only validated integer multiplier
     const settingsRoutes = require(routePath).default
 
     assert.equal(getServerGameplaySettingsSync().dropMultiplier, 1)
-    assert.equal(getServerGameplaySettingsSync().multiRescueFragmentRewardsEnabled, true)
+    assert.equal(getServerGameplaySettingsSync().multiRescueFragmentRewardsEnabled, false)
     assert.equal(getServerGameplaySettingsSync().multiRescueHostRewardsEnabled, true)
     const updated = updateServerGameplaySettingsSync({
         dropMultiplier: 7,
@@ -206,13 +206,13 @@ test("migrates an existing gameplay settings row with host rewards enabled", t =
         "SELECT multi_rescue_fragment_rewards_enabled, multi_rescue_host_rewards_enabled FROM server_gameplay_settings WHERE id = 1",
     ).get()
     assert.deepEqual(row, {
-        multi_rescue_fragment_rewards_enabled: 1,
+        multi_rescue_fragment_rewards_enabled: 0,
         multi_rescue_host_rewards_enabled: 1,
     })
     const { getServerGameplaySettingsSync } = require(
         path.join(__dirname, "../src/data/domains/server-settings.ts"),
     )
-    assert.equal(getServerGameplaySettingsSync().multiRescueFragmentRewardsEnabled, true)
+    assert.equal(getServerGameplaySettingsSync().multiRescueFragmentRewardsEnabled, false)
     assert.equal(getServerGameplaySettingsSync().multiRescueHostRewardsEnabled, true)
 })
 
@@ -238,7 +238,7 @@ test("rush 700011-700017 compatibility setting defaults on, persists and updates
         rush700011To700017CompatibilityEnabled: false,
     })
     assert.equal(disabled.rush700011To700017CompatibilityEnabled, false)
-    assert.equal(disabled.multiRescueFragmentRewardsEnabled, true)
+    assert.equal(disabled.multiRescueFragmentRewardsEnabled, false)
     assert.match(disabled.updatedAt, /^\d{4}-\d{2}-\d{2}T/)
 
     assert.throws(

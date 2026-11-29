@@ -14,6 +14,7 @@ const {
     buildQuestUnlockCosts,
     convertQuestTree,
     QUEST_AUXILIARY_SOURCES,
+    QUEST_RANK_COLUMNS,
     QUEST_TABLE_SOURCES,
     QUEST_TIME_RANGE_COLUMNS,
 } = require("../src/content/converters/quest")
@@ -67,7 +68,7 @@ test("quest converter closes the 20 authoritative quest tables", () => {
     })
 })
 
-test("all authoritative quest tables publish converter contract v6", () => {
+test("rescue quest tables publish the updated rank-bearing converter contract", () => {
     const questDefinitions = TABLE_SOURCES.filter(definition => (
         definition.converterId === "quest"
         && definition.tableName in QUEST_TABLE_SOURCES
@@ -75,11 +76,16 @@ test("all authoritative quest tables publish converter contract v6", () => {
 
     assert.equal(questDefinitions.length, 20)
     for (const definition of questDefinitions) {
-        // v6 (2026-11-11):soloTimeAttackQuestId 落库(c8d5d69b 加字段漏 bump
-        // → 物化滞后,极时试炼 descriptor 全走 NO_EVENT,真机 D2/D3 根因)
-        assert.equal(definition.converterVersion, 6, definition.tableName)
-        assert.equal(definition.outputShapeVersion, 6, definition.tableName)
+        const expected = QUEST_RANK_COLUMNS[definition.tableName] === undefined ? 6 : 7
+        assert.equal(definition.converterVersion, expected, definition.tableName)
+        assert.equal(definition.outputShapeVersion, expected, definition.tableName)
     }
+})
+
+test("boss quest preserves display rank independently of the stage index or enemy level", () => {
+    const battle = row(123, { 0: 1006003, 1: 3, 2: "废墟魔像", 4: 1, 84: "1", 106: 80, 107: 4, 122: false })
+    const quest = convertQuestTree("boss_battle_quest.json", { 1: { 6: { 3: [battle] } } })[1006003]
+    assert.equal(quest.questRank, 4)
 })
 
 test("quest TimeRange is preserved as inclusive UTC+8 epoch milliseconds", () => {

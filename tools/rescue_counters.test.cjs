@@ -49,23 +49,29 @@ assert.equal(getMissionCounterValueSync(playerId, rescueClearQuery(2)), 1)
 assert.equal(getMissionCounterValueSync(playerId, rescueClearQuery(3)), 0)
 assert.equal(getMissionCounterValueSync(playerId, newbieRescueClearQuery()), 0)
 
-// 领主战 rank2 救援（灼炎超级 1026002）+ 新手救援
+// 1026002 的末位是 2，客户端实际难度是高级（3）。
 recordRescueBattleMissionCountersSync(playerId, { rescue: true, newbieRescue: true, questCategory: 2, questId: 1026002 })
 assert.equal(getMissionCounterValueSync(playerId, rescueClearQuery()), 2, "总救援计数")
-assert.equal(getMissionCounterValueSync(playerId, rescueClearQuery(2)), 2, "rank2 限定计数")
+assert.equal(getMissionCounterValueSync(playerId, rescueClearQuery(2)), 1, "不能误计为中级")
+assert.equal(getMissionCounterValueSync(playerId, rescueClearQuery(3)), 1, "高级限定计数")
 assert.equal(getMissionCounterValueSync(playerId, newbieRescueClearQuery()), 1, "新手救援计数")
+assert.equal(q(1, 64)?.progress, 1, "高级常驻任务")
+assert.equal(q(1, 63)?.progress ?? 0, 0, "中级常驻任务")
 
-// 降临 eventId5 救援（伊劳德雷斯 2020 代 cat7 5003）：推进 eventId5 任务行
+// 降临任务同时核对活动 ID 和可选难度列表。
 recordRescueBattleMissionCountersSync(playerId, { rescue: true, newbieRescue: false, questCategory: 7, questId: 5003 })
-assert.ok((q(2, 120017)?.progress ?? 0) >= 1, "降临 eventId5 每日救援任务必须推进")
-assert.ok((q(3, 1561)?.progress ?? 0) >= 1, "cat3 eventId5 救援任务必须推进")
+assert.equal(q(2, 120017)?.progress, 1, "不限难度的每日救援任务")
+assert.equal(q(3, 1561)?.progress ?? 0, 0, "高级不能推进中级活动任务")
+assert.equal(q(3, 1563)?.progress, 1, "高级可以推进匹配的活动任务")
 
-// 领主战 rank3 救援（伊劳德雷斯超级 1027003）：推进 rank3 任务行，不碰 rank1
-recordRescueBattleMissionCountersSync(playerId, { rescue: true, newbieRescue: false, questCategory: 2, questId: 1027003 })
-assert.ok((q(1, 64)?.progress ?? 0) >= 1, "rank3 领主战救援必须推进 rank3 常驻任务")
-assert.equal(q(1, 62)?.progress ?? 0, 0, "rank3 领主战不得推进 rank1 任务")
+// 1006003 是超级（4）。只有新手救援资格时不会推进难度限定任务。
+recordRescueBattleMissionCountersSync(playerId, { rescue: false, newbieRescue: true, questCategory: 2, questId: 1006003 })
+assert.equal(getMissionCounterValueSync(playerId, newbieRescueClearQuery()), 2)
+assert.equal(q(1, 87)?.progress ?? 0, 0)
+recordRescueBattleMissionCountersSync(playerId, { rescue: true, newbieRescue: false, questCategory: 2, questId: 1006003 })
+assert.equal(q(1, 87)?.progress, 1, "超级常驻任务")
+assert.equal(q(1, 64)?.progress, 1, "超级不能推进高级任务")
 
-// 非救援战斗不计
 recordRescueBattleMissionCountersSync(playerId, { rescue: false, newbieRescue: false, questCategory: 2, questId: 1026003 })
 assert.equal(getMissionCounterValueSync(playerId, rescueClearQuery()), 4, "非救援战斗不得改变救援计数")
 
