@@ -15,6 +15,7 @@ import {
 } from "../converters/special-exchange"
 import {
     QUEST_AUXILIARY_SOURCES,
+    QUEST_RANK_COLUMNS,
     QUEST_TABLE_SOURCES,
     type QuestDerivedTableName,
     type QuestTableName,
@@ -333,16 +334,14 @@ function itemEquipmentDefinition(
 }
 
 function questDefinition(tableName: QuestTableName): TableSourceInput {
+    const version = QUEST_RANK_COLUMNS[tableName] === undefined ? 6 : 7
     return {
         tableName,
         scope: "cdn",
         sourceOrderedMaps: [QUEST_TABLE_SOURCES[tableName].logicalPath],
         converterId: "quest",
-        // v6 (2026-11-11):soloTimeAttackQuestId 解析落库(c8d5d69b 加字段未
-        // bump 版本 → 物化滞后,极时试炼 descriptor 全走 NO_EVENT、结算零发放,
-        // 真机 D2/D3 根因)。版本必须与 converter 输出字段同步推进。
-        converterVersion: 6,
-        outputShapeVersion: 6,
+        converterVersion: version,
+        outputShapeVersion: version,
     }
 }
 

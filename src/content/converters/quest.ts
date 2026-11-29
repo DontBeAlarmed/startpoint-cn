@@ -101,6 +101,15 @@ interface QuestDerivationLayout {
     readonly entryItem: readonly [mode: number, itemId: number, itemCount: number]
 }
 
+// CN quest_rank is the display difficulty. Stage indices and enemy levels can differ.
+export const QUEST_RANK_COLUMNS: Readonly<Partial<Record<QuestTableName, number>>> = Object.freeze({
+    "boss_battle_quest.json": 107,
+    "advent_event_quest.json": 113,
+    "world_story_event_boss_battle_quest.json": 107,
+    "raid_event_quest.json": 97,
+    "hard_multi_event_quest.json": 108,
+})
+
 export const QUEST_TIME_RANGE_COLUMNS: Readonly<Record<
     QuestTableName,
     readonly [availableFrom: number, availableUntil: number]
@@ -776,8 +785,13 @@ export function convertQuestTree(
             : row.fields[0]
         if (!/^[1-9]\d*$/.test(questId)) invalidQuest(tableName, `invalid quest id: ${questId}`)
         if (output[questId] !== undefined) invalidQuest(tableName, `duplicate quest id: ${questId}`)
+        const rankColumn = QUEST_RANK_COLUMNS[tableName]
+        const questRank = rankColumn === undefined
+            ? undefined
+            : optionalInteger(tableName, row.fields[rankColumn], "questRank")
         output[questId] = {
             ...parseQuestTimeRange(gameCalendar, tableName, row.fields),
+            ...(questRank === undefined ? {} : { questRank }),
             ...(layout
                 ? standardQuest(tableName, row, layout)
                 : specialQuest(tableName, row)),
