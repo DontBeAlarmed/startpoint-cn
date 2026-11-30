@@ -65,7 +65,11 @@ export function getCoopBonusCountsSync(
     return out
 }
 
-/** 开战配对增量：单事务批量 +10（钳 1e6）；方向行不存在时静默跳过（无关注边不记账） */
+/** 官方规则：每局每方向 +10；单好友封顶 9990（999 局）。 */
+export const COOP_BONUS_PER_BATTLE = 10
+export const COOP_BONUS_PER_FRIEND_CAP = 9_990
+
+/** 开战配对增量：单事务批量 +10（单好友钳 9990）；方向行不存在时静默跳过（无关注边不记账） */
 export function incrementCoopBonusCountsSync(
     pairs: readonly { readonly followerViewerId: number; readonly followedViewerId: number }[],
 ): void {
@@ -73,13 +77,18 @@ export function incrementCoopBonusCountsSync(
     const database = socialFollowsDatabase()
     const increment = database.prepare(`
     UPDATE social_follows
-    SET coop_bonus_count = MIN(coop_bonus_count + 10, 1000000)
+    SET coop_bonus_count = MIN(coop_bonus_count + ?, ?)
     WHERE follower_viewer_id = ? AND followed_viewer_id = ?
     `)
     const run = database.transaction(() => {
         for (const pair of pairs) {
             if (pair.followerViewerId === pair.followedViewerId) continue
-            increment.run(pair.followerViewerId, pair.followedViewerId)
+            increment.run(
+                COOP_BONUS_PER_BATTLE,
+                COOP_BONUS_PER_FRIEND_CAP,
+                pair.followerViewerId,
+                pair.followedViewerId,
+            )
         }
     })
     run()

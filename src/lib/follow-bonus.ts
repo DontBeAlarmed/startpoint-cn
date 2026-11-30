@@ -1,4 +1,5 @@
 import {
+    COOP_BONUS_PER_FRIEND_CAP,
     getCoopBonusCountsSync,
     incrementCoopBonusCountsSync,
 } from "../data/domains/social-follow"
@@ -9,6 +10,7 @@ import {
  * 语义（v4 冻结规格）：值 = 与该好友的共斗累计奖励分（每局 +10，即
  * "第几把"×10），按方向行独立记账——A 关注 B 就能看到与 B 的计数，
  * 与 B 是否回关无关；取关删行即清零，重关注从 0 起。
+ * 官方上限：单好友 9990（999 局封顶）；一局最多 2 名队友，合计 19980。
  *
  * 客户端消费（1.8.1 反编译）：start 响应 follow_bonus_info 为可选数组，
  * 每条 {viewer_id, follow_bonus_list: Map<viewerId,Float>, total_follow_bonus}；
@@ -24,7 +26,8 @@ import {
  * 上一把的值，纯显示层滞后且自愈。
  */
 
-const FOLLOW_BONUS_VALUE_CAP = 1_000_000
+/** 合计上限 = 单好友上限 × 同房最多 2 名队友。 */
+const FOLLOW_BONUS_TOTAL_CAP = COOP_BONUS_PER_FRIEND_CAP * 2
 
 export interface FollowBonusInfo {
     /** 本条记录归属的查看者 viewer id（客户端按自身 id 取条目） */
@@ -52,7 +55,7 @@ export function buildFollowBonusInfo(
         for (const mateId of mateViewerIds) {
             const count = counts[mateId]
             if (count === undefined) continue // 无关注边：不显示、不计数
-            const value = Math.min(count, FOLLOW_BONUS_VALUE_CAP)
+            const value = Math.min(count, COOP_BONUS_PER_FRIEND_CAP)
             list[String(mateId)] = value
             total += value
         }
@@ -60,7 +63,7 @@ export function buildFollowBonusInfo(
         return {
             viewerId,
             followBonusList: list,
-            totalFollowBonus: Math.min(total, FOLLOW_BONUS_VALUE_CAP),
+            totalFollowBonus: Math.min(total, FOLLOW_BONUS_TOTAL_CAP),
         }
     } catch (error) {
         console.warn("[FOLLOW_BONUS] build failed (field omitted)", error)

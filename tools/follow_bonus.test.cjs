@@ -4,7 +4,7 @@
 // - 方向行内嵌计数：A→B 单向计数、单向显示；互关各自独立
 // - 开战增量：StartBattle 配对 +10（单事务、每方向一行）
 // - 取关清零：删行即清（无独立钩子）；重关注从 0 起
-// - 上限双钳：计数与合计 1e6
+// - 官方上限：单好友 9990（999 局）、合计 9990×2 = 19980
 // - 无关注边：字段省略（build 返回 null）
 
 const assert = require("node:assert/strict")
@@ -113,13 +113,23 @@ async function edge(follower, followed, count = 0) {
     assert.equal(forA.followBonusList[String(B)], 0, "重关注未开战显示 0")
 }
 
-// ---- 上限双钳：计数 1e6 → 增量封顶；显示值与合计各自钳 1e6 ----
+// ---- 官方上限：单好友 9990（999 局），合计 9990×2 = 19980 ----
 {
-    await edge(A, B, 1_000_000)
+    db.prepare("DELETE FROM social_follows").run()
+    await edge(A, B, 9_980)
     incrementFollowBonusForBattle([A, B])
-    assert.equal(getCoopBonusCountsSync(A, [B])[B], 1_000_000, "计数钳 1e6")
+    assert.equal(getCoopBonusCountsSync(A, [B])[B], 9_990, "9980 +10 恰好封顶 9990")
+    incrementFollowBonusForBattle([A, B])
+    assert.equal(getCoopBonusCountsSync(A, [B])[B], 9_990, "封顶后不再增长")
     const forA = buildFollowBonusInfo(A, [B])
-    assert.equal(forA.followBonusList[String(B)], 1_000_000, "显示值钳 1e6")
+    assert.equal(forA.followBonusList[String(B)], 9_990, "显示值钳 9990")
+    assert.equal(forA.totalFollowBonus, 9_990)
+
+    await edge(A, C, 9_990)
+    const both = buildFollowBonusInfo(A, [B, C])
+    assert.equal(both.followBonusList[String(B)], 9_990)
+    assert.equal(both.followBonusList[String(C)], 9_990)
+    assert.equal(both.totalFollowBonus, 19_980, "双队友满额合计 19980")
 }
 
 // ---- 双队友聚合 + 自边保护 ----
