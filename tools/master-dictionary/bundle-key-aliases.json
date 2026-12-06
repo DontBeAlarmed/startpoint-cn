@@ -12,7 +12,8 @@
     "rankPointReward": "battle_reward_rp",
     "characterExpReward": "battle_reward_exp",
     "manaReward": "battle_reward_mana",
-    "poolExpReward": "battle_reward_pool_exp"
+    "poolExpReward": "battle_reward_pool_exp",
+    "questRank": "battle_quest_rank"
   },
   "config": {
     "support_url": "__server-only__"
@@ -121,7 +122,11 @@
     "sPlusRewardId": "__cross-table__",
     "sRankTime": "__cross-table__",
     "aRankTime": "__cross-table__",
-    "bRankTime": "__cross-table__"
+    "bRankTime": "__cross-table__",
+    "questRank": "battle_quest_rank"
+  },
+  "world_story_event_boss_battle_quest": {
+    "questRank": "battle_quest_rank"
   },
   "item": {
     "commonRewardCounts": "__server-derived__",
