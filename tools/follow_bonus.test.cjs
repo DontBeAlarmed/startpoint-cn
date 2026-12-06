@@ -5,6 +5,7 @@
 // - 开战增量：StartBattle 配对 +10（单事务、每方向一行）
 // - 取关清零：删行即清（无独立钩子）；重关注从 0 起
 // - 官方上限：单好友 9990（999 局）、合计 9990×2 = 19980
+// - 上限可配置：FOLLOW_BONUS_VALUE_CAP（默认 9990；非法值启动失败）
 // - 无关注边：字段省略（build 返回 null）
 
 const assert = require("node:assert/strict")
@@ -130,6 +131,53 @@ async function edge(follower, followed, count = 0) {
     assert.equal(both.followBonusList[String(B)], 9_990)
     assert.equal(both.followBonusList[String(C)], 9_990)
     assert.equal(both.totalFollowBonus, 19_980, "双队友满额合计 19980")
+}
+
+// ---- 上限可配置：FOLLOW_BONUS_VALUE_CAP（正整数，启动时读取；默认官服 9990）----
+{
+    const socialFollowPath = require.resolve("../src/data/domains/social-follow")
+    const followBonusPath = require.resolve("../src/lib/follow-bonus")
+    delete require.cache[socialFollowPath]
+    delete require.cache[followBonusPath]
+    process.env.FOLLOW_BONUS_VALUE_CAP = "250"
+    try {
+        const configured = require(socialFollowPath)
+        const { buildFollowBonusInfo: buildConfigured } = require(followBonusPath)
+        assert.equal(configured.COOP_BONUS_PER_FRIEND_CAP, 250)
+
+        // 余额钳到配置值（240 + 10 = 250）；越过上限的存量只在下发时钳；
+        // 合计上限随之为配置值 × 2
+        db.prepare("DELETE FROM social_follows").run()
+        await edge(A, B, 240)
+        await edge(A, C, 300)
+        configured.incrementCoopBonusCountsSync([{ followerViewerId: A, followedViewerId: B }])
+        assert.equal(getCoopBonusCountsSync(A, [B])[B], 250, "计数钳到配置的上限")
+        const forA = buildConfigured(A, [B, C])
+        assert.deepEqual(
+            forA.followBonusList,
+            { [String(B)]: 250, [String(C)]: 250 },
+            "下发值钳到配置的上限",
+        )
+        assert.equal(forA.totalFollowBonus, 500, "合计上限随之为配置值 × 2")
+
+        // 非法值：模块加载即抛错（启动期暴露），不静默回落默认
+        for (const invalid of ["0", "abc", "1.5", "-1", ""]) {
+            delete require.cache[socialFollowPath]
+            process.env.FOLLOW_BONUS_VALUE_CAP = invalid
+            assert.throws(
+                () => require(socialFollowPath),
+                /FOLLOW_BONUS_VALUE_CAP must be a positive integer/,
+                `FOLLOW_BONUS_VALUE_CAP=${JSON.stringify(invalid)} 应被拒绝`,
+            )
+        }
+    } finally {
+        delete process.env.FOLLOW_BONUS_VALUE_CAP
+        // 恢复默认上限的模块实例，后续场景不受影响
+        delete require.cache[socialFollowPath]
+        delete require.cache[followBonusPath]
+        require(socialFollowPath)
+        require(followBonusPath)
+    }
 }
 
 // ---- 双队友聚合 + 自边保护 ----

@@ -65,11 +65,24 @@ export function getCoopBonusCountsSync(
     return out
 }
 
-/** 官方规则：每局每方向 +10；单好友封顶 9990（999 局）。 */
+/** 官方规则：每局每方向 +10。 */
 export const COOP_BONUS_PER_BATTLE = 10
-export const COOP_BONUS_PER_FRIEND_CAP = 9_990
 
-/** 开战配对增量：单事务批量 +10（单好友钳 9990）；方向行不存在时静默跳过（无关注边不记账） */
+/**
+ * 单好友封顶：官服 9990（999 局）。每条关注方向的余额上限，也是下发值的
+ * 单好友上限。环境变量 FOLLOW_BONUS_VALUE_CAP 可覆盖（正整数，模块加载时
+ * 读取——非法值让启动失败，改动需重启）；合计上限随之取单好友上限 × 2。
+ */
+export const COOP_BONUS_PER_FRIEND_CAP = (() => {
+    const configured = process.env.FOLLOW_BONUS_VALUE_CAP
+    if (configured === undefined) return 9_990
+    if (!/^\d+$/.test(configured) || !Number.isSafeInteger(Number(configured)) || Number(configured) < 1) {
+        throw new Error("FOLLOW_BONUS_VALUE_CAP must be a positive integer")
+    }
+    return Number(configured)
+})()
+
+/** 开战配对增量：单事务批量 +10（单好友钳 COOP_BONUS_PER_FRIEND_CAP）；方向行不存在时静默跳过（无关注边不记账） */
 export function incrementCoopBonusCountsSync(
     pairs: readonly { readonly followerViewerId: number; readonly followedViewerId: number }[],
 ): void {
