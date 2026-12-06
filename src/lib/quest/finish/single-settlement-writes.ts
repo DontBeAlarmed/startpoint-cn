@@ -269,6 +269,7 @@ export function executeSingleSettlementWrites(
             : null,
         grantRewards: grantDirectRewards,
         standardRewardGrant,
+        questAccomplished,
         questProgress,
     })
     responseState.observeItems(carnivalRewardResult?.item_list)

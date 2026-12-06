@@ -88,6 +88,12 @@ export interface SingleBuiltInEventSettlementInput {
      * → 零发放/无弹窗/TRY AGAIN）。
      */
     readonly questProgress: PlayerQuestProgress | null
+    /**
+     * 编排器判定的通关结果。无限演武以打满计时结算，客户端此时上报
+     * is_accomplished=false，通关由首档分数线决定（编排器覆盖）——事件结算
+     * 不得回读 body.is_accomplished（Issue #33：重构后进度与档位奖励被跳过）。
+     */
+    readonly questAccomplished: boolean
 }
 
 export function settleSingleBuiltInEvent(
@@ -97,7 +103,7 @@ export function settleSingleBuiltInEvent(
     const playerId = input.playerId
     const questCategory = body.category
     const questId = body.quest_id
-    const questAccomplished = body.is_accomplished
+    const questAccomplished = input.questAccomplished
     const clearTime = body.elapsed_time_ms
     const party = body.statistics.party
 

@@ -153,7 +153,11 @@ export function settleSingleBattleQuest({
             console.error(`[SCORE_ATTACK] invalid configuration: ${(error as Error).message}`)
             return failure(500, "Internal Server Error", "Score attack reward configuration is missing.")
         }
+        // 无限演武以打满计时结算，客户端此时上报 is_accomplished=false：通关以首档
+        // 分数线为准，事件结算与任务战斗事实都跟随这一判定（Issue #33——此前任务
+        // 战斗事实仍取客户端的 false，每日任务「通关任意一个关卡」不增长）。
         questAccomplished = body.score >= scoreAttackBorderTiers[0].score
+        battleFactsAccomplished = questAccomplished
     }
     let transactionResult: {
         settlement: SingleSettlementWritesResult

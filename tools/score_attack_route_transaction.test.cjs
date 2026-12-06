@@ -103,6 +103,7 @@ function playerRow() {
         boostPoint: 0,
         bossBoostPoint: 0,
         freeVmoney: 0,
+        paidMana: 0,
         maxComboAchieved: 0,
         stamina: 100,
         staminaHealTime: new Date(0),
@@ -129,6 +130,8 @@ function updatePlayer(data) {
 
 let writeAttempts = 0
 let failActiveDeleteAfterWrite = false
+// 每次任务战斗事实记录拿到的通关判定（断言编排器判定是否传到位）
+const missionFactsAccomplished = []
 const rewardCampaignCalls = []
 let scoreRewardOptions = null
 const rewardCampaignLogic = require("../src/lib/reward-campaign")
@@ -367,8 +370,9 @@ stubModule("../src/lib/mission/battle-facts", {
         8,
         10,
     ],
-    recordMissionBattleFacts() {
+    recordMissionBattleFacts(ctx) {
         writeAttempts++
+        missionFactsAccomplished.push(ctx.questAccomplished)
         db.prepare("UPDATE mission_state SET clear_count = clear_count + 1 WHERE player_id = 17").run()
         return { awakeMissionIds: [] }
     },
@@ -682,6 +686,54 @@ async function main() {
     assert.deepEqual(scoreRewardOptions.rewardCampaignRates, { item: 2, exp: 2, mana: 2 })
     assert.equal(scoreRecordCalls, 1)
 
+    // 无限演武以打满计时结算，客户端此时上报 is_accomplished=false：通关由首档
+    // 分数线判定，进度行、档位奖励与任务战斗事实都不得因此被跳过（Issue #33）。
+    activeQuests[17] = {
+        questId: 1102,
+        category: 27,
+        useBossBoostPoint: false,
+        useBoostPoint: false,
+        isAutoStartMode: false,
+        isMulti: false,
+        playId: "score-timeout-play",
+        continueCount: 0,
+    }
+    db.prepare(`
+        INSERT INTO players_active_quests (player_id, play_id, quest_id, category)
+        VALUES (?, ?, ?, ?)
+    `).run(17, "score-timeout-play", 1102, 27)
+    const itemCount = itemId => db.prepare(
+        "SELECT count FROM item_state WHERE player_id = 17 AND item_id = ?",
+    ).get(itemId)?.count ?? 0
+    const beforeTimeOut = {
+        progressRows: db.prepare("SELECT COUNT(*) AS count FROM quest_progress").get().count,
+        item40501: itemCount(40501),
+        item40502: itemCount(40502),
+        facts: missionFactsAccomplished.length,
+    }
+    const timedOut = await finish(fastify, { is_accomplished: false })
+    assert.equal(timedOut.statusCode, 200, timedOut.body)
+    assert.equal(
+        db.prepare("SELECT COUNT(*) AS count FROM quest_progress").get().count,
+        beforeTimeOut.progressRows + 1,
+    )
+    assert.deepEqual(
+        db.prepare(
+            "SELECT player_id, category, quest_id, high_score, clear_rank FROM quest_progress WHERE quest_id = 1102",
+        ).get(),
+        { player_id: 17, category: 27, quest_id: 1102, high_score: 1_500_000, clear_rank: 5 },
+    )
+    assert.equal(itemCount(40501), beforeTimeOut.item40501 + 1)
+    assert.equal(itemCount(40502), beforeTimeOut.item40502 + 12)
+    assert.deepEqual(db.prepare("SELECT play_id, score FROM score_history WHERE play_id = ?").get("score-timeout-play"), {
+        play_id: "score-timeout-play",
+        score: 1_500_000,
+    })
+    assert.equal(missionFactsAccomplished.length, beforeTimeOut.facts + 1)
+    assert.equal(missionFactsAccomplished.at(-1), true, "任务战斗事实应按分数线判定为通关")
+    assert.equal(db.prepare("SELECT COUNT(*) AS count FROM players_active_quests").get().count, 0)
+    assert.equal(activeQuests[17], undefined)
+
     activeQuests[17] = {
         questId: 1101,
         category: 1,
@@ -718,7 +770,7 @@ async function main() {
     )
     assert.equal(db.prepare("SELECT COUNT(*) AS count FROM players_active_quests").get().count, 1)
     assert.ok(activeQuests[17])
-    assert.equal(scoreRecordCalls, 1)
+    assert.equal(scoreRecordCalls, 2)
 
     activeQuests[17] = {
         questId: 1101,
