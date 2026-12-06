@@ -814,7 +814,7 @@
       "name": "battle_quest_rank",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 0,

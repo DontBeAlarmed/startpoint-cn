@@ -227,7 +227,7 @@
       "name": "selectable_episode_node_counts",
       "as3Type": "Array",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 0,
@@ -376,7 +376,7 @@
       "name": "first_time_clear_reward_id",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 17,
         "noneOrEmpty": 0,

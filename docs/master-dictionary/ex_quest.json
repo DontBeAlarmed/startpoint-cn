@@ -375,7 +375,7 @@
       "name": "first_time_clear_reward_id",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,

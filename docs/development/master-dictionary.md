@@ -28,7 +28,7 @@
 
 ## 3. 状态体系（每列必居其一）
 
-- `server-used`：服务端 bundle 携带该字段（按 camelCase/snake 键名匹配）
+- `server-used`：服务端 bundle 携带该字段（按 camelCase/snake 键名，或 `bundle-key-aliases.json` 登记的别名匹配）
 - `client-only`：客户端消费、服务端当前不携带——**激活场景的候选清单**
 - `always-empty`：CN 1.4.54 全表 (None)/空（如 boss 表 viewable_need_quest_2——本版本未启用第二前置）
 - `unknown-semantics`：超出客户端读取上界（param1 最大索引）的尾巴列——客户端也不解析
@@ -40,7 +40,7 @@ bundle 键名分类标记（`bundle-key-aliases.json`）：`__server-derived__`�
 
 1. **查字典**：`docs/master-dictionary/<table>.json` 找目标列（名称/列号/解析规则/抽样值域）；
 2. **扩转换器**：在 `src/content/converters/` 增加该列的读取与产出（列号以字典为权威，不再手数下标）；
-3. **翻状态**：重跑 `node tools/master-dictionary/generate.cjs`，该列自动从 client-only 变 server-used；注册表计数与守卫随提交更新。
+3. **翻状态**：重跑 `node tools/master-dictionary/generate.cjs`，该列自动从 client-only 变 server-used；服务端若以别名携带该列，先把别名登记进 `bundle-key-aliases.json`；注册表计数与守卫随提交更新。
 
 实证案例：R-G04 领主战参加门即第一次完整走通（查 viewable 列 → 派生 join-gate 表 → 状态翻转）。
 
@@ -63,4 +63,6 @@ apk/com.leiting.wf.apk
 - 5 表未入清单（合法 unresolved）：gacha_odds 族 4 张是**动态路径模板**（`master/gacha_odds/{oddsId}.orderedmap`，服务端已有专门的动态源定义）、scenario_command 走独立加载器；
 - 字典记录的是**客户端如何解析**（列名/类型/规则）；"这列业务上什么意思"仍需结合消费点代码——抽样统计（distinct/int 范围/(None) 占比）是辅助线索；
 - wf-assets-cn 视图版本 1.4.54；内容版本升级后重跑生成器即可刷新抽样与 always-empty 判定；
-- 补全版源码存在少量 §§ 未还原片段，涉及表标 `unparsed-fragment`。
+- 补全版源码存在少量 §§ 未还原片段，涉及表标 `unparsed-fragment`；
+- 生成器输入按相对路径定位（`../wf-cn-client-as3-20261014`、`../wf-assets-cn/orderedmap`），只有主检出布局下可得：CI 与 `.worktrees/` 下幂等守卫显式跳过，重跑字典与该守卫须在主检出布局执行；
+- 完备性审计目前只覆盖 12 张表（其中 8 张登记了键名别名）；其余有服务端内置资产的表尚未登记键名映射，新增或丢弃服务端字段不会被审计发现。

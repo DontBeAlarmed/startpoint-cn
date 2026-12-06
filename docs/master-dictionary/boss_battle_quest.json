@@ -383,7 +383,7 @@
       "name": "first_time_clear_reward_id",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 0,
@@ -630,7 +630,7 @@
       "name": "battle_score_reward_group_id",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 204,
         "noneOrEmpty": 0,
@@ -643,7 +643,7 @@
       "name": "battle_reward_rp",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 23,
         "noneOrEmpty": 0,
@@ -656,7 +656,7 @@
       "name": "battle_reward_pool_exp",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 20,
         "noneOrEmpty": 0,
@@ -669,7 +669,7 @@
       "name": "battle_reward_mana",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 20,
         "noneOrEmpty": 0,
@@ -682,7 +682,7 @@
       "name": "battle_reward_exp",
       "as3Type": "int",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 20,
         "noneOrEmpty": 0,
@@ -695,7 +695,7 @@
       "name": "battle_recommended_element",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 0,
@@ -708,7 +708,7 @@
       "name": "battle_rank_ss_time",
       "as3Type": "Number",
       "parseRule": "float",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 14,
         "noneOrEmpty": 0,
@@ -721,7 +721,7 @@
       "name": "battle_rank_ss_reward_id",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 0,
@@ -747,7 +747,7 @@
       "name": "battle_rank_s_time",
       "as3Type": "Number",
       "parseRule": "float",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 36,
         "noneOrEmpty": 0,
@@ -786,7 +786,7 @@
       "name": "battle_rank_b_time",
       "as3Type": "Number",
       "parseRule": "float",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 36,
         "noneOrEmpty": 0,
@@ -812,7 +812,7 @@
       "name": "battle_rank_a_time",
       "as3Type": "Number",
       "parseRule": "float",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 36,
         "noneOrEmpty": 0,
@@ -838,7 +838,7 @@
       "name": "battle_quest_rank",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 0,
