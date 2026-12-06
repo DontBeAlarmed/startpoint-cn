@@ -26,7 +26,6 @@ const unusedRouteDependencies = [
     "../src/data/domains/degree",
     "../src/data/domains/equipment",
     "../src/data/domains/item",
-    "../src/data/domains/player",
     "../src/data/domains/quest",
     "../src/data/domains/quest_active",
     "../src/data/domains/rushEvent",
@@ -49,7 +48,6 @@ const unusedRouteDependencies = [
     "../src/lib/quest/finish/score-attack-handler",
     "../src/lib/quest/start-entry",
     "../src/lib/rush",
-    "../src/lib/stamina",
     "../src/lib/stamina-cost",
     "../src/lib/types",
     "../src/routes/api/rushEvent",
@@ -73,9 +71,27 @@ stubModule("../src/data/domains/quest_active", {
 })
 stubModule("../src/utils", {
     generateDataHeaders: () => ({ servertime: "2026-07-20T00:00:00.000Z" }),
+    realToVirtual: (date) => date.getTime(),
 })
 
 const abortCalls = []
+// R-07（abort 投影）：路由在 abort 事务之后重读玩家行——记录读取时已发生的事务数
+const playerReads = []
+const abortPlayer = {
+    stamina: 55,
+    staminaHealTime: new Date(Date.UTC(2026, 6, 20)),
+    freeMana: 30,
+    freeVmoney: 40,
+}
+stubModule("../src/data/domains/player", {
+    getPlayerSync(playerId) {
+        playerReads.push([playerId, abortCalls.length])
+        return abortPlayer
+    },
+})
+stubModule("../src/lib/stamina", {
+    computeRealTimeStamina: player => player.stamina,
+})
 let nextAbortResult = {
     cancelled: false,
     activeQuest: null,
@@ -126,15 +142,23 @@ async function main() {
         },
     })
 
-    assert.equal(response.statusCode, 200)
+    assert.equal(response.statusCode, 200, response.body)
     assert.match(response.headers["content-type"], /^application\/x-msgpack/)
     const decoded = unpack(Buffer.from(response.body, "base64"))
     assert.deepEqual(decoded.data.item_list, {})
+    assert.deepEqual(decoded.data.user_info, {
+        stamina: 55,
+        stamina_heal_time: Date.UTC(2026, 6, 20),
+        free_mana: 30,
+        free_vmoney: 40,
+    })
     assert.deepEqual(abortCalls, [[7, {
         playId: "old-play",
         questId: 200076009,
         category: 7,
     }]])
+    // 投影读的是退还后的玩家行：必须排在 abort 事务之后
+    assert.deepEqual(playerReads[0], [7, 1])
 
     nextAbortResult = {
         cancelled: true,

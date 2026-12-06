@@ -667,9 +667,14 @@ function testCharacterGrantRoutesPublishAwakeUnlocks() {
     assert.equal(tutorialStep16ExistingList[0].endsWith(": []"), true)
     const tutorialStep16ItemList = findVariableInitializers(tutorialStep16Block, "itemList")
     assert.equal(tutorialStep16ItemList.length, 1)
-    assert.equal(tutorialStep16ItemList[0].startsWith("giveResult?.item"), true)
-    assert.equal(tutorialStep16ItemList[0].includes("[giveResult.item.id]"), true)
-    assert.equal(tutorialStep16ItemList[0].includes("giveResult.item.count"), true)
+    // 礼物步同时发乐享券（与乐享 select 扣券衔接）：itemList 是对象字面量——
+    // 展开礼物物品的三元式（无礼物则空对象），再以 SET 语义带上券的发放后余额
+    assert.equal(tutorialStep16ItemList[0].startsWith("{"), true)
+    assert.equal(tutorialStep16ItemList[0].includes("...(giveResult?.item"), true)
+    assert.equal(tutorialStep16ItemList[0].includes("? {"), true)
+    assert.equal(tutorialStep16ItemList[0].includes("[giveResult.item.id]: giveResult.item.count"), true)
+    assert.equal(tutorialStep16ItemList[0].includes(": {}),"), true)
+    assert.equal(tutorialStep16ItemList[0].includes("[tutorialPresentCrazyTicketItemId]: ticketAfter"), true)
     assert.deepEqual(findPropertyAssignmentValues(tutorialStep16Block, "character_list"), [
         "characterList.map(entry => projectCharacterPatch(entry))",
     ])
@@ -686,6 +691,8 @@ testCharacterGrantRoutesPublishAwakeUnlocks()
 
 function testVersion4BackfillValidation() {
     const database = new Database(":memory:")
+    // updateAfterInit 的契约是"初始化建表之后"调用：夹具除回填涉及的表外，还要有
+    // 后续 v22 段清理旧公告选项（server.forced_news.*）所读写的 players_options
     database.exec(`
         CREATE TABLE players_characters (
             id INTEGER NOT NULL,
@@ -705,6 +712,12 @@ function testVersion4BackfillValidation() {
             board_index INTEGER NOT NULL,
             awake_level INTEGER NOT NULL,
             PRIMARY KEY (player_id, character_id, board_index)
+        );
+        CREATE TABLE players_options (
+            key TEXT NOT NULL,
+            value INTEGER NOT NULL,
+            player_id INTEGER NOT NULL,
+            PRIMARY KEY (key, player_id)
         );
     `)
     database.prepare(`
