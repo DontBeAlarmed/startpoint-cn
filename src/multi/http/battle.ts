@@ -286,13 +286,10 @@ export function registerBattleRoutes(fastify: FastifyInstance, context: MultiHtt
             bellResponded: bellRecruitment !== null,
         });
         // 新手组队计数资格（cond92）：guest 参与新冒险者（房主）发起的战斗。
-        // 发起者本人不计数（官方口径）；总开关关闭时一律不计。
-        // 铃铛进房（quest/start 携 attention_key）以招募行的 is_newbie_host 冻结
-        // 资格（房主开铃时的状态），并记录 accepted 响应；无 key/无效 key 走实时判定。
+        // 发起者本人不计数。铃铛招募使用招募时保存的新手身份，
+        // 普通房间仅在兼容模式下使用房主的实时新手状态。
         const newbieRescueEligible = bellRecruitment !== null
-            ? gameplaySettings.multiRescueFragmentRewardsEnabled
-                && !isRoomHost
-                && bellRecruitment.isNewbieHost
+            ? !isRoomHost && bellRecruitment.isNewbieHost
             : gameplaySettings.multiRescueFragmentRewardsEnabled
                 && !isRoomHost
                 && hostContext?.playerId !== undefined

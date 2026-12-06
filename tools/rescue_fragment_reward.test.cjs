@@ -25,15 +25,17 @@ test("rescue reward mapping follows the active runtime quest snapshot", () => {
     const installed = installFrozenTestContentSnapshot({
         tables: {
             "boss_battle_quest.json": {
-                777001: { rankPointReward: 1 },
+                777001: { rankPointReward: 999, questRank: 4 },
+                777002: { rankPointReward: 999 },
             },
         },
     })
     try {
         assert.deepEqual(
             getRescueFragmentReward(QuestCategory.BOSS_BATTLE, 777001),
-            { type: RewardType.ITEM, id: RESCUE_SILVER_FRAGMENT_ITEM_ID, count: 10 },
+            { type: RewardType.ITEM, id: RESCUE_PURPLE_FRAGMENT_ITEM_ID, count: 10 },
         )
+        assert.equal(getRescueFragmentReward(QuestCategory.BOSS_BATTLE, 777002), null)
     } finally {
         installed.restore()
     }
@@ -53,6 +55,20 @@ test("maps supported multiplayer quest tiers to ten rescue fragments", () => {
         { type: RewardType.ITEM, id: RESCUE_PURPLE_FRAGMENT_ITEM_ID, count: 10 },
     )
     assert.equal(getRescueFragmentReward(QuestCategory.MAIN, 1), null)
+    for (const [category, questId, id] of [
+        [QuestCategory.BOSS_BATTLE, 1003001, RESCUE_SILVER_FRAGMENT_ITEM_ID],
+        [QuestCategory.BOSS_BATTLE, 1003002, RESCUE_GOLD_FRAGMENT_ITEM_ID],
+        [QuestCategory.BOSS_BATTLE, 1006004, RESCUE_GOLD_FRAGMENT_ITEM_ID],
+        [QuestCategory.BOSS_BATTLE, 1006003, RESCUE_PURPLE_FRAGMENT_ITEM_ID],
+        [QuestCategory.BOSS_BATTLE, 1020001, RESCUE_GOLD_FRAGMENT_ITEM_ID],
+        [QuestCategory.BOSS_BATTLE, 1020003, RESCUE_PURPLE_FRAGMENT_ITEM_ID],
+        [QuestCategory.ADVENT_EVENT_MULTI, 1005, RESCUE_GOLD_FRAGMENT_ITEM_ID],
+        [QuestCategory.ADVENT_EVENT_MULTI, 200071002, RESCUE_PURPLE_FRAGMENT_ITEM_ID],
+        [QuestCategory.WORLD_STORY_EVENT_BOSS_BATTLE, 100100004, RESCUE_PURPLE_FRAGMENT_ITEM_ID],
+        [QuestCategory.RAID_EVENT, 1002, RESCUE_GOLD_FRAGMENT_ITEM_ID],
+    ]) {
+        assert.deepEqual(getRescueFragmentReward(category, questId), { type: RewardType.ITEM, id, count: 10 })
+    }
 })
 
 test("normalizes single-player advent category to the multiplayer advent table", () => {

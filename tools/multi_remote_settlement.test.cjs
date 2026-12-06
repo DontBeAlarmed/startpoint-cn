@@ -548,6 +548,7 @@ const restoreContentSnapshot = installBundledGameplaySnapshot({
 const { closeDatabase, initializeDatabase } = require("../src/data")
 const { getDb } = require("../src/data/db")
 const { insertAccountSync } = require("../src/data/domains/account")
+const { getOrCreateRecruitmentForRoom, recordDeliveries } = require("../src/data/domains/attention")
 const {
     getPlayerCollectedItemTotalSync,
     getPlayerItemSync,
@@ -861,6 +862,7 @@ test("production /finish settles activity hard multi periodic rewards for host a
                 { verify: async () => ({ ok: true, isHost }) },
                 { quest: activityHardMultiQuest },
             )
+            updateServerGameplaySettingsSync({ dropMultiplier: 1, multiRescueFragmentRewardsEnabled: true })
             const playId = `periodic-route-${label}`
             const questFields = {
                 category: activityHardMultiQuest.category,
@@ -903,6 +905,59 @@ test("production /finish settles activity hard multi periodic rewards for host a
                     .find(entry => entry.id === 10000002)?.point,
                 1,
             )
+        } finally {
+            await closeProductionHome(home)
+        }
+    }
+})
+
+test("strict rescue pays the client's difficulty only to a bell guest", async () => {
+    const quest = { category: 2, questId: 1006003 } // super, stage index 3
+    for (const bellResponded of [false, true]) {
+        let home
+        try {
+            const playId = `strict-rescue-${bellResponded}`
+            home = await openProductionHome(playId, guest, false,
+                { verify: async () => ({ ok: true, isHost: false }) }, { quest })
+            home.db.prepare(`
+                INSERT INTO players_quest_progress (
+                    section, quest_id, finished, unlocked, multi_clear_count, player_id
+                ) VALUES (2, 1006004, 1, 1, 0, ?)
+            `).run(home.playerId)
+            const questFields = { category: quest.category, quest_id: quest.questId }
+            const startFields = { ...questFields }
+            if (bellResponded) {
+                const recruitment = await getOrCreateRecruitmentForRoom({
+                    hostPid: 10,
+                    hostViewerId: host.viewerId,
+                    category: quest.category,
+                    questId: quest.questId,
+                    roomNumber,
+                    isNewbieHost: true,
+                    establisherJson: "{}",
+                    nowMs: Date.now(),
+                })
+                await recordDeliveries(guest.viewerId, [recruitment.id])
+                startFields.attention_key = recruitment.attentionKey
+            }
+            const started = await home.app.inject({
+                method: "POST", url: "/start", payload: startPayload(guest.viewerId, playId, startFields),
+            })
+            assert.equal(started.statusCode, 200, started.body)
+            const active = getPlayerActiveQuestSync(home.playerId)
+            assert.equal(active?.rescueFragmentEligible, bellResponded)
+            assert.equal(active?.newbieRescueEligible, bellResponded)
+
+            const finished = await home.app.inject({
+                method: "POST", url: "/finish", payload: finishPayload(guest.viewerId, playId, questFields),
+            })
+            assert.equal(finished.statusCode, 200, finished.body)
+            const response = finished.json().data
+            // A new save collects both the 10-fragment drop and its unclaimed super rescue mission.
+            assert.equal(response.item_list[49002], bellResponded ? 20 : undefined)
+            assert.equal(getPlayerItemSync(home.playerId, 49002), bellResponded ? 20 : null)
+            assert.equal(getPlayerItemSync(home.playerId, 49001), null)
+            assert.equal(response.mission_info.some(entry => entry.mission_id === 87), bellResponded)
         } finally {
             await closeProductionHome(home)
         }

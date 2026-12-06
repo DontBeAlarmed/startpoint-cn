@@ -1,13 +1,13 @@
-import { QuestCategory, Reward, RewardType } from "../lib/types"
+import { Reward, RewardType } from "../lib/types"
 import {
-    getRescueFragmentContent,
+    getRescueFragmentItemId,
     RESCUE_GOLD_FRAGMENT_ITEM_ID,
     RESCUE_PURPLE_FRAGMENT_ITEM_ID,
     RESCUE_SILVER_FRAGMENT_ITEM_ID,
 } from "../lib/rescue-fragment-content"
 
 export function getRescueFragmentReward(category: number, questId: number): Reward | null {
-    const itemId = getRescueFragmentContent().getItemId(category, questId)
+    const itemId = getRescueFragmentItemId(category, questId)
     return itemId === null ? null : { type: RewardType.ITEM, id: itemId, count: 10 } as Reward
 }
 

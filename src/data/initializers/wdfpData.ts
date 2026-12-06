@@ -43,7 +43,7 @@ export default function init(
     database.prepare(`CREATE TABLE IF NOT EXISTS server_gameplay_settings (
         id INTEGER PRIMARY KEY CHECK (id = 1),
         drop_multiplier INTEGER NOT NULL CHECK (drop_multiplier BETWEEN 1 AND 10),
-        multi_rescue_fragment_rewards_enabled INTEGER NOT NULL DEFAULT 1,
+        multi_rescue_fragment_rewards_enabled INTEGER NOT NULL DEFAULT 0,
         multi_rescue_host_rewards_enabled INTEGER NOT NULL DEFAULT 1,
         rush_700011_to_700017_compatibility_enabled INTEGER NOT NULL DEFAULT 1,
         multi_random_recruitment_publish_enabled INTEGER NOT NULL DEFAULT 0,
@@ -68,7 +68,7 @@ export default function init(
                 id, drop_multiplier, multi_rescue_fragment_rewards_enabled,
                 multi_rescue_host_rewards_enabled,
                 rush_700011_to_700017_compatibility_enabled, updated_at
-            ) VALUES (1, ?, 1, 1, 1, ?)
+            ) VALUES (1, ?, 0, 1, 1, ?)
         `).run(getInitialDropMultiplier(), getRealNow().toISOString())
     }
 

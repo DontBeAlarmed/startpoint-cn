@@ -1037,27 +1037,25 @@ test("normal sync rebuilds when the registered table contract changes", async t 
     }
 })
 
-test("normal sync rebuilds all quest tables when converter contract advances from v5 to v6", async t => {
+test("normal sync rebuilds the quest release for the rank-bearing converter contract", async t => {
     const questDefinitions = TABLE_SOURCES.filter(definition => (
         definition.converterId === "quest"
         && definition.tableName in QUEST_TABLE_SOURCES
     ))
     assert.equal(questDefinitions.length, 20)
-    assert.ok(questDefinitions.every(definition => (
-        definition.converterVersion === 6 && definition.outputShapeVersion === 6
-    )))
+    assert.equal(questDefinitions.filter(definition => definition.converterVersion === 7).length, 5)
     const legacyDefinitions = questDefinitions.map(definition => ({
         ...definition,
-        converterVersion: 5,
-        outputShapeVersion: 5,
+        converterVersion: 6,
+        outputShapeVersion: 6,
     }))
     const fixture = engineFixture(t, {
         tableSources: legacyDefinitions,
-        builderValues: tableValues("legacy-v5", legacyDefinitions),
+        builderValues: tableValues("legacy-v6", legacyDefinitions),
     })
     await sync(fixture)
     fixture.dependencies.tableSources = questDefinitions
-    fixture.setBuilderValues(tableValues("current-v6", questDefinitions))
+    fixture.setBuilderValues(tableValues("current-v7", questDefinitions))
 
     const result = await sync(fixture)
     const manifest = await readCurrentRelease(fixture.store)
@@ -1066,7 +1064,7 @@ test("normal sync rebuilds all quest tables when converter contract advances fro
     assert.equal(result.reason, "table-registry")
     assert.equal(fixture.calls.builder, 2)
     for (const definition of questDefinitions) {
-        assert.equal(manifest.tables[definition.tableName].converterVersion, 6)
+        assert.equal(manifest.tables[definition.tableName].converterVersion, definition.converterVersion)
     }
 })
 
