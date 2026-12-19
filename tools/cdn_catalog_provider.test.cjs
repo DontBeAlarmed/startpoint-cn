@@ -955,7 +955,9 @@ test("CN runtime coordinator initializes content before HTTP and TCP listening",
     assert.doesNotMatch(entrySource, /^await\s/m)
     assert.match(entrySource, /createContentLifecycleDependencies/)
     assert.match(entrySource, /initializeContentSnapshot:\s*config\s*=>\s*initializeContentSnapshot\(/)
-    assert.match(entrySource, /listenHttp:\s*config\s*=>\s*fastify\.listen\(/)
+    // e619f72f：listen 后追加 logDeploymentPosture（非 loopback 监听的部署姿态提示），
+    // 简洁箭头体改为 async 块；仍须直接委托 fastify.listen(
+    assert.match(entrySource, /listenHttp:\s*async\s+config\s*=>\s*\{\s*await\s+fastify\.listen\(/)
     assert.match(entrySource, /startMulti:\s*\(config, onFatalError\)\s*=>\s*multiRuntimeService\.start\(/)
     assert.match(entrySource, /registerCnAssetProviderRoutes\(fastify/)
     assert.doesNotMatch(entrySource, /fastify\.register\(cnCdnFilesPlugin\)/)
