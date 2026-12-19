@@ -32,9 +32,9 @@ node tools/example.test.cjs   # 纯断言式（无 node:test）文件用直跑
 - `integration:*`：编译路由、运行时生命周期、内容快照、数据库、活动、任务、关卡和 CDN 集成测试；
 - `admin`：管理后台源码与接口契约测试；
 - `generator:mission-event`：完全使用 tracked 资产、可快速复现的活动任务规则生成器测试，属于普通 `full`；
-- `TEST_GROUPS.generator`：依赖仓库外原始数据的旧 external generator 叶组，不进入 `full`；
+- `TEST_GROUPS.generator`：读取仓库外原始数据的 9 个内容生成器测试，R-19 起纳入 `full` 聚合（此前不被任何 npm 脚本运行）；
 - `AGGREGATE_GROUPS.generator`：显式运行生成器总组时同时展开旧 external 叶组和 `generator:mission-event`；
-- `full`：全部 quick、integration、admin 以及自包含的 `generator:mission-event`，仍不包含旧 external generator。
+- `full`：全部 quick、integration、admin，以及 `generator` 与自包含的 `generator:mission-event`。
 
 并行只用于已经确认使用独立进程、内存状态或唯一临时数据库的分组。依赖回环端口、共享生命周期或顺序状态的测试保持串行。测试必须使用临时数据目录，不得修改真实 `.database/`、Content Release、seed 状态或玩家存档。
 

@@ -135,8 +135,9 @@ test("dictionary self-completeness: column counts match the client param1 ceilin
 
 test("generator output is idempotent (byte-stable rerun)", { timeout: 240_000 }, t => {
     const { spawnSync } = require("node:child_process")
+    const { createHash } = require("node:crypto")
     const { missingGeneratorInputs } = require("./master-dictionary/generate.cjs")
-    // 缺输入时生成器逐表往 stderr 写 FAIL 却仍以 0 退出——此前 stderr 被丢弃、产物
+    // 缺输入时生成器逐表往 stderr 写 FAIL 并以 1 退出——此前 stderr 被丢弃、产物
     // 未变即通过，守卫在 CI 与 .worktrees/ 下形同虚设。输入不齐时显式跳过。
     // 输入位置只写在生成器里（读取仓库外内容源是生成器的职责）：本文件不得出现
     // 外部数据路径，否则触发 select-tests 的 R-19 守卫。
@@ -144,8 +145,14 @@ test("generator output is idempotent (byte-stable rerun)", { timeout: 240_000 },
     if (missingInputs.length > 0) {
         return t.skip(`dictionary generator inputs unavailable: ${missingInputs.map(input => path.basename(input)).join(", ")}`)
     }
-    const sampleTables = ["boss_battle_quest", "config", "daily_mission", "gacha"]
-    const before = sampleTables.map(table => fs.readFileSync(path.join(dictRoot, `${aliases[table] ?? table}.json`)))
+    // 逐文件哈希目录下全部产物（而非只比对 4 份抽样）：任何一份重跑不稳定、
+    // 多出或丢失产出文件都会被捕获
+    const snapshotOutputs = () => Object.fromEntries(
+        fs.readdirSync(dictRoot).filter(name => name.endsWith(".json")).sort()
+            .map(name => [name, createHash("sha256")
+                .update(fs.readFileSync(path.join(dictRoot, name))).digest("hex")]),
+    )
+    const before = snapshotOutputs()
     const run = spawnSync(process.execPath, [path.join(projectRoot, "tools/master-dictionary/generate.cjs")], {
         env: process.env, encoding: "utf8",
     })
@@ -156,8 +163,5 @@ test("generator output is idempotent (byte-stable rerun)", { timeout: 240_000 },
         inventory.entries.length,
         "generator must cover every inventory entry",
     )
-    const after = sampleTables.map(table => fs.readFileSync(path.join(dictRoot, `${aliases[table] ?? table}.json`)))
-    for (let i = 0; i < sampleTables.length; i++) {
-        assert.ok(before[i].equals(after[i]), `${sampleTables[i]} 重跑产物不稳定`)
-    }
+    assert.deepEqual(snapshotOutputs(), before, "重跑产物不稳定")
 })

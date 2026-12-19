@@ -20,13 +20,24 @@ const MAX_SAMPLE_ROWS = 2000
 
 // bundle-key-aliases.json：服务端 bundle 键 → 字典列名（与 master_dictionary.test.cjs
 // 的审计共用同一份表）。服务端以别名携带某列时，bundle 里搜不到列名/驼峰名。
-const BUNDLE_KEY_ALIASES = (() => {
+// 该表是受版本控制的生成输入：缺失或损坏必须让生成失败，不得静默按空表处理
+//（否则别名列会被误标 client-only 而无人察觉）。
+function loadBundleKeyAliases() {
+    let parsed
     try {
-        return JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "tools/master-dictionary/bundle-key-aliases.json"), "utf8"))
-    } catch {
-        return {}
+        parsed = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "tools/master-dictionary/bundle-key-aliases.json"), "utf8"))
+    } catch (error) {
+        throw new Error(`bundle-key-aliases.json is unreadable: ${error.message}`)
     }
-})()
+    const isPlainObject = value => value !== null && typeof value === "object" && !Array.isArray(value)
+    const isStringMap = value => isPlainObject(value)
+        && Object.values(value).every(target => typeof target === "string")
+    if (!isPlainObject(parsed) || !Object.values(parsed).every(isStringMap)) {
+        throw new Error("bundle-key-aliases.json is malformed: expected { table: { bundleKey: columnName } }")
+    }
+    return parsed
+}
+const BUNDLE_KEY_ALIASES = loadBundleKeyAliases()
 
 // ---------- Values.as 解析 ----------
 
@@ -333,6 +344,7 @@ function main() {
     fs.mkdirSync(DOCS_DIR, { recursive: true })
 
     const domains = new Map()
+    let failed = 0
     for (const entry of inventory.entries) {
         try {
             const dictionary = buildEntry(entry)
@@ -341,6 +353,7 @@ function main() {
             if (!domains.has(entry.domain)) domains.set(entry.domain, [])
             domains.get(entry.domain).push(entry.tableName)
         } catch (error) {
+            failed++
             process.stderr.write(`FAIL ${entry.tableName}: ${error.message}\n`)
         }
     }
@@ -348,12 +361,14 @@ function main() {
         .map(([domain, tables]) => `${domain}:${tables.length}`)
         .join(" ")
     process.stdout.write(`generated ${[...domains.values()].reduce((n, t) => n + t.length, 0)} dictionaries\n${summary}\n`)
+    // 任一表失败即非零退出：不完整的重跑不得被调用方当成成功
+    if (failed > 0) process.exitCode = 1
 }
 
 /**
  * 缺失的生成器输入。输入位置（客户端 Values 源码树、CN 解码视图）只在本文件
- * 定义——读取仓库外内容源是生成器的职责；缺输入时 main 逐表写 FAIL 却仍以
- * 0 退出，调用方（幂等守卫）据此显式跳过而不是空过。
+ * 定义——读取仓库外内容源是生成器的职责；缺输入时 main 逐表写 FAIL 并以 1
+ * 退出，调用方（幂等守卫）据此显式跳过而不是空过。
  */
 function missingGeneratorInputs() {
     return [CLIENT_ROOT, ASSETS_CN].filter(input => !fs.existsSync(input))
