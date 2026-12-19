@@ -12,7 +12,10 @@ const {
     installBundledShopSnapshot,
     installRefreshedShopRepositoryIdentity,
 } = require("./helpers/install-bundled-shop-snapshot.cjs")
-const restoreBundledShopSnapshot = installBundledShopSnapshot()
+// 5028d8d2：购买路由按玩家等级做 release_rank 服务端门，会读玩家 Rank 内容表
+const restoreBundledShopSnapshot = installBundledShopSnapshot({
+    additionalTableNames: ["cdndata/player_rank_full.json"],
+})
 after(restoreBundledShopSnapshot)
 
 const shopRouteSource = fs.readFileSync(
@@ -114,6 +117,9 @@ function getPlayer(playerId) {
         freeVmoney: row.free_vmoney,
         bondToken: row.bond_token,
         expPool: row.exp_pool,
+        // 5028d8d2：购买路由按玩家等级做 release_rank 服务端门；桩玩家取满级，
+        // 该门不参与本测试的断言
+        rankPoint: Number.MAX_SAFE_INTEGER,
     }
 }
 

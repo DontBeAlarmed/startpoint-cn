@@ -406,7 +406,10 @@ transactionDb.exec(`
         event_id INTEGER,
         rescue_fragment_eligible INTEGER NOT NULL DEFAULT 0,
         newbie_rescue_eligible INTEGER NOT NULL DEFAULT 0,
-        continue_count INTEGER NOT NULL DEFAULT 0
+        continue_count INTEGER NOT NULL DEFAULT 0,
+        -- 开局加成批①的冻结队伍快照列：线上由 ensureActiveQuestPartyCompositionStorageSync 补上，
+        -- insertPlayerActiveQuestSync 会写它
+        party_composition_json TEXT
     );
     CREATE TABLE players_items (
         player_id INTEGER NOT NULL,
@@ -513,7 +516,8 @@ legacyDb.exec(`
         room_number TEXT,
         entry_item_id INTEGER,
         event_id INTEGER,
-        continue_count INTEGER NOT NULL DEFAULT 0
+        continue_count INTEGER NOT NULL DEFAULT 0,
+        party_composition_json TEXT
     );
     INSERT INTO players_active_quests (
         player_id, play_id, quest_id, category, entry_item_id

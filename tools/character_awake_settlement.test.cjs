@@ -45,7 +45,7 @@ function testTopLevelFailureRestoresBundledCharacterSnapshot() {
     const markerDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "awake-snapshot-restore-"))
     const markerPath = path.join(markerDirectory, "restored")
     const childSource = `
-        require("./test-workflow/bootstrap.cjs").bootstrap()
+        require(process.env.TEST_BOOTSTRAP_PATH).bootstrap()
         const assert = require("node:assert/strict")
         const fs = require("node:fs")
         const {
@@ -70,6 +70,8 @@ function testTopLevelFailureRestoresBundledCharacterSnapshot() {
         encoding: "utf8",
         env: {
             ...process.env,
+            // 子进程以仓库根为 cwd，相对路径不能写成 tools/ 下的写法，按绝对路径传入
+            TEST_BOOTSTRAP_PATH: path.join(__dirname, "test-workflow/bootstrap.cjs"),
             BUNDLED_CHARACTER_HELPER_PATH: path.join(
                 __dirname,
                 "helpers/install-bundled-gameplay-snapshot.cjs"

@@ -37,9 +37,12 @@ function sorted(value) {
 }
 
 function probeSource() {
+    // 探针写进 d594854 的旧源码树执行，但沿用当前仓库的测试工具链：旧树里没有
+    // 共享测试引导（44e86ffd），按当前仓库的绝对路径加载
+    const bootstrapPath = JSON.stringify(path.join(__dirname, "test-workflow", "bootstrap.cjs"))
     return `
 "use strict"
-require("./test-workflow/bootstrap.cjs").bootstrap()
+require(${bootstrapPath}).bootstrap()
 const { randomUUID } = require("node:crypto")
 const fs = require("node:fs")
 const os = require("node:os")

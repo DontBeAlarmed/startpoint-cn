@@ -96,6 +96,8 @@ stubModule("../src/data/domains/party", {
         )
         if (failPartyWrite) throw new Error("injected party write failure")
     },
+    // 活动任务事实加载器会读编队组列表（442b26a4）；本测试不涉及队伍事实，返回空组
+    getPlayerPartyGroupListSync: () => ({}),
 })
 stubModule("../src/lib/special-event-parties", {
     hasValidPartyCategory: value => (
