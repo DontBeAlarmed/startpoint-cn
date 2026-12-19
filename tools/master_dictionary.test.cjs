@@ -166,7 +166,9 @@ test("dictionary self-completeness: column counts match the client param1 ceilin
     assert.deepEqual(drift.slice(0, 5), [], "列号越过客户端读取上界（解析错误）")
 })
 
-test("generator output is idempotent (byte-stable rerun)", { timeout: 240_000 }, t => {
+// 超时与所属分组的单测预算一致（60 秒）：输入齐备时两趟生成实测约 3 秒，
+// 卡死时应由 node:test 在预算内报超时，而不是等运行器硬杀
+test("generator output is idempotent (byte-stable rerun)", { timeout: 60_000 }, t => {
     const { spawnSync } = require("node:child_process")
     const { createHash } = require("node:crypto")
     const { missingGeneratorInputs } = require("./master-dictionary/generate.cjs")
