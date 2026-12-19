@@ -22,8 +22,10 @@ const EXPECTED_SCENARIO_KEYS = [
     "single-battle-finish",
     "multi-battle-finish",
 ]
+// 与 __snapshots__/mission_settlement_baseline.json 的 sha256 同步：normal-progress 与
+// high-completion-volume 各多 1 次玩家行读取（R-G01，7d66d096：玛纳入账关口读权威钱包）
 const APPROVED_SETTLEMENT_SHA256 =
-    "ddd5666caff5923d5c354f728f3078d658d0d7b1115d1546fb45cd6c11b23626"
+    "df82a6e0d2f0bfc62f67982604968174574b561c4ff1dbbb6a7539dd548170fe"
 const snapshotPath = path.join(
     __dirname,
     "__snapshots__",
