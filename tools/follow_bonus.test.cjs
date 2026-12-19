@@ -22,13 +22,18 @@ process.once("exit", () => restoreContentSnapshot())
 const databaseDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "follow-bonus-"))
 const previousDataDirectory = process.env.DATA_DIR
 const previousSocialDbPath = process.env.MULTI_SOCIAL_DB_PATH
+// 上限在模块加载时读取环境变量：固定按默认上限跑，不受外层环境影响
+const previousFollowBonusCap = process.env.FOLLOW_BONUS_VALUE_CAP
 delete process.env.MULTI_SOCIAL_DB_PATH
+delete process.env.FOLLOW_BONUS_VALUE_CAP
 process.env.DATA_DIR = databaseDirectory
 process.once("exit", () => {
     if (previousDataDirectory === undefined) delete process.env.DATA_DIR
     else process.env.DATA_DIR = previousDataDirectory
     if (previousSocialDbPath === undefined) delete process.env.MULTI_SOCIAL_DB_PATH
     else process.env.MULTI_SOCIAL_DB_PATH = previousSocialDbPath
+    if (previousFollowBonusCap === undefined) delete process.env.FOLLOW_BONUS_VALUE_CAP
+    else process.env.FOLLOW_BONUS_VALUE_CAP = previousFollowBonusCap
     fs.rmSync(databaseDirectory, { recursive: true, force: true })
 })
 
@@ -152,6 +157,9 @@ async function edge(follower, followed, count = 0) {
         await edge(A, C, 300)
         configured.incrementCoopBonusCountsSync([{ followerViewerId: A, followedViewerId: B }])
         assert.equal(getCoopBonusCountsSync(A, [B])[B], 250, "计数钳到配置的上限")
+        // 上限下调后已超限的存量不得被截断（余额是玩家的累计资产），只是停止增长
+        configured.incrementCoopBonusCountsSync([{ followerViewerId: A, followedViewerId: C }])
+        assert.equal(getCoopBonusCountsSync(A, [C])[C], 300, "超过上限的存量保持不变")
         const forA = buildConfigured(A, [B, C])
         assert.deepEqual(
             forA.followBonusList,
@@ -171,8 +179,8 @@ async function edge(follower, followed, count = 0) {
             )
         }
     } finally {
+        // 回到文件头部清除后的状态，恢复默认上限的模块实例
         delete process.env.FOLLOW_BONUS_VALUE_CAP
-        // 恢复默认上限的模块实例，后续场景不受影响
         delete require.cache[socialFollowPath]
         delete require.cache[followBonusPath]
         require(socialFollowPath)

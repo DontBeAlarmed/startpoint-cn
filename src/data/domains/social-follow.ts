@@ -82,7 +82,10 @@ export const COOP_BONUS_PER_FRIEND_CAP = (() => {
     return Number(configured)
 })()
 
-/** 开战配对增量：单事务批量 +10（单好友钳 COOP_BONUS_PER_FRIEND_CAP）；方向行不存在时静默跳过（无关注边不记账） */
+/**
+ * 开战配对增量：单事务批量 +10（单好友钳 COOP_BONUS_PER_FRIEND_CAP）；方向行不存在时静默跳过（无关注边不记账）。
+ * 上限下调后已超限的存量只停止增长、不被截断（余额是玩家的累计资产）；下发值仍按上限钳。
+ */
 export function incrementCoopBonusCountsSync(
     pairs: readonly { readonly followerViewerId: number; readonly followedViewerId: number }[],
 ): void {
@@ -90,7 +93,7 @@ export function incrementCoopBonusCountsSync(
     const database = socialFollowsDatabase()
     const increment = database.prepare(`
     UPDATE social_follows
-    SET coop_bonus_count = MIN(coop_bonus_count + ?, ?)
+    SET coop_bonus_count = MIN(coop_bonus_count + ?, MAX(coop_bonus_count, ?))
     WHERE follower_viewer_id = ? AND followed_viewer_id = ?
     `)
     const run = database.transaction(() => {

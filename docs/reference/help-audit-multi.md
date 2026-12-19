@@ -64,8 +64,8 @@
 
 | 官方条款短引 | 实现 file:line | 判定 | 说明 |
 |---|---|---|---|
-| 「与队友互相关注的情况下，将额外获得"关注奖励"的分数奖励；重复次数越多，分数奖励越高」(L103-107) | start 响应 follow_bonus_info：`src/lib/follow-bonus.ts:46-79`；开战 +10/局：`src/lib/follow-bonus.ts:76-96` → `src/data/domains/social-follow.ts:69-86`；客户端将其计入 FinalScore（1.8.1 反编译，`follow-bonus.ts:14-19` 注释锚定） | **偏差** | 官方=互关才有奖励；本服**任一方向的关注边**（单向也算）即显示并每局 +10 持续增长（见 P2-2） |
-| 「被关注对象解除关注后依旧可以获得关注奖励，但不会再逐渐增多」(L109) | 取关删行即清零：`src/data/domains/social-follow.ts:88-94`（「取关同时清除该方向行的关注奖励计数」） | **偏差** | 官方=保留已累积值并冻结增长；本服=取关即清零（且单向边继续增长）。两个方向都与条款不符（见 P2-2） |
+| 「与队友互相关注的情况下，将额外获得"关注奖励"的分数奖励；重复次数越多，分数奖励越高」(L103-107) | start 响应 follow_bonus_info：`src/lib/follow-bonus.ts:49-80`；开战 +10/局：`src/lib/follow-bonus.ts:81-96` → `src/data/domains/social-follow.ts:89-112`；客户端将其计入 FinalScore（1.8.1 反编译，`follow-bonus.ts:14-19` 注释锚定） | **偏差** | 官方=互关才有奖励；本服**任一方向的关注边**（单向也算）即显示并每局 +10 持续增长（见 P2-2） |
+| 「被关注对象解除关注后依旧可以获得关注奖励，但不会再逐渐增多」(L109) | 取关删行即清零：`src/data/domains/social-follow.ts:114-129`（「取关同时清除该方向行的关注奖励计数」） | **偏差** | 官方=保留已累积值并冻结增长；本服=取关即清零（且单向边继续增长）。两个方向都与条款不符（见 P2-2） |
 | 「在房间或合作战斗中，可以使用"表情"与其他玩家交流」(L111-115) | 房间：`src/multi/tcp/lobby.ts:1108-1114`（Broadcast 中继、排除发送者）；战斗：`src/multi/tcp/battle.ts:95-119` | 一致 | 表情帧透明中继；发送者本地渲染 |
 | 「"队友的治疗"选项…该设定将随队伍编成更改而更改」(L121-129) | 服务端不消费该选项；`share_room_options` 实为分享位掩码（`src/multi/room/serializer.ts:21,67`；客户端 `wf-cn-client-as3-20261014/scripts/pinball/dialog/shareDialog/ShareDialog.as:143-147`） | 不可对照 | 接受他人回复效果是客户端队伍级战斗设置；服务端仅透传编队数据 |
 | 「通关协力战斗后，可在结算画面收藏一同参加者的队伍编成」（Character_Party.md L63-73） | 结算响应提供 follow_info/mate 数据：`src/multi/settlement/response.ts:135-136`、`src/lib/quest/finish/follow-info.ts:60-90`（只反映真实本地关系） | 不可对照（客户端功能）／一致 | 收藏本体在客户端；服务端供数且不继承房间级 follow=1 兼容投影（F5） |
@@ -99,8 +99,8 @@
 
 - 条款：帮助 Battle_Boss.md L105-109：互关才有"关注奖励"；重复次数越多奖励越高；**被关注对象解除关注后依旧可以获得，但不会再逐渐增多**。
 - 实现：
-  - 授予/增长：`src/data/domains/social-follow.ts:69-86`（`incrementCoopBonusCountsSync` 对**任何已存在的方向行** +10/局）+ `src/lib/follow-bonus.ts:87-96` → 单向关注（我→对方）也持续增长，官方要求互关。
-  - 冻结：取关删行即清零——`src/data/domains/social-follow.ts:88-94`（「取关同时清除该方向行的关注奖励计数（行即记录）」），官方要求保留已累积值并停止增长。
+  - 授予/增长：`src/data/domains/social-follow.ts:89-112`（`incrementCoopBonusCountsSync` 对**任何已存在的方向行** +10/局）+ `src/lib/follow-bonus.ts:81-96` → 单向关注（我→对方）也持续增长，官方要求互关。
+  - 冻结：取关删行即清零——`src/data/domains/social-follow.ts:114-129`（「取关同时清除该方向行的关注奖励计数（行即记录）」），官方要求保留已累积值并停止增长。
 - 影响：`follow_bonus_info` 计入客户端 FinalScore（`src/lib/follow-bonus.ts:14-19` 反编译锚定），单向关注者持续获得官方拿不到的分数加成；取关者丢失官方应保留的加成。
 
 ### P3-1 —「部分关卡不返还体力」例外未实现
