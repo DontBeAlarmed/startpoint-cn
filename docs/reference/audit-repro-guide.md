@@ -84,8 +84,10 @@
   3. 通关
   4. 查 B 的领主战碎片/货币收入
 - 官方预期：B（非救援响应者）不获得救援碎片
-- 当前表现：B 获得（后台开关 `multi_rescue_fragment_rewards_enabled`
-  可关做对照）
+- 当前表现：默认严格资格下 B 不获得，与官方一致（客人须响应铃铛招募
+  并携带有效 attention_key 才具备资格，见 `docs/systems/multi-rescue-fragments.md`）；
+  后台开启「所有多人房间救援资格」后 B 获得（单人部署用）；总开关
+  `multi_rescue_fragment_rewards_enabled` 可整体关闭做对照
 
 ## #6 关注奖励语义（P2）【双设备】
 
