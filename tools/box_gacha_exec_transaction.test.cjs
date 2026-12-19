@@ -127,6 +127,11 @@ let database
 let app
 let nextViewerId = 870000000
 const sqlTrace = { active: false, statements: [] }
+// c3dec755（R-02）：库存负 delta 以带非负守卫的 UPDATE 落库
+const INVENTORY_DEDUCT_PATTERN = /^\s*UPDATE\s+players_items\s+SET\s+amount\s*=\s*amount\s*\+\s*-/i
+function inventoryDeductStatements(statements) {
+    return statements.filter(sql => INVENTORY_DEDUCT_PATTERN.test(sql))
+}
 
 async function captureSqlAsync(operation) {
     sqlTrace.statements = []
@@ -252,17 +257,22 @@ test("box gacha exec rolls flushed Inventory and rewards back on late drawn-hist
     const itemWrites = measured.statements.filter(sql => (
         /^\s*INSERT\s+INTO\s+players_items\b/i.test(sql)
     ))
-    // The Inventory flush batches both items into one multi-row upsert.
+    // c3dec755（R-02）：库存批次按 delta 落库——奖励走 upsert，消耗走带非负守卫的 UPDATE
     assert.equal(itemWrites.length, 1, itemWrites.join("\n---\n"))
     assert.match(itemWrites[0], /\(10002(?:\.0+)?,/)
-    assert.match(itemWrites[0], /\(999001(?:\.0+)?,/)
+    const currencyDeducts = inventoryDeductStatements(measured.statements)
+    assert.equal(currencyDeducts.length, 1, currencyDeducts.join("\n---\n"))
+    assert.match(currencyDeducts[0], new RegExp(`\\bid\\s*=\\s*${CURRENCY_ITEM_ID}(?:\\.0+)?\\b`))
+    assert.match(currencyDeducts[0], /AND\s+amount\s*\+\s*-\d+(?:\.0+)?\s*>=\s*0/)
     const historyWriteIndex = measured.statements.findIndex(sql => (
         /^\s*INSERT\s+INTO\s+players_box_gacha_drawn_rewards\b/i.test(sql)
     ))
     assert.notEqual(historyWriteIndex, -1)
-    assert.equal(measured.statements.findLastIndex(sql => (
-        /^\s*INSERT\s+INTO\s+players_items\b/i.test(sql)
-    )) < historyWriteIndex, true, "RewardGrant Inventory flush must precede the forced late history failure")
+    const lastInventoryWriteIndex = Math.max(
+        measured.statements.findLastIndex(sql => /^\s*INSERT\s+INTO\s+players_items\b/i.test(sql)),
+        measured.statements.findLastIndex(sql => INVENTORY_DEDUCT_PATTERN.test(sql)),
+    )
+    assert.equal(lastInventoryWriteIndex < historyWriteIndex, true, "RewardGrant Inventory flush must precede the forced late history failure")
     assert.equal(
         measured.statements.filter(sql => /^\s*(?:SAVEPOINT|RELEASE)\b/i.test(sql)).length,
         0,
@@ -454,16 +464,16 @@ test("featured early stop charges only the actual draw count", async () => {
     const itemWrites = measured.statements.filter(sql => (
         /^\s*INSERT\s+INTO\s+players_items\b/i.test(sql))
     )
-    // One multi-row Inventory flush covers both items.
+    // c3dec755（R-02）：奖励走 upsert，消耗走带非负守卫的 delta UPDATE
     assert.equal(itemWrites.length, 1, itemWrites.join("\n---\n"))
-    assert.equal(itemWrites.filter(sql => new RegExp(
-        `\\(${CURRENCY_ITEM_ID}(?:\\.0+)?,\\s*990(?:\\.0+)?,`,
-        "i",
-    ).test(sql)).length, 1)
     assert.equal(itemWrites.filter(sql => new RegExp(
         `\\(${REWARD_ITEM_ID}(?:\\.0+)?,\\s*1(?:\\.0+)?,`,
         "i",
     ).test(sql)).length, 1)
+    const currencyDeducts = inventoryDeductStatements(measured.statements)
+    assert.equal(currencyDeducts.length, 1, currencyDeducts.join("\n---\n"))
+    assert.match(currencyDeducts[0], new RegExp(`\\bid\\s*=\\s*${CURRENCY_ITEM_ID}(?:\\.0+)?\\b`))
+    assert.match(currencyDeducts[0], /amount\s*\+\s*-10(?:\.0+)?\s*>=\s*0/)
     const collectedWrites = measured.statements.filter(sql => (
         /^\s*INSERT\s+INTO\s+players_collected_items\b/i.test(sql)
     ))

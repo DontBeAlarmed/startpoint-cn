@@ -6,6 +6,7 @@ const fs = require("node:fs")
 const os = require("node:os")
 const path = require("node:path")
 const test = require("node:test")
+const { unpack } = require("msgpackr")
 
 require("./test-workflow/bootstrap.cjs").bootstrap()
 
@@ -195,7 +196,9 @@ test("unknown character rolls every earlier batch reward back", async () => {
     assert.equal(historyCount(playerId), 0)
 })
 
-test("owner currency overflow rolls earlier batch rewards back", async () => {
+// cd25044a：receive_all 按精确容量认领——放不下的货币邮件留在邮箱
+//（max_overed_mail_count），其余邮件照常领取并提交，不再整批回滚
+test("owner currency overflow keeps the blocked mail and receives the rest of the batch", async () => {
     const { playerId, viewerId } = await createPlayer("owner-overflow")
     updatePlayerSync({ id: playerId, freeVmoney: MAX_SAFE_INTEGER })
     const itemMailId = addMail(playerId, MailType.ITEM, ITEM_ID, 2)
@@ -203,11 +206,17 @@ test("owner currency overflow rolls earlier batch rewards back", async () => {
 
     const response = await receiveAll(viewerId, [itemMailId, beadsMailId])
 
-    assert.equal(response.statusCode, 500)
+    assert.equal(response.statusCode, 200, response.body)
+    const result = unpack(Buffer.from(response.body, "base64")).data
+    assert.deepEqual(result.mail_ids, [itemMailId])
+    assert.equal(result.max_overed_mail_count, 1)
     assert.equal(getPlayerSync(playerId).freeVmoney, MAX_SAFE_INTEGER)
-    assert.equal(getPlayerItemSync(playerId, ITEM_ID), null)
-    assertUnreceived([itemMailId, beadsMailId])
-    assert.equal(historyCount(playerId), 0)
+    assert.equal(getPlayerItemSync(playerId, ITEM_ID), 2)
+    assert.equal(database.prepare(
+        "SELECT 1 FROM players_mails WHERE id = ?",
+    ).get(itemMailId), undefined)
+    assertUnreceived([beadsMailId])
+    assert.equal(historyCount(playerId), 1)
 })
 
 test("dedicated currency overflow rejects the mixed batch without writes", async () => {
