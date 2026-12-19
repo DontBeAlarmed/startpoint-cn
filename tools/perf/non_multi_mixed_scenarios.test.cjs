@@ -302,7 +302,7 @@ test("all non-multi entries use isolated real CN HTTP journeys", async () => {
             reward: { rewardMana: 20, fieldMana: 11, rewardPoolExp: 13 },
             missionProgressChanged: true,
         },
-        repeatedFinishRejected: true,
+        repeatedFinishReplayed: true,
         negativeLifecycle: {
             crossOwnerFinishRejected: true,
             wrongPlayIdFinishTerminal: true,

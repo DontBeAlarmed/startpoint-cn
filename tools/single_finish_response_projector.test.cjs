@@ -241,6 +241,8 @@ test("projects the complete single finish success envelope without mutating its 
             rush_event: { high_score: 1234 },
             carnival_event: { total_best_score: 9876 },
             score_attack_event: { main_character_ids: { 0: 101 }, reward_ids: [77] },
+            // c8d5d69b 起契约要求该键：非极时试炼关卡为 null（客户端按 Option 解析）
+            solo_time_attack_event: null,
             user_daily_challenge_point_list: [{ event_id: 4, point: 2 }],
             presigned_quest_category: [],
             active_mission_list: [{ mission_id: 88, progress: 1 }],

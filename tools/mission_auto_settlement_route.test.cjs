@@ -353,7 +353,10 @@ async function main() {
             headers: { "content-type": "application/x-www-form-urlencoded" },
             payload: encodeRequest(finishPayload),
         })
-        assert.equal(duplicateFinish.statusCode, 400)
+        // R-26（c0bc0489）：已成功结算的 (playerId, playId) 在 TTL 内重复 finish 回放
+        // 缓存的同一响应（HTTP 200），而不是 400；进度不得二次累加
+        assert.equal(duplicateFinish.statusCode, 200)
+        assert.deepEqual(decodeResponse(duplicateFinish), decodeResponse(finish))
         assert.equal(getPlayerCategoryMissionsSync(playerId, 9)[13].progress, 100)
 
         const dailyMazeStart = await fastify.inject({

@@ -180,6 +180,14 @@ function requireIdempotentTerminal(response, label) {
     return true
 }
 
+// R-26（c0bc0489）：已成功结算的 (playerId, playId) 在 TTL 内重复 finish → 回放缓存
+// 的同一响应（HTTP 200，与 multi 侧 finish-response-cache 同款的幂等闭环）
+function requireReplayedFinish(response, settled, label) {
+    assert.equal(response.statusCode, 200, `${label} must replay the settled response with HTTP 200`)
+    assert.deepEqual(response.payload, settled, `${label} must replay the identical settled payload`)
+    return true
+}
+
 async function executeSingleBattleScenario(app, identity, context = {}) {
     if (!context.skipPrepare && typeof context.prepareSingleBattleIdentity === "function") {
         context.prepareSingleBattleIdentity(identity)
@@ -263,12 +271,14 @@ async function executeSingleBattleScenario(app, identity, context = {}) {
     assert.equal(afterProgress?.finished, true)
 
     const repeatedFinishBefore = snapshotSingleBattleState(context, identity.playerId)
+    // R-26（c0bc0489）：已成功结算的 (playerId, playId) 在 TTL 内重复 finish 回放缓存
+    // 的同一响应（HTTP 200，与 multi 侧同款的幂等闭环），而不是 400
     const repeated = await postCnRequest(
         app,
         "/api/index.php/single_battle_quest/finish",
         finishPayload(identity),
     )
-    const repeatedFinishRejected = requireRejected(repeated, "repeated finish")
+    const repeatedFinishReplayed = requireReplayedFinish(repeated, finished, "repeated finish")
     const repeatedFinishAfter = snapshotSingleBattleState(context, identity.playerId)
     assert.deepEqual(repeatedFinishAfter, repeatedFinishBefore, "repeated finish changed A owner state")
 
@@ -300,7 +310,7 @@ async function executeSingleBattleScenario(app, identity, context = {}) {
             reward,
             missionProgressChanged: beforeProgress?.finished !== afterProgress?.finished,
         },
-        repeatedFinishRejected,
+        repeatedFinishReplayed,
         negativeLifecycle: {
             crossOwnerFinishRejected,
             wrongPlayIdFinishTerminal,
