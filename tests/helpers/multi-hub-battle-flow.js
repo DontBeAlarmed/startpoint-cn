@@ -1,6 +1,7 @@
 "use strict"
 
 const { types: { isProxy } } = require("node:util")
+const path = require("node:path")
 
 const {
     defaultCompatibilityHeaders,
@@ -15,6 +16,13 @@ const {
 
 const API_PREFIX = "/api/index.php/multi_battle_quest"
 const BOSS_QUEST = Object.freeze({ category: 2, questId: 1001002 })
+const projectRoot = path.resolve(__dirname, "..", "..")
+// 门表分节名与 src/lib/quest-join-gate.ts 的 GATE_SECTION_BY_CATEGORY 一致；
+// 驾驭层只用到领主战与试炼活动这两类有参加门的任务
+const QUEST_JOIN_GATE_SECTIONS = Object.freeze({
+    2: "boss_battle_quest",
+    13: "challenge_dungeon_event_quest",
+})
 const DEFAULT_TASK_TIMEOUT_MS = 5_000
 const LIMITED_ERROR = Symbol("limitedError")
 const ROOM_OUTCOME_FIELDS = Object.freeze([
@@ -219,6 +227,28 @@ async function signUp(harness, node, deviceId, { signal } = {}) {
     node.playerId = players[0].id
 }
 
+/**
+ * R-G04（f1a97680/16ef1e01）任务参加门：前置链未通关的玩家在 create/select/
+ * prepare/start 被软拒。驾驭层身份是新账号——按"已解锁该任务"准备：把该任务的
+ * 门引用前置标为已通关（引用读内置 quest_join_gates.json，不写死）。
+ */
+function unlockQuestJoinGate(harness, node, quest) {
+    const section = QUEST_JOIN_GATE_SECTIONS[quest.category]
+    if (section === undefined) throw stageError("quest join gate lookup", "failed", TypeError)
+    const gates = require(path.join(projectRoot, "assets", "quest_join_gates.json"))[section]
+    const references = gates?.[String(quest.questId)] ?? []
+    harness.withDatabase(node.dataKey, database => {
+        const upsert = database.prepare(`
+            INSERT INTO players_quest_progress (section, quest_id, finished, player_id)
+            VALUES (?, ?, 1, ?)
+            ON CONFLICT(section, quest_id, player_id) DO UPDATE SET finished = 1
+        `)
+        for (const reference of references) {
+            upsert.run(reference.category, reference.questId, node.playerId)
+        }
+    })
+}
+
 function playerState(harness, node, { ticketItemId } = {}) {
     if (ticketItemId !== undefined
         && (!Number.isSafeInteger(ticketItemId) || ticketItemId <= 0)) {
@@ -241,6 +271,7 @@ function playerState(harness, node, { ticketItemId } = {}) {
 }
 
 async function createRoom(harness, host, quest, apiCount) {
+    // apiCount 是调用方给定的房间创建幂等键，原样发送（不参与 gamePost 的自动分配）
     const response = await runStage("create room request", () => harness.gamePost(
         host.url,
         `${API_PREFIX}/create_room`,
@@ -251,6 +282,8 @@ async function createRoom(harness, host, quest, apiCount) {
             quest_id: quest.questId,
             party_id: 1,
         },
+        undefined,
+        { apiCount },
     ))
     requireHttpSuccess(response, "create room")
     return response.body.data.room_number
@@ -527,4 +560,5 @@ module.exports = {
     signUp,
     snapshotSettlementState,
     startPlayers,
+    unlockQuestJoinGate,
 }

@@ -472,6 +472,8 @@ class MultiHubProcessHarness {
         this.platform = dependencies.platform ?? process.platform
         this.killProcess = dependencies.killProcess ?? process.kill
         this.createConnection = dependencies.createConnection ?? net.createConnection
+        // (节点 URL, viewerId) → 已分配的最大 api_count
+        this.apiCounters = new Map()
     }
 
     dataDir(label) {
@@ -633,6 +635,34 @@ class MultiHubProcessHarness {
         throw new Error(`timed out waiting for health\n${runtime.output()}`)
     }
 
+    /**
+     * R-03（f8da57a5）按 (playerId, api_count, 端点) 回放 200 响应。真机客户端的
+     * api_count 是会话内递增计数，只有同一逻辑请求的重试才复用；驾驭层调用点以
+     * api_count: 1 占位，这里按 (节点, viewer) 递增分配，免得两次不同的请求被当成
+     * 重试回放首个响应。需要固定计数的调用方传 options.apiCount（数字＝原样使用，
+     * "payload"＝保留 payload 自带值）。
+     */
+    resolveApiCount(baseUrl, payload, options = {}) {
+        const requested = options.apiCount
+        if (requested === "payload") return payload
+        if (payload === null || typeof payload !== "object" || Array.isArray(payload)) return payload
+        const placeholder = payload.api_count
+        const viewerId = payload.viewer_id
+        if (!Number.isSafeInteger(placeholder) || placeholder <= 0
+            || !Number.isSafeInteger(viewerId) || viewerId <= 0) return payload
+        const apiCount = Number.isSafeInteger(requested) && requested >= 0
+            ? requested
+            : this.nextApiCount(baseUrl, viewerId)
+        return apiCount === placeholder ? payload : { ...payload, api_count: apiCount }
+    }
+
+    nextApiCount(baseUrl, viewerId) {
+        const key = `${baseUrl}|${viewerId}`
+        const next = (this.apiCounters.get(key) ?? 0) + 1
+        this.apiCounters.set(key, next)
+        return next
+    }
+
     async gamePost(baseUrl, route, payload, headers = defaultCompatibilityHeaders, options = {}) {
         const response = await fetch(`${baseUrl}${route}`, {
             method: "POST",
@@ -640,7 +670,7 @@ class MultiHubProcessHarness {
                 "content-type": "application/x-www-form-urlencoded",
                 ...headers,
             },
-            body: pack(payload).toString("base64"),
+            body: pack(this.resolveApiCount(baseUrl, payload, options)).toString("base64"),
             signal: finiteRequestSignal(options.signal, this.requestTimeoutMs),
         })
         const text = await response.text()

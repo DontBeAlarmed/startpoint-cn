@@ -18,6 +18,7 @@ const {
     searchRoom,
     signUp,
     startPlayers,
+    unlockQuestJoinGate,
 } = require("../../tests/helpers/multi-hub-battle-flow")
 
 const STAGE_TIMEOUT_MS = 15_000
@@ -106,7 +107,11 @@ async function createIdentity(harness, runtimeNode, deviceId, active, signal) {
     node.accountId = accountIdFor(harness, node)
     throwIfAborted(signal)
     if (!Number.isSafeInteger(node.accountId)) throw new Error("identity setup failed")
-    if (active) await setStamina(harness, node, signal)
+    if (active) {
+        // R-G04 参加门：参战身份是新账号，按"已解锁领主战"准备
+        unlockQuestJoinGate(harness, node, BOSS_QUEST)
+        await setStamina(harness, node, signal)
+    }
     throwIfAborted(signal)
     return node
 }

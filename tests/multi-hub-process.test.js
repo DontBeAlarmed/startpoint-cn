@@ -24,6 +24,7 @@ const {
     searchRoom,
     signUp,
     startPlayers,
+    unlockQuestJoinGate,
 } = require("./helpers/multi-hub-battle-flow")
 
 const timedQuest = Object.freeze({ category: 8, questId: 1001 })
@@ -111,6 +112,10 @@ test("three compiled CN processes share trusted Hub state while keeping local se
     await signUp(harness, host, 10101)
     await signUp(harness, clientB, 20202)
     await signUp(harness, clientC, 30303)
+    // R-G04 参加门：驾驭层身份是新账号，按"已解锁领主战与试炼任务"准备
+    for (const node of [host, clientB, clientC]) {
+        for (const quest of [BOSS_QUEST, ticketQuest]) unlockQuestJoinGate(harness, node, quest)
+    }
     await Promise.all([host, clientB, clientC].map(node => setPlayerField(
         harness,
         node,
@@ -174,7 +179,11 @@ test("three compiled CN processes share trusted Hub state while keeping local se
             questId: timedQuest.questId,
         },
     )
-    await denied.waitFor(message => message[0] === 3 && message[1] === "HANDSHAKE_DENIED")
+    // R-09（b9b3a58c）握手拒绝分级：可恢复拒绝走优雅 Denied [1, 文案 key]，
+    // viewer 冲突对应 multibattle_room_not_found；Fatal [3] 只留给协议级错误
+    await denied.waitFor(message => (
+        message[0] === 1 && message[1] === "multibattle_room_not_found"
+    ))
     const unaffected = await searchRoom(harness, clientB, timedRoom)
     assert.equal(unaffected.body.data.room_exists, true)
     harness.withDatabase(clientC.dataKey, database => {
