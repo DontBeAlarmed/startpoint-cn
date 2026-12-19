@@ -734,6 +734,48 @@ async function main() {
     assert.equal(db.prepare("SELECT COUNT(*) AS count FROM players_active_quests").get().count, 0)
     assert.equal(activeQuests[17], undefined)
 
+    // 对照（负例）：分数低于首档分数线——编排器判定未通关。履历照写，但不得写
+    // 进度行、不得发档位奖励，任务战斗事实记为未通关（防止判定恒真）。
+    activeQuests[17] = {
+        questId: 1102,
+        category: 27,
+        useBossBoostPoint: false,
+        useBoostPoint: false,
+        isAutoStartMode: false,
+        isMulti: false,
+        playId: "score-below-border-play",
+        continueCount: 0,
+    }
+    db.prepare(`
+        INSERT INTO players_active_quests (player_id, play_id, quest_id, category)
+        VALUES (?, ?, ?, ?)
+    `).run(17, "score-below-border-play", 1102, 27)
+    const beforeBelowBorder = {
+        progress: db.prepare("SELECT * FROM quest_progress ORDER BY category, quest_id").all(),
+        item40501: itemCount(40501),
+        item40502: itemCount(40502),
+        facts: missionFactsAccomplished.length,
+    }
+    const belowBorder = await finish(fastify, { is_accomplished: false, score: 1 })
+    assert.equal(belowBorder.statusCode, 200, belowBorder.body)
+    assert.deepEqual(
+        db.prepare("SELECT * FROM quest_progress ORDER BY category, quest_id").all(),
+        beforeBelowBorder.progress,
+        "低于首档分数线不得写进度行",
+    )
+    assert.equal(itemCount(40501), beforeBelowBorder.item40501, "低于首档分数线不得发档位奖励")
+    assert.equal(itemCount(40502), beforeBelowBorder.item40502, "低于首档分数线不得发档位奖励")
+    assert.deepEqual(db.prepare(
+        "SELECT play_id, score FROM score_history WHERE play_id = ?",
+    ).get("score-below-border-play"), {
+        play_id: "score-below-border-play",
+        score: 1,
+    }, "战斗履历照写")
+    assert.equal(missionFactsAccomplished.length, beforeBelowBorder.facts + 1)
+    assert.equal(missionFactsAccomplished.at(-1), false, "任务战斗事实按分数线判定为未通关")
+    assert.equal(db.prepare("SELECT COUNT(*) AS count FROM players_active_quests").get().count, 0)
+    assert.equal(activeQuests[17], undefined)
+
     activeQuests[17] = {
         questId: 1101,
         category: 1,
@@ -770,7 +812,8 @@ async function main() {
     )
     assert.equal(db.prepare("SELECT COUNT(*) AS count FROM players_active_quests").get().count, 1)
     assert.ok(activeQuests[17])
-    assert.equal(scoreRecordCalls, 2)
+    // 首通结算 + 打满计时结算 + 低于首档分数线的负例（履历照写）各记一次
+    assert.equal(scoreRecordCalls, 3)
 
     activeQuests[17] = {
         questId: 1101,
