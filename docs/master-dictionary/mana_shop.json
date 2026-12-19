@@ -37,7 +37,7 @@
       "name": "start_time",
       "as3Type": "Number",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 16,
@@ -79,7 +79,7 @@
       "name": "price",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 18,
@@ -100,7 +100,7 @@
       "name": "end_time",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 19,
@@ -149,7 +149,7 @@
       "name": "buy_max_count",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 21,

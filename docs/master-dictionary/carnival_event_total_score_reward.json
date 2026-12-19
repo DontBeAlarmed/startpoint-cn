@@ -38,84 +38,84 @@
       "name": "reward6_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 21,
       "name": "reward6_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 18,
       "name": "reward5_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 18,
       "name": "reward5_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 15,
       "name": "reward4_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 15,
       "name": "reward4_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 12,
       "name": "reward3_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 12,
       "name": "reward3_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 9,
       "name": "reward2_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 9,
       "name": "reward2_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 6,
       "name": "reward1_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 6,
       "name": "reward1_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 3,

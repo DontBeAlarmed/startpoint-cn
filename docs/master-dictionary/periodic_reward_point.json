@@ -69,7 +69,7 @@
       "name": "max_reward_point",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": null,

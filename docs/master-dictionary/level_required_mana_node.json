@@ -36,42 +36,42 @@
       "name": "ability_6_level",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 4,
       "name": "ability_5_level",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 3,
       "name": "ability_4_level",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 2,
       "name": "ability_3_level",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 1,
       "name": "ability_2_level",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 0,
       "name": "ability_1_level",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     }
   ]
 }

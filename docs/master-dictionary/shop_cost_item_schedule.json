@@ -52,7 +52,7 @@
       "name": "end_time",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 12,
         "noneOrEmpty": 0,
@@ -87,7 +87,7 @@
       "name": "cost_item2",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -100,7 +100,7 @@
       "name": "cost_item1",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,

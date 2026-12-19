@@ -261,7 +261,7 @@
       "name": "result_rank_ss_score",
       "as3Type": "Number",
       "parseRule": "float",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 107,
         "noneOrEmpty": 0,
@@ -274,7 +274,7 @@
       "name": "result_rank_s_score",
       "as3Type": "Number",
       "parseRule": "float",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 107,
         "noneOrEmpty": 0,
@@ -287,7 +287,7 @@
       "name": "result_rank_b_score",
       "as3Type": "Number",
       "parseRule": "float",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 107,
         "noneOrEmpty": 0,
@@ -300,7 +300,7 @@
       "name": "result_rank_a_score",
       "as3Type": "Number",
       "parseRule": "float",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 107,
         "noneOrEmpty": 0,
@@ -663,7 +663,7 @@
       "name": "battle_reward_rp",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -676,7 +676,7 @@
       "name": "battle_reward_pool_exp",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -689,7 +689,7 @@
       "name": "battle_reward_mana",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -713,7 +713,7 @@
       "name": "battle_reward_exp",
       "as3Type": "int",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -726,7 +726,7 @@
       "name": "battle_recommended_element",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 0,

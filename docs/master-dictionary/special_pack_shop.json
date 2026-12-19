@@ -45,7 +45,7 @@
       "name": "start_time",
       "as3Type": "Number",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 1,
@@ -87,7 +87,7 @@
       "name": "price",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 2,
@@ -129,49 +129,49 @@
       "name": "kind6",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 42,
       "name": "kind5",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 39,
       "name": "kind4",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 36,
       "name": "kind3",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 33,
       "name": "kind2",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 30,
       "name": "kind1",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 22,
       "name": "end_time",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 5,
@@ -227,7 +227,7 @@
       "name": "buy_max_count",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     }
   ]
 }

@@ -375,7 +375,7 @@
       "name": "first_time_clear_reward_id",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 0,
@@ -622,7 +622,7 @@
       "name": "battle_reward_rp",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -635,7 +635,7 @@
       "name": "battle_reward_pool_exp",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -648,7 +648,7 @@
       "name": "battle_reward_mana",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -672,7 +672,7 @@
       "name": "battle_reward_exp",
       "as3Type": "int",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -685,7 +685,7 @@
       "name": "battle_recommended_element",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 0,

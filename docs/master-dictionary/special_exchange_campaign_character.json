@@ -14,7 +14,12 @@
     }
   ],
   "serverBundle": {
-    "present": false
+    "present": true,
+    "consumers": [
+      "src/content/converters/special-exchange.ts",
+      "src/content/sync/table-registry.ts",
+      "src/lib/special-exchange/catalog.ts"
+    ]
   },
   "enumRefs": [],
   "columns": [

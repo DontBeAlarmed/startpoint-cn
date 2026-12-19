@@ -35,21 +35,21 @@
       "name": "old_players_days_until_end_of_period",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 6,
       "name": "new_players_days_until_end_of_period",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 1,
       "name": "name",
       "as3Type": "String",
       "parseRule": "string",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 7,
@@ -63,21 +63,21 @@
       "name": "campaign_start_time",
       "as3Type": "Number",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 2,
       "name": "campaign_gacha",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 5,
       "name": "campaign_end_time",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     }
   ]
 }

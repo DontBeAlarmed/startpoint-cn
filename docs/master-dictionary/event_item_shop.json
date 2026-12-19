@@ -39,7 +39,7 @@
       "name": "start_time",
       "as3Type": "Number",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 9,
@@ -109,35 +109,35 @@
       "name": "kind6",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 47,
       "name": "kind5",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 44,
       "name": "kind4",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 41,
       "name": "kind3",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 38,
       "name": "kind2",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": null,
@@ -151,7 +151,7 @@
       "name": "kind1",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 8,
@@ -179,7 +179,7 @@
       "name": "end_time",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 3,
@@ -214,28 +214,28 @@
       "name": "cost_item4",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 23,
       "name": "cost_item3",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 21,
       "name": "cost_item2",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 19,
       "name": "cost_item1",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 6,
@@ -249,7 +249,7 @@
       "name": "buy_max_count",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     }
   ]
 }

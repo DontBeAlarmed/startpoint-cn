@@ -14,7 +14,12 @@
     }
   ],
   "serverBundle": {
-    "present": false
+    "present": true,
+    "consumers": [
+      "src/content/converters/opening-ability.ts",
+      "src/content/sync/table-registry.ts",
+      "src/lib/opening-bonus.ts"
+    ]
   },
   "enumRefs": [
     "AbilityAwakeKind"

@@ -42,7 +42,7 @@
       "name": "cost_item_count",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     }
   ]
 }

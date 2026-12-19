@@ -14,7 +14,12 @@
     }
   ],
   "serverBundle": {
-    "present": false
+    "present": true,
+    "consumers": [
+      "src/content/converters/growth-fund.ts",
+      "src/content/sync/table-registry.ts",
+      "src/lib/growth-fund-content.ts"
+    ]
   },
   "enumRefs": [
     "GrowthFundKind",
@@ -26,84 +31,84 @@
       "name": "thumbnail_id",
       "as3Type": "String",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 17,
       "name": "reward_number_text",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 18,
       "name": "reward_detail_description",
       "as3Type": "String",
       "parseRule": "string",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 3,
       "name": "quest_thumbnail_id",
       "as3Type": "String",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 16,
       "name": "name",
       "as3Type": "String",
       "parseRule": "string",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 14,
       "name": "kind2",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 11,
       "name": "kind1",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 7,
       "name": "fund_kind",
       "as3Type": "GrowthFundKind",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 15,
       "name": "free_vmoney_num",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 1,
       "name": "display_order",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 14,
       "name": "charge_vmoney_num",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 0,
       "name": "bonus_id",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     }
   ]
 }

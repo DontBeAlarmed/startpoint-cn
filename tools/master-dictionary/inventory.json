@@ -1,12 +1,12 @@
 {
     "version": 1,
-    "generatedAt": "2026-10-25T16:56:18.928Z",
+    "generatedAt": "2026-12-19T04:35:19.052Z",
     "clientRoot": "../wf-cn-client-as3-20261014",
     "counts": {
         "valuesClasses": 423,
         "entries": 418,
         "unresolved": 5,
-        "withServerBundle": 75,
+        "withServerBundle": 83,
         "withDecodedCnView": 378
     },
     "entries": [
@@ -55,7 +55,8 @@
                 }
             ],
             "serverBundle": {
-                "present": false
+                "present": true,
+                "topKeys": 436
             }
         },
         {
@@ -87,7 +88,8 @@
                 }
             ],
             "serverBundle": {
-                "present": false
+                "present": true,
+                "topKeys": 2972
             }
         },
         {
@@ -1664,7 +1666,7 @@
             ],
             "serverBundle": {
                 "present": true,
-                "topKeys": 52
+                "topKeys": 53
             }
         },
         {
@@ -3416,7 +3418,8 @@
                 }
             ],
             "serverBundle": {
-                "present": false
+                "present": true,
+                "topKeys": 36
             }
         },
         {
@@ -3673,7 +3676,8 @@
                 }
             ],
             "serverBundle": {
-                "present": false
+                "present": true,
+                "topKeys": 496
             }
         },
         {
@@ -5725,7 +5729,8 @@
                 }
             ],
             "serverBundle": {
-                "present": false
+                "present": true,
+                "topKeys": 222
             }
         },
         {
@@ -5800,7 +5805,8 @@
                 }
             ],
             "serverBundle": {
-                "present": false
+                "present": true,
+                "topKeys": 27
             }
         },
         {
@@ -5816,7 +5822,8 @@
                 }
             ],
             "serverBundle": {
-                "present": false
+                "present": true,
+                "topKeys": 5
             }
         },
         {
@@ -5832,7 +5839,8 @@
                 }
             ],
             "serverBundle": {
-                "present": false
+                "present": true,
+                "topKeys": 32
             }
         },
         {

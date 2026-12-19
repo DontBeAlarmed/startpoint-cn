@@ -51,14 +51,14 @@
       "name": "cost_number",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 2,
       "name": "cost_kind",
       "as3Type": "TradeCostKind",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 5,

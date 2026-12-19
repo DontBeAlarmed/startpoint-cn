@@ -14,7 +14,12 @@
     }
   ],
   "serverBundle": {
-    "present": false
+    "present": true,
+    "consumers": [
+      "src/content/converters/special-exchange.ts",
+      "src/content/sync/table-registry.ts",
+      "src/lib/special-exchange/catalog.ts"
+    ]
   },
   "enumRefs": [],
   "columns": [
@@ -23,84 +28,84 @@
       "name": "type",
       "as3Type": "ExchangeCampaignType",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 0,
       "name": "string_id",
       "as3Type": "String",
       "parseRule": "string",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 9,
       "name": "special_exchange_ticket_item_id",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 2,
       "name": "scene",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 16,
       "name": "reason_id",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 12,
       "name": "product_thumbnail",
       "as3Type": "String",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 11,
       "name": "product_price",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 10,
       "name": "product_obtain_source",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 13,
       "name": "product_name",
       "as3Type": "String",
       "parseRule": "string",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 1,
       "name": "name",
       "as3Type": "String",
       "parseRule": "string",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 14,
       "name": "how_to_play",
       "as3Type": "Object",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 8,
       "name": "header_background_image",
       "as3Type": "String",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 7,

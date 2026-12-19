@@ -14,7 +14,12 @@
     }
   ],
   "serverBundle": {
-    "present": false
+    "present": true,
+    "consumers": [
+      "src/content/converters/quest.ts",
+      "src/content/sync/table-registry.ts",
+      "src/lib/quest/solo-time-attack-content.ts"
+    ]
   },
   "enumRefs": [
     "GeneralRewardKind"

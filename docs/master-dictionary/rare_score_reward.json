@@ -38,7 +38,7 @@
       "name": "probability",
       "as3Type": "Number",
       "parseRule": "float",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 19,
         "noneOrEmpty": 0,
@@ -51,7 +51,7 @@
       "name": "kind",
       "as3Type": "QuestRewardKind",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 59,
         "noneOrEmpty": 66,

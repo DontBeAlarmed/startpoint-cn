@@ -118,7 +118,7 @@
       "name": "reward5_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 5,
         "noneOrEmpty": 55,
@@ -131,7 +131,7 @@
       "name": "reward5_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 5,
         "noneOrEmpty": 55,
@@ -144,7 +144,7 @@
       "name": "reward4_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 5,
         "noneOrEmpty": 28,
@@ -157,7 +157,7 @@
       "name": "reward4_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 5,
         "noneOrEmpty": 28,
@@ -170,7 +170,7 @@
       "name": "reward3_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 54,
@@ -183,7 +183,7 @@
       "name": "reward3_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 54,
@@ -196,7 +196,7 @@
       "name": "reward2_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 7,
         "noneOrEmpty": 54,
@@ -209,7 +209,7 @@
       "name": "reward2_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 7,
         "noneOrEmpty": 54,
@@ -222,7 +222,7 @@
       "name": "reward1_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 5,
         "noneOrEmpty": 27,
@@ -235,7 +235,7 @@
       "name": "reward1_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 5,
         "noneOrEmpty": 27,

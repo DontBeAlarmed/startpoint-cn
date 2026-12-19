@@ -30,21 +30,21 @@
       "name": "reward_kind",
       "as3Type": "GeneralRewardKind",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 4,
       "name": "number_per_capsule",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 0,
       "name": "multiplied_reward_id",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 1,
@@ -58,14 +58,14 @@
       "name": "feature_kind",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 5,
       "name": "capsule_number",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only"
+      "status": "server-used"
     }
   ]
 }

@@ -42,7 +42,7 @@
       "name": "reward9_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 50,
@@ -55,7 +55,7 @@
       "name": "reward9_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 50,
@@ -68,7 +68,7 @@
       "name": "reward8_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 50,
@@ -81,7 +81,7 @@
       "name": "reward8_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 50,
@@ -94,7 +94,7 @@
       "name": "reward7_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 44,
@@ -107,7 +107,7 @@
       "name": "reward7_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 44,
@@ -120,7 +120,7 @@
       "name": "reward6_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 43,
@@ -133,7 +133,7 @@
       "name": "reward6_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 43,
@@ -146,7 +146,7 @@
       "name": "reward5_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 37,
@@ -159,7 +159,7 @@
       "name": "reward5_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 37,
@@ -172,7 +172,7 @@
       "name": "reward4_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 36,
@@ -185,7 +185,7 @@
       "name": "reward4_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 36,
@@ -198,7 +198,7 @@
       "name": "reward3_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 35,
@@ -211,7 +211,7 @@
       "name": "reward3_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 35,
@@ -224,7 +224,7 @@
       "name": "reward2_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 35,
@@ -237,7 +237,7 @@
       "name": "reward2_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 35,
@@ -250,7 +250,7 @@
       "name": "reward1_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 7,
         "noneOrEmpty": 35,
@@ -263,7 +263,7 @@
       "name": "reward1_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 7,
         "noneOrEmpty": 35,
@@ -276,7 +276,7 @@
       "name": "reward10_number",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 50,
@@ -289,7 +289,7 @@
       "name": "reward10_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 50,

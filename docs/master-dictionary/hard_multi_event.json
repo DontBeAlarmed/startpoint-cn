@@ -62,7 +62,7 @@
       "name": "periodic_reward_point_id",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 1,

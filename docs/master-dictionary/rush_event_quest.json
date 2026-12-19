@@ -265,7 +265,7 @@
       "name": "round",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 0,
@@ -379,7 +379,7 @@
       "name": "folder_id",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 0,
@@ -613,7 +613,7 @@
       "name": "battle_reward_rp",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 0,
@@ -626,7 +626,7 @@
       "name": "battle_reward_pool_exp",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 0,
@@ -639,7 +639,7 @@
       "name": "battle_reward_mana",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 0,
@@ -665,7 +665,7 @@
       "name": "battle_reward_exp",
       "as3Type": "int",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 0,
