@@ -335,6 +335,48 @@ test("migrated legacy gameplay settings rows default rush compatibility to enabl
     assert.equal(getServerGameplaySettingsSync().rush700011To700017CompatibilityEnabled, true)
 })
 
+test("the rescue fragment rewards default flip only applies to new rows; stored values survive", t => {
+    const paths = temporaryPaths(t)
+    fs.mkdirSync(path.dirname(paths.databaseFile), { recursive: true })
+    const legacyDatabase = new Database(paths.databaseFile)
+    // 翻转前的表结构：该列默认 1。存量库里管理员没改过时，行里存的就是旧默认值
+    legacyDatabase.exec(`
+        CREATE TABLE server_gameplay_settings (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            drop_multiplier INTEGER NOT NULL CHECK (drop_multiplier BETWEEN 1 AND 10),
+            multi_rescue_fragment_rewards_enabled INTEGER NOT NULL DEFAULT 1,
+            updated_at TEXT NOT NULL
+        )
+    `)
+    legacyDatabase.prepare(`
+        INSERT INTO server_gameplay_settings (id, drop_multiplier, multi_rescue_fragment_rewards_enabled, updated_at)
+        VALUES (1, 5, 1, '2024-08-14T12:00:00.000Z')
+    `).run()
+    legacyDatabase.close()
+
+    data.initializeDatabase({ paths })
+
+    const { getServerGameplaySettingsSync } = require(
+        path.join(__dirname, "../src/data/domains/server-settings.ts"),
+    )
+    assert.equal(
+        getServerGameplaySettingsSync().multiRescueFragmentRewardsEnabled,
+        true,
+        "存量行已存的旧默认 1 不得被新默认 0 覆盖",
+    )
+
+    getDb().prepare(
+        "UPDATE server_gameplay_settings SET multi_rescue_fragment_rewards_enabled = 0 WHERE id = 1",
+    ).run()
+    data.closeDatabase()
+    data.initializeDatabase({ paths })
+    assert.equal(
+        getServerGameplaySettingsSync().multiRescueFragmentRewardsEnabled,
+        false,
+        "管理员关闭后的 0 同样保留",
+    )
+})
+
 test("quest score rewards use the persisted multiplier instead of DROP_MULTIPLIER", t => {
     const domainPath = path.join(__dirname, "../src/data/domains/server-settings.ts")
     assert.equal(fs.existsSync(domainPath), true, "server settings domain must exist")
