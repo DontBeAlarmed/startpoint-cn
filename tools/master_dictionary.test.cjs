@@ -29,17 +29,24 @@ function loadDictionary(tableName) {
     return JSON.parse(fs.readFileSync(path.join(dictRoot, `${resolved}.json`), "utf8"))
 }
 
-function collectBundleKeys(value, keys, depth = 0) {
-    if (depth > 6 || value === null || typeof value !== "object") return
-    if (Array.isArray(value)) {
-        for (const item of value) collectBundleKeys(item, keys, depth + 1)
-        return
-    }
-    for (const [key, child] of Object.entries(value)) {
-        keys.add(key)
-        collectBundleKeys(child, keys, depth + 1)
-    }
+// 任何层级都不是列语义的通用键；id 只在顶层（行主键镜像）豁免，嵌套的 id 是携带字段
+const NON_DATA_KEY = /^(id|player_id|version|_comment)$/
+// 别名的分类标记：不指向字典列
+const CLASS_MARKERS = new Set(["__server-only__", "__server-derived__", "__cross-table__"])
+
+// 键路径的最后一段
+function lastKeyPathSegment(keyPath) {
+    return keyPath.slice(keyPath.lastIndexOf(".") + 1)
 }
+
+// 别名的全部目标列：字符串是一个目标，数组是多个（服务端把 N 个同构槽位
+// 归一化成数组键时，如 rewards[].kind ↔ reward1_kind … reward6_kind）
+function aliasTargets(aliased) {
+    return Array.isArray(aliased) ? aliased : [aliased]
+}
+
+// 键集合与路径的收集在生成器里（indexBundle），与字典状态标记共用同一实现
+const { indexBundle } = require("./master-dictionary/generate.cjs")
 
 test("completeness audit: high-value tables' server-carried fields are all inventoried", () => {
     const audited = [
@@ -52,31 +59,51 @@ test("completeness audit: high-value tables' server-carried fields are all inven
         "world_story_event_boss_battle_quest", "solo_time_attack_event_quest",
         "daily_exp_mana_event_quest", "daily_week_event_quest", "carnival_event_quest",
         "rush_event_quest", "score_attack_event_quest",
+        // 第三批：其余不受该缺口影响的内置资产表（别名逐键按 Values 构造器原文
+        // 核对列号；只带行键的表一并列出，新增携带字段时审计会报出来）
+        "ability", "ability_soul", "bond_token_exchange", "boss_coin_shop", "box_gacha",
+        "box_reward", "carnival_event_total_score_reward", "character", "character_election",
+        "character_level", "clear_reward", "encyclopedia",
+        "equipment_gacha_movie_probability", "event_item_shop", "ex_ability", "ex_boost",
+        "ex_status", "general_shop", "growth_fund", "hard_multi_event", "leader_ability",
+        "level_required_mana_node", "mana_board2_open_condition", "mana_board",
+        "mana_node_awake", "mana_shop", "pass_card_event", "pass_card_reward",
+        "periodic_reward", "periodic_reward_point", "player_history",
+        "player_history_card_background", "player_history_challenge_single_boss",
+        "player_history_topic", "raid_event", "raid_event_overall_reward",
+        "ranking_event_ranking_reward", "rare_score_reward", "reward_campaign",
+        "reward_element_map", "rush_event_quest_folder", "rush_event_ranking_reward",
+        "score_attack_border_reward", "shop_cost_item_schedule",
+        "solo_time_attack_clear_time_reward", "special_exchange_campaign",
+        "special_exchange_campaign_character", "special_exchange_campaign_equipment",
+        "special_pack_shop", "stamina_campaign", "star_crumb_exchange",
+        "star_crumb_exchange_cost", "star_grain_shop", "stars_gacha_campaign",
+        "story_join_character", "treasure_shop",
     ]
     for (const serverTable of audited) {
         const bundlePath = path.join(projectRoot, "assets", `${serverTable}.json`)
         if (!fs.existsSync(bundlePath)) continue
         const dictionary = loadDictionary(serverTable)
         const dictionaryNames = new Set(dictionary.columns.map(column => column.name))
-        const keys = new Set()
-        collectBundleKeys(JSON.parse(fs.readFileSync(bundlePath, "utf8")), keys)
-        const dataKeys = [...keys].filter(key => (
-            // 排除行主键（数字 id / 通用非数据键）——它们不是列语义
-            !/^(id|player_id|version|_comment)$/.test(key) && !/^\d+$/.test(key)
-        ))
+        const bundle = indexBundle(JSON.parse(fs.readFileSync(bundlePath, "utf8")), serverTable)
+        const dataKeyPaths = [...bundle.paths]
+            .filter(keyPath => !(
+                bundle.topPaths.has(keyPath) && NON_DATA_KEY.test(lastKeyPathSegment(keyPath))
+            ))
+            .sort()
         const aliases = bundleKeyAliases[serverTable] ?? {}
         const missing = []
-        for (const key of dataKeys) {
+        for (const keyPath of dataKeyPaths) {
+            const key = lastKeyPathSegment(keyPath)
             const snake = key.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase()
-            const aliased = aliases[key]
+            // 路径别名优先（rewards[].id），其次裸键名别名
+            const aliased = aliases[keyPath] ?? aliases[key]
             const known = dictionaryNames.has(snake) || dictionaryNames.has(key)
                 || (aliased !== undefined && (
-                    aliased === "__server-only__"
-                    || aliased === "__server-derived__"
-                    || aliased === "__cross-table__"
-                    || dictionaryNames.has(aliased)
+                    CLASS_MARKERS.has(aliased)
+                    || aliasTargets(aliased).every(target => dictionaryNames.has(target))
                 ))
-            if (!known) missing.push(key)
+            if (!known) missing.push(keyPath)
         }
         assert.deepEqual(missing, [],
             `${serverTable}: 服务端携带但客户端字典无此列（键名映射缺口）`)

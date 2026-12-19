@@ -139,7 +139,9 @@
     "sPlusRankTime": "battle_rank_ss_time",
     "sPlusRewardId": "battle_rank_ss_reward_id",
     "sRankTime": "battle_rank_s_time",
-    "scoreRewardGroupId": "battle_score_reward_group_id"
+    "scoreRewardGroupId": "battle_score_reward_group_id",
+    "availableFromMs": "__server-derived__",
+    "availableUntilMs": "__server-derived__"
   },
   "item": {
     "commonRewardCounts": "__server-derived__",
@@ -219,7 +221,9 @@
     "rankPointReward": "battle_reward_rp",
     "sPlusRankTime": "__server-only__",
     "sRankTime": "__server-only__",
-    "scoreRewardGroupId": "battle_reward_group_id"
+    "scoreRewardGroupId": "battle_reward_group_id",
+    "availableFromMs": "__server-derived__",
+    "availableUntilMs": "__server-derived__"
   },
   "daily_week_event_quest": {
     "aRankTime": "__server-only__",
@@ -232,7 +236,9 @@
     "rankPointReward": "battle_reward_rp",
     "sPlusRankTime": "__server-only__",
     "sRankTime": "__server-only__",
-    "scoreRewardGroupId": "battle_reward_group_id"
+    "scoreRewardGroupId": "battle_reward_group_id",
+    "availableFromMs": "__server-derived__",
+    "availableUntilMs": "__server-derived__"
   },
   "carnival_event_quest": {
     "aRankTime": "__server-only__",
@@ -249,7 +255,9 @@
     "sPlusRankTime": "__server-only__",
     "sRankTime": "__server-only__",
     "scoreRewardGroupId": "battle_reward_group_id",
-    "timeLimitMs": "__server-derived__"
+    "timeLimitMs": "__server-derived__",
+    "availableFromMs": "__server-derived__",
+    "availableUntilMs": "__server-derived__"
   },
   "rush_event_quest": {
     "aRankTime": "__server-only__",
@@ -267,7 +275,9 @@
     "rushEventRound": "round",
     "sPlusRankTime": "__server-only__",
     "sRankTime": "__server-only__",
-    "scoreRewardGroupId": "battle_reward_group_id"
+    "scoreRewardGroupId": "battle_reward_group_id",
+    "availableFromMs": "__server-derived__",
+    "availableUntilMs": "__server-derived__"
   },
   "score_attack_event_quest": {
     "aRankScore": "result_rank_a_score",
@@ -285,6 +295,591 @@
     "scoreAttackQuestId": "__server-derived__",
     "scoreRewardGroupId": "battle_reward_group_id",
     "ssRankScore": "result_rank_ss_score",
-    "timeLimitMs": "__server-derived__"
+    "timeLimitMs": "__server-derived__",
+    "availableFromMs": "__server-derived__",
+    "availableUntilMs": "__server-derived__"
+  },
+  "clear_reward": {
+    "count": "kind",
+    "id": "kind",
+    "name": "__server-only__",
+    "type": "kind"
+  },
+  "rare_score_reward": {
+    "count": "kind",
+    "id": "kind",
+    "name": "__server-only__",
+    "rarity": "probability",
+    "type": "kind"
+  },
+  "box_reward": {
+    "available": "capsule_number",
+    "count": "number_per_capsule",
+    "id": "multiplied_reward_id",
+    "tier": "feature_kind",
+    "type": "reward_kind"
+  },
+  "box_gacha": {
+    "availableCounts": "__server-derived__",
+    "count": "cost_number",
+    "itemId": "cost_kind"
+  },
+  "periodic_reward": {
+    "count": "item",
+    "itemId": "item",
+    "kind": "item",
+    "probability": "item_drop_probability"
+  },
+  "periodic_reward_point": {
+    "maxPoint": "max_reward_point"
+  },
+  "hard_multi_event": {
+    "periodicPointId": "periodic_reward_point_id"
+  },
+  "ex_boost": {
+    "count": "cost_item_count",
+    "tier": "__server-derived__",
+    "element": "usable_kind_element"
+  },
+  "equipment_gacha_movie_probability": {
+    "guaranteeProbabilityTreasureUp3To4": "guarantee_probability_treasure_up_3_to_4",
+    "guaranteeProbabilityTreasureUp3To5": "guarantee_probability_treasure_up_3_to_5",
+    "guaranteeProbabilityTreasureUp4To5": "guarantee_probability_treasure_up_4_to_5",
+    "probabilityTreasureUp3To4": "probability_treasure_up_3_to_4",
+    "probabilityTreasureUp3To5": "probability_treasure_up_3_to_5",
+    "probabilityTreasureUp4To5": "probability_treasure_up_4_to_5"
+  },
+  "stars_gacha_campaign": {
+    "availableFrom": "campaign_start_time",
+    "availableUntil": "campaign_end_time",
+    "campaignId": "__server-derived__",
+    "gachaId": "campaign_gacha",
+    "newPlayerDays": "new_players_days_until_end_of_period",
+    "oldPlayerDays": "old_players_days_until_end_of_period",
+    "title": "name"
+  },
+  "character_election": {
+    "endTime": "__server-derived__",
+    "keywordIds": "__cross-table__",
+    "startTime": "__server-derived__"
+  },
+  "level_required_mana_node": {
+    "abilityLevels": [
+      "ability_1_level",
+      "ability_2_level",
+      "ability_3_level",
+      "ability_4_level",
+      "ability_5_level",
+      "ability_6_level"
+    ]
+  },
+  "reward_campaign": {
+    "categories": "__server-derived__",
+    "dayOfWeek": "repeat_kind",
+    "endAtMs": "__server-derived__",
+    "id": "__server-derived__",
+    "keyQueries": "quest_kind",
+    "rate": "reward_kind",
+    "resetTimeMs": "__server-derived__",
+    "startAtMs": "__server-derived__"
+  },
+  "score_attack_border_reward": {
+    "[].id": "__server-derived__",
+    "[].rewards": "__server-derived__",
+    "[].rewards[].amount": [
+      "reward1_number",
+      "reward2_number",
+      "reward3_number",
+      "reward4_number",
+      "reward5_number",
+      "reward6_number"
+    ],
+    "[].rewards[].id": [
+      "reward1_kind",
+      "reward2_kind",
+      "reward3_kind",
+      "reward4_kind",
+      "reward5_kind",
+      "reward6_kind"
+    ],
+    "[].rewards[].kind": [
+      "reward1_kind",
+      "reward2_kind",
+      "reward3_kind",
+      "reward4_kind",
+      "reward5_kind",
+      "reward6_kind"
+    ],
+    "[].score": "score_border"
+  },
+  "ranking_event_ranking_reward": {
+    "[].rank": "__server-derived__",
+    "[].rewards": "__server-derived__",
+    "[].rewards[].amount": [
+      "reward1_number",
+      "reward2_number",
+      "reward3_number",
+      "reward4_number",
+      "reward5_number",
+      "reward6_number",
+      "reward7_number",
+      "reward8_number",
+      "reward9_number",
+      "reward10_number"
+    ],
+    "[].rewards[].id": [
+      "reward1_kind",
+      "reward2_kind",
+      "reward3_kind",
+      "reward4_kind",
+      "reward5_kind",
+      "reward6_kind",
+      "reward7_kind",
+      "reward8_kind",
+      "reward9_kind",
+      "reward10_kind"
+    ],
+    "[].rewards[].kind": [
+      "reward1_kind",
+      "reward2_kind",
+      "reward3_kind",
+      "reward4_kind",
+      "reward5_kind",
+      "reward6_kind",
+      "reward7_kind",
+      "reward8_kind",
+      "reward9_kind",
+      "reward10_kind"
+    ]
+  },
+  "rush_event_quest_folder": {
+    "[].count": [
+      "reward1_number",
+      "reward2_number",
+      "reward3_number",
+      "reward4_number",
+      "reward5_number",
+      "reward6_number",
+      "reward7_number",
+      "reward8_number",
+      "reward9_number",
+      "reward10_number"
+    ],
+    "[].id": [
+      "reward1_kind",
+      "reward2_kind",
+      "reward3_kind",
+      "reward4_kind",
+      "reward5_kind",
+      "reward6_kind",
+      "reward7_kind",
+      "reward8_kind",
+      "reward9_kind",
+      "reward10_kind"
+    ],
+    "[].type": [
+      "reward1_kind",
+      "reward2_kind",
+      "reward3_kind",
+      "reward4_kind",
+      "reward5_kind",
+      "reward6_kind",
+      "reward7_kind",
+      "reward8_kind",
+      "reward9_kind",
+      "reward10_kind"
+    ]
+  },
+  "rush_event_ranking_reward": {
+    "[].fromRank": "rank_border_start",
+    "[].kind": "reward1_kind",
+    "[].kindId": "reward1_kind",
+    "[].number": "reward1_number",
+    "[].toRank": "rank_border_end"
+  },
+  "growth_fund": {
+    "kind": "fund_kind",
+    "kind.exQuestId": "fund_kind",
+    "kind.index": "fund_kind",
+    "kind.laiteRankThreshold": "fund_kind",
+    "kind.mainQuestId": "fund_kind",
+    "reward1": "kind1",
+    "reward1.kind": "kind1",
+    "reward2": "kind2",
+    "reward2.count": "kind2",
+    "reward2.itemId": "kind2",
+    "reward2.kind": "kind2",
+    "rewardDescription": "reward_detail_description"
+  },
+  "special_exchange_campaign": {
+    "campaignEndTimeMs": "__server-derived__",
+    "campaignId": "__server-derived__",
+    "campaignStartTimeMs": "__server-derived__",
+    "exchangeEndTimeMs": "__server-derived__",
+    "exchangeStartTimeMs": "__server-derived__",
+    "howToPlayRichText": "how_to_play",
+    "howToPlayTitleId": "how_to_play",
+    "obtainSource": "product_obtain_source",
+    "price": "product_price",
+    "productName": "product_name",
+    "ticketItemId": "special_exchange_ticket_item_id"
+  },
+  "general_shop": {
+    "availableFrom": "start_time",
+    "availableUntil": "end_time",
+    "costs": "__server-derived__",
+    "costs[].amount": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "costs[].id": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "costScheduleId": "cost_item_schedule_id",
+    "rewards": "__server-derived__",
+    "rewards[].count": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].id": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].type": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "stock": "buy_max_count",
+    "userCost": "__server-derived__",
+    "userCost.amount": "price",
+    "userCost.type": "price"
+  },
+  "event_item_shop": {
+    "availableFrom": "start_time",
+    "availableUntil": "end_time",
+    "costs": "__server-derived__",
+    "costs[].amount": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "costs[].id": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "rewards": "__server-derived__",
+    "rewards[].count": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].id": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].type": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "stock": "buy_max_count",
+    "userCost": "__server-derived__",
+    "userCost.amount": "price",
+    "userCost.type": "price"
+  },
+  "boss_coin_shop": {
+    "availableFrom": "start_time",
+    "availableUntil": "end_time",
+    "costs": "__server-derived__",
+    "costs[].amount": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "costs[].id": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "rewards": "__server-derived__",
+    "rewards[].count": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].id": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].type": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "stock": "buy_max_count",
+    "userCost": "__server-derived__",
+    "userCost.amount": "price",
+    "userCost.type": "price"
+  },
+  "star_grain_shop": {
+    "availableFrom": "start_time",
+    "availableUntil": "end_time",
+    "costs": "__server-derived__",
+    "costs[].amount": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "costs[].id": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "rewards": "__server-derived__",
+    "rewards[].count": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].id": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].type": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "stock": "buy_max_count",
+    "userCost": "__server-derived__",
+    "userCost.amount": "price",
+    "userCost.type": "price"
+  },
+  "treasure_shop": {
+    "availableFrom": "start_time",
+    "availableUntil": "end_time",
+    "costs": "__server-derived__",
+    "costs[].amount": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "costs[].id": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "rewards": "__server-derived__",
+    "rewards[].count": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].id": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].type": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "stock": "buy_max_count",
+    "userCost": "__server-derived__",
+    "userCost.amount": "price",
+    "userCost.id": "price",
+    "userCost.type": "price"
+  },
+  "special_pack_shop": {
+    "availableFrom": "start_time",
+    "availableUntil": "end_time",
+    "costs": "__server-derived__",
+    "costs[].amount": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "costs[].id": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "costScheduleId": "cost_item_schedule_id",
+    "passCardPoints": "__server-derived__",
+    "purchaseKind": "__server-derived__",
+    "rewards": "__server-derived__",
+    "rewards[].count": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].id": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "rewards[].type": [
+      "kind1",
+      "kind2",
+      "kind3",
+      "kind4",
+      "kind5",
+      "kind6"
+    ],
+    "specialExchangeCampaignId": "special_exchange_campaign_id",
+    "stock": "buy_max_count",
+    "userCost": "__server-derived__",
+    "userCost.amount": "price",
+    "userCost.type": "price"
+  },
+  "mana_shop": {
+    "availableFrom": "start_time",
+    "availableUntil": "end_time",
+    "costs": "__server-derived__",
+    "costs[].amount": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "costs[].id": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "rewards": "__server-derived__",
+    "rewards[].count": "__server-derived__",
+    "rewards[].type": "__server-derived__",
+    "stock": "buy_max_count",
+    "userCost": "__server-derived__",
+    "userCost.amount": "price",
+    "userCost.type": "__server-derived__"
+  },
+  "shop_cost_item_schedule": {
+    "[].availableFrom": "start_time",
+    "[].availableUntil": "end_time",
+    "[].costs": "__server-derived__",
+    "[].costs[].amount": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ],
+    "[].costs[].id": [
+      "cost_item1",
+      "cost_item2",
+      "cost_item3",
+      "cost_item4"
+    ]
+  },
+  "carnival_event_total_score_reward": {
+    "id": "__server-derived__",
+    "rewards": "__server-derived__",
+    "rewards[].amount": [
+      "reward1_number",
+      "reward2_number",
+      "reward3_number",
+      "reward4_number",
+      "reward5_number",
+      "reward6_number"
+    ],
+    "rewards[].id": [
+      "reward1_kind",
+      "reward2_kind",
+      "reward3_kind",
+      "reward4_kind",
+      "reward5_kind",
+      "reward6_kind"
+    ],
+    "rewards[].kind": [
+      "reward1_kind",
+      "reward2_kind",
+      "reward3_kind",
+      "reward4_kind",
+      "reward5_kind",
+      "reward6_kind"
+    ]
+  },
+  "character": {
+    "name": "__server-only__",
+    "skill_count": "__server-derived__"
+  },
+  "encyclopedia": {
+    "read": "__server-only__"
   }
 }

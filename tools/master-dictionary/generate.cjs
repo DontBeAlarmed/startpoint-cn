@@ -30,10 +30,12 @@ function loadBundleKeyAliases() {
         throw new Error(`bundle-key-aliases.json is unreadable: ${error.message}`)
     }
     const isPlainObject = value => value !== null && typeof value === "object" && !Array.isArray(value)
-    const isStringMap = value => isPlainObject(value)
-        && Object.values(value).every(target => typeof target === "string")
-    if (!isPlainObject(parsed) || !Object.values(parsed).every(isStringMap)) {
-        throw new Error("bundle-key-aliases.json is malformed: expected { table: { bundleKey: columnName } }")
+    // 别名目标：一个列名，或多个列名（服务端把 N 个同构槽位归一化成数组键）
+    const isAliasTarget = value => typeof value === "string"
+        || (Array.isArray(value) && value.length > 0 && value.every(name => typeof name === "string"))
+    if (!isPlainObject(parsed)
+        || !Object.values(parsed).every(table => isPlainObject(table) && Object.values(table).every(isAliasTarget))) {
+        throw new Error("bundle-key-aliases.json is malformed: expected { table: { bundleKey: columnName | [columnName, …] } }")
     }
     return parsed
 }
@@ -210,16 +212,61 @@ function sampleColumns(source, nestingDepth) {
 
 // ---------- 服务端对照 ----------
 
-function collectBundleKeys(value, keys, depth = 0) {
+// 行主键：纯数字，或数字用下划线拼成的复合键（如无限演武档位表的 "1_101"）
+const ROW_KEY = /^\d+(?:_\d+)*$/
+
+// 键路径：段之间以 . 相连，数组段记作 []（rewards[].amount、userCost.amount、[].id）
+function joinKeyPath(segments, key) {
+    let out = ""
+    for (const segment of segments) {
+        out += segment === "[]" ? "[]" : `${out === "" ? "" : "."}${segment}`
+    }
+    return out === "" ? key : `${out}.${key}`
+}
+
+// 服务端 bundle 的键集合（生成器与完备性审计共用同一实现）：
+// - keys：全部裸键名（行主键除外，任何深度）
+// - paths：键路径（段之间以 . 相连）——数组段记作 []，行主键段不记（行键 map 对列
+//   语义是透明的）。路径区分同名的嵌套键：rewards[].id 与 costs[].id 是不同的列族。
+// - topPaths：其中直接挂在 bundle 根对象上的路径。顶层的 id 是行主键镜像，
+//   嵌套在奖励条目里的 id 是携带字段，审计时区别对待。
+function collectBundleKeys(value, keys, paths, topPaths, stringRowKey, depth = 0, segments = [], isTop = true) {
     if (depth > 6 || value === null || typeof value !== "object") return
     if (Array.isArray(value)) {
-        for (const item of value) collectBundleKeys(item, keys, depth + 1)
+        for (const item of value) {
+            collectBundleKeys(item, keys, paths, topPaths, stringRowKey, depth + 1, [...segments, "[]"], false)
+        }
         return
     }
-    for (const [key, child] of Object.entries(value)) {
-        keys.add(key)
-        collectBundleKeys(child, keys, depth + 1)
+    const entries = Object.entries(value)
+    const isRowKey = key => ROW_KEY.test(key) || (isTop && stringRowKey !== null && stringRowKey.test(key))
+    const rowMap = entries.length > 0 && entries.every(([key]) => isRowKey(key))
+    for (const [key, child] of entries) {
+        const rowKey = isRowKey(key)
+        if (!rowKey) {
+            keys.add(key)
+            const keyPath = joinKeyPath(segments, key)
+            paths.add(keyPath)
+            if (isTop) topPaths.add(keyPath)
+        }
+        collectBundleKeys(
+            child, keys, paths, topPaths, stringRowKey, depth + 1,
+            rowKey || rowMap ? segments : [...segments, key], false,
+        )
     }
+}
+
+// 行主键不是纯数字的表（服务端以字符串 id 作行键）：只对 bundle 根对象的键生效
+const STRING_ROW_KEY_PATTERNS = Object.freeze({
+    "login_bonus.json": /^[a-z0-9_]+$/,
+    "shop_cost_item_schedule.json": /^[a-z0-9_]+$/,
+})
+
+function indexBundle(bundle, tableName = null) {
+    const index = { keys: new Set(), paths: new Set(), topPaths: new Set() }
+    const pattern = tableName === null ? null : STRING_ROW_KEY_PATTERNS[`${tableName}.json`] ?? null
+    collectBundleKeys(bundle, index.keys, index.paths, index.topPaths, pattern)
+    return index
 }
 
 function serverConsumers(tableName) {
@@ -261,24 +308,29 @@ function buildEntry(inventoryEntry) {
     const nestingDepth = inferNestingDepth(primary.logicalPath, inventoryEntry.tableName)
     const sampling = sampleColumns(primary, nestingDepth)
 
-    let bundleKeys = null
+    let bundle = null
     if (inventoryEntry.serverBundle.present) {
-        const keys = new Set()
         try {
-            collectBundleKeys(JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "assets", `${inventoryEntry.tableName}.json`), "utf8")), keys)
-            bundleKeys = keys
-        } catch { bundleKeys = null }
+            bundle = indexBundle(
+                JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "assets", `${inventoryEntry.tableName}.json`), "utf8")),
+                inventoryEntry.tableName,
+            )
+        } catch { bundle = null }
     }
     const consumers = serverConsumers(`${inventoryEntry.tableName}.json`)
     const aliasTargets = BUNDLE_KEY_ALIASES[inventoryEntry.tableName] ?? {}
+    // 别名键可以是裸键名，也可以是键路径（rewards[].id）
+    const carried = aliasKey => bundle !== null && (bundle.keys.has(aliasKey) || bundle.paths.has(aliasKey))
 
     const columns = parsed.columns.map(column => {
         const stat = sampling?.stats.find(s => s.index === column.index) ?? null
         const camel = toCamelCase(column.name)
-        const serverUsed = bundleKeys !== null
-            && (bundleKeys.has(column.name) || bundleKeys.has(camel)
-                || Object.keys(aliasTargets).some(key => (
-                    aliasTargets[key] === column.name && bundleKeys.has(key)
+        const serverUsed = bundle !== null
+            && (bundle.keys.has(column.name) || bundle.keys.has(camel)
+                || Object.entries(aliasTargets).some(([key, target]) => (
+                    (target === column.name
+                        || (Array.isArray(target) && target.includes(column.name)))
+                    && carried(key)
                 )))
         let status
         if (column.index === null || column.index > parsed.clientMaxColumn) {
@@ -376,4 +428,4 @@ function missingGeneratorInputs() {
 
 if (require.main === module) main()
 
-module.exports = { missingGeneratorInputs }
+module.exports = { missingGeneratorInputs, indexBundle }
