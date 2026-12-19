@@ -13,7 +13,8 @@ interface RescueMissionRow {
     missionId: number
     category: 1 | 2 | 3
     rangeKind: 2 | 5
-    ranks: readonly number[]
+    /** rangeKind 2：难度档（单个）；rangeKind 5：活动内关卡序号列表，空数组为不限。 */
+    selectors: readonly number[]
     eventId: number | null
 }
 
@@ -23,6 +24,10 @@ let cachedRows: readonly RescueMissionRow[] | null = null
 function rescueMissionRows(): readonly RescueMissionRow[] {
     if (cachedRows) return cachedRows
     const rows: RescueMissionRow[] = []
+    const parseList = (cell: unknown): number[] => {
+        const text = String(cell ?? "").trim()
+        return text === "" || text === "(None)" ? [] : text.split(",").map(Number)
+    }
     const scan = (category: 1 | 2 | 3, kindCol: number, table: string) => {
         const raw = require(`../../../assets/${table}`) as Record<string, unknown[][]>
         for (const [missionId, variants] of Object.entries(raw)) {
@@ -32,12 +37,10 @@ function rescueMissionRows(): readonly RescueMissionRow[] {
                 if (!Number.isSafeInteger(id)) continue
                 if (String(row[2]) !== "20") continue
                 if (kind === "2" && String(row[11]) !== "(None)" && String(row[11]) !== "") {
-                    rows.push({ missionId: id, category, rangeKind: 2, ranks: [Number(row[11])], eventId: null })
+                    rows.push({ missionId: id, category, rangeKind: 2, selectors: [Number(row[11])], eventId: null })
                 } else if (kind === "5" && String(row[8]) !== "") {
-                    const rankSelector = String(row[10] ?? "").trim()
-                    const ranks = rankSelector === "" || rankSelector === "(None)"
-                        ? [] : rankSelector.split(",").map(Number)
-                    rows.push({ missionId: id, category, rangeKind: 5, ranks, eventId: Number(row[8]) })
+                    // 降临范围任务的列表是活动内关卡序号（关卡 ID 末三位），不是难度档
+                    rows.push({ missionId: id, category, rangeKind: 5, selectors: parseList(row[10]), eventId: Number(row[8]) })
                 }
             }
         }
@@ -98,10 +101,17 @@ export function recordRescueBattleMissionCountersSync(
     if (isBoss && rank !== null && rank >= 1 && rank <= 5) {
         addMissionCounterSync(playerId, rescueClearQuery(rank))
     }
-    const adventEventId = Math.floor(Math.abs(input.questId) / 1000)
+    // 关卡 ID = 活动 ID × 1000 + 活动内关卡序号（客户端 Multi(AdventEvent) 按 1000 拆位）
+    const quest = Math.abs(input.questId)
+    const adventEventId = Math.floor(quest / 1000)
+    const adventQuestIndex = quest % 1000
     for (const row of rescueMissionRows()) {
         const matchesScope = row.rangeKind === 2 ? isBoss : isAdvent && row.eventId === adventEventId
-        if (!matchesScope || (row.ranks.length > 0 && (rank === null || !row.ranks.includes(rank)))) continue
+        if (!matchesScope) continue
+        // 降临任务列表比对的是关卡序号，不是难度档：两者并不总是一致
+        //（如 5004 难度为高级+、序号为 4，属于"高级及以上"任务）
+        const selected = row.rangeKind === 5 ? adventQuestIndex : rank
+        if (row.selectors.length > 0 && (selected === null || !row.selectors.includes(selected))) continue
         incrementPlayerCategoryMissionSync(playerId, row.category, row.missionId, 1)
     }
 }

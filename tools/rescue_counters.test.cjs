@@ -64,6 +64,21 @@ assert.equal(q(2, 120017)?.progress, 1, "不限难度的每日救援任务")
 assert.equal(q(3, 1561)?.progress ?? 0, 0, "高级不能推进中级活动任务")
 assert.equal(q(3, 1563)?.progress, 1, "高级可以推进匹配的活动任务")
 
+// 降临任务列表（主数据 quest_range 末列）是活动内关卡序号（关卡 ID 末三位），
+// 不是难度档：5004 的难度是高级+（5）、3004 是高级（3），序号都是 4。
+recordRescueBattleMissionCountersSync(playerId, { rescue: true, newbieRescue: false, questCategory: 7, questId: 5004 })
+assert.equal(q(3, 1563)?.progress, 2, "高级+（序号 4）推进高级及以上活动任务")
+assert.equal(q(3, 1561)?.progress ?? 0, 0, "高级+不能推进中级活动任务")
+recordRescueBattleMissionCountersSync(playerId, { rescue: true, newbieRescue: false, questCategory: 7, questId: 3004 })
+assert.equal(q(3, 1410)?.progress, 1, "高级（序号 4）推进高级及以上活动任务")
+assert.equal(q(3, 1408)?.progress ?? 0, 0, "高级不能推进中级活动任务")
+recordRescueBattleMissionCountersSync(playerId, { rescue: true, newbieRescue: false, questCategory: 7, questId: 3002 })
+assert.equal(q(3, 1408)?.progress, 1, "中级（序号 2）推进中级活动任务")
+assert.equal(q(3, 1410)?.progress, 1, "中级不能推进高级及以上活动任务")
+recordRescueBattleMissionCountersSync(playerId, { rescue: true, newbieRescue: false, questCategory: 7, questId: 4004 })
+assert.equal(q(3, 1524)?.progress, 1, "高级（序号 4）推进高级及以上活动任务")
+assert.equal(q(3, 1563)?.progress, 2, "其他活动的任务不受影响")
+
 // 1006003 是超级（4）。只有新手救援资格时不会推进难度限定任务。
 recordRescueBattleMissionCountersSync(playerId, { rescue: false, newbieRescue: true, questCategory: 2, questId: 1006003 })
 assert.equal(getMissionCounterValueSync(playerId, newbieRescueClearQuery()), 2)
@@ -73,6 +88,6 @@ assert.equal(q(1, 87)?.progress, 1, "超级常驻任务")
 assert.equal(q(1, 64)?.progress, 1, "超级不能推进高级任务")
 
 recordRescueBattleMissionCountersSync(playerId, { rescue: false, newbieRescue: false, questCategory: 2, questId: 1026003 })
-assert.equal(getMissionCounterValueSync(playerId, rescueClearQuery()), 4, "非救援战斗不得改变救援计数")
+assert.equal(getMissionCounterValueSync(playerId, rescueClearQuery()), 8, "非救援战斗不得改变救援计数")
 
 console.log("rescue counters tests passed")
