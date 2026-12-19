@@ -34,7 +34,9 @@
 - `unknown-semantics`：超出客户端读取上界（param1 最大索引）的尾巴列——客户端也不解析
 - `unparsed-fragment`：Values 构造器存在反编译未还原片段，如实标记不猜
 
-bundle 键名分类标记（`bundle-key-aliases.json`）：`__server-derived__`（服务端计算字段，如 availableFromMs）、`__cross-table__`（客户端权威列在伴随表，如 main_quest 行上的 battle_reward 族）、`__server-only__`（服务端自用键，如 support_url）。
+bundle 键名分类标记（`bundle-key-aliases.json`）：`__server-derived__`（服务端计算字段，如 availableFromMs）、`__cross-table__`（登记时认定客户端权威列在伴随表）、`__server-only__`（服务端自用键：客户端表里没有对应列，如 support_url，以及关卡统一结构里服务端恒置 0 的 bRankTime 等 rank time 键）。
+
+`__cross-table__` 现存于 main_quest、ex_quest、character_quest、raid_event_quest 的战斗族键上。这批登记不实：它们的权威列就在本表 Values 类里，只是以结构字面量绑定（见第 6 节），当时字典没收割到。生成器补齐后应改为按列名登记。
 
 ## 4. 激活工作流（遇到新内容需求时）
 
@@ -65,4 +67,7 @@ apk/com.leiting.wf.apk
 - wf-assets-cn 视图版本 1.4.54；内容版本升级后重跑生成器即可刷新抽样与 always-empty 判定；
 - 补全版源码存在少量 §§ 未还原片段，涉及表标 `unparsed-fragment`；
 - 生成器输入按相对路径定位（`../wf-cn-client-as3-20261014`、`../wf-assets-cn/orderedmap`），只有主检出布局下可得：CI 与 `.worktrees/` 下幂等守卫显式跳过，重跑字典与该守卫须在主检出布局执行；
-- 完备性审计目前只覆盖 12 张表（其中 8 张登记了键名别名）；其余有服务端内置资产的表尚未登记键名映射，新增或丢弃服务端字段不会被审计发现。
+- 完备性审计目前覆盖 19 张表（其中 15 张登记了键名别名；2026-12-19 新增 7 张关卡表：world_story_event_boss_battle_quest、solo_time_attack_event_quest、daily_exp_mana_event_quest、daily_week_event_quest、carnival_event_quest、rush_event_quest、score_attack_event_quest）；其余有服务端内置资产的表尚未登记键名映射，新增或丢弃服务端字段不会被审计发现。
+- **生成器有两处已知缺陷，引用字典列号前以 Values 构造器原文为准：**
+  1. 只收割 `public var` 具名字段。89 张表的 Values 类把一部分列绑在结构字面量与静态 `parseAtN` 上（如 `NormalQuestKind.Battle({"battle_rank_b_time": MainQuestValues.parseAt84(param1), …})`），这些列共 1435 列不在字典中——main_quest 126 列只收录 32 列，`battle_*` 族全部缺席；item 缺 7 列、gacha 缺 17 列。其余关卡表（world_story_event_quest、advent_event_quest、challenge_dungeon_event_quest、story_event_single_quest、expert_single_event_quest、hard_multi_event_quest、ranking_event_single_quest、tower_dungeon_event_quest 等）因此暂不能纳入完备性审计。
+  2. 具名字段经局部变量间接绑定时，列号按"字段赋值之前最近一次 `_locN_ … param1[N]`"推断，局部变量被复用时会错配。例：world_story_event_boss_battle_quest 的 battle_enemy_condition_3/4/5 记为 80/82/84，实际是 78/80/82；solo_time_attack_event_quest 的 start_time/end_time 记为 7/8，实际是 6/7。166 张表存在多列绑定同一列号的情况（一部分是枚举判别列的合法共用，一部分是错配）。键名别名按**列名**登记，不受列号错配影响。

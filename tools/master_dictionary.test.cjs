@@ -46,6 +46,12 @@ test("completeness audit: high-value tables' server-carried fields are all inven
         "boss_battle_quest", "config", "mission_regular", "mission_daily", "mission_event",
         "main_quest", "ex_quest", "character_quest", "raid_event_quest", "item",
         "gacha", "mail",
+        // 关卡类第二批：客户端 Values 类以具名字段承载战斗列的表。其余关卡表的
+        // 战斗列在客户端是结构字面量绑定（生成器尚未收割），字典里没有对应列，
+        // 待生成器补齐后再登记。
+        "world_story_event_boss_battle_quest", "solo_time_attack_event_quest",
+        "daily_exp_mana_event_quest", "daily_week_event_quest", "carnival_event_quest",
+        "rush_event_quest", "score_attack_event_quest",
     ]
     for (const serverTable of audited) {
         const bundlePath = path.join(projectRoot, "assets", `${serverTable}.json`)
