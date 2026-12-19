@@ -191,8 +191,8 @@
       "sql": {
         "byTable": {
           "players": {
-            "reads": 8,
-            "statements": 10,
+            "reads": 9,
+            "statements": 11,
             "writes": 2
           },
           "players_category_mission_stages": {
@@ -266,8 +266,8 @@
             "writes": 0
           }
         },
-        "selectStatements": 44,
-        "statements": 79,
+        "selectStatements": 45,
+        "statements": 80,
         "transactionStatements": 16,
         "writeStatements": 19
       }
@@ -327,8 +327,8 @@
       "sql": {
         "byTable": {
           "players": {
-            "reads": 17,
-            "statements": 20,
+            "reads": 18,
+            "statements": 21,
             "writes": 3
           },
           "players_category_mission_stages": {
@@ -402,13 +402,13 @@
             "writes": 0
           }
         },
-        "selectStatements": 94,
-        "statements": 171,
+        "selectStatements": 95,
+        "statements": 172,
         "transactionStatements": 34,
         "writeStatements": 43
       }
     }
   ],
   "version": 2,
-  "sha256": "ddd5666caff5923d5c354f728f3078d658d0d7b1115d1546fb45cd6c11b23626"
+  "sha256": "df82a6e0d2f0bfc62f67982604968174574b561c4ff1dbbb6a7539dd548170fe"
 }

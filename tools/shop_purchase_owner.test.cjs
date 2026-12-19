@@ -675,10 +675,12 @@ test("500-entry owner admission keeps reads and transaction structure constant",
     assert.equal(getPlayerItemSync(playerId, REWARD_ITEM_ID), 500)
     // Owner's after-write player snapshot for the in-transaction Active
     // Mission publication (1) + mana 奖励入账触发的玛纳任务结算钩子的评估
-    // 读取（+1，任务写入点结算特性的预期成本，整批 O(1)）。
+    // 读取（+1，任务写入点结算特性的预期成本，整批 O(1)）+ R-G01 玛纳钱包
+    // 容量读取（7d66d096：入账持久化关口按同事务权威钱包 free+paid 规划
+    // 容量，整批 O(1)）。
     assert.equal(measured.statements.filter(statement => (
         /FROM players\s+WHERE id =/i.test(statement)
-    )).length, 3)
+    )).length, 4)
     assert.equal(measured.statements.filter(statement => (
         /CROSS JOIN players_shop_purchase_counters/i.test(statement)
     )).length, 1)

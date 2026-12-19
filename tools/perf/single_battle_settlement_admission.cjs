@@ -32,6 +32,56 @@ const STRUCTURAL_SQL_FIELDS = Object.freeze([
     "transactionStatements",
 ])
 
+// R-G03 具名语义 SQL 增长例外（快照 8004b97f 再准入后）：
+// ① c572a452 开局加成·冻结队伍快照——/start 把队伍（编队、角色、玛纳板、羁绊证、
+//    装备）冻结进 active quest，结算按快照评估开局加成：凡经过 start 的场景各
+//    +5 个 SELECT（players_parties 首次被读，其余四表各 +1 读）；
+// ② 7d66d096（R-G01）玛纳入账改走钱包容量：含玛纳入账的持久化各 +1 players 读
+//    （finish_repeat_clear）。
+// ③ c8d5d69b 极时试炼结算契约：finish 响应新增 solo_time_attack_event（非该类
+//    关卡为 null，客户端按 Option 解析）——行为哈希随之变化，不涉及 SQL。
+// 额度是相对当前入库快照的增长上限；超出仍必须拒绝。
+const PARTY_SNAPSHOT_SCENARIOS = Object.freeze([
+    "start_normal",
+    "abort_entry_item_refund_once",
+    "finish_first_clear_s_plus",
+    "finish_late_transaction_rollback",
+    "finish_rank_up",
+    "finish_repeat_clear",
+])
+const PARTY_SNAPSHOT_GROWTH_TABLES = Object.freeze([
+    "players_characters",
+    "players_characters_bond_tokens",
+    "players_characters_mana_nodes",
+    "players_equipment",
+])
+function buildNamedSqlGrowth() {
+    const growth = {
+        // R-G02
+        "abort_entry_item_refund_once.statements": 2,
+        "abort_entry_item_refund_once.selectStatements": 2,
+        "abort_entry_item_refund_once.byTable.players.reads": 2,
+        "abort_entry_item_refund_once.byTable.players.statements": 2,
+    }
+    const grant = (key, amount) => {
+        growth[key] = (growth[key] ?? 0) + amount
+    }
+    for (const scenario of PARTY_SNAPSHOT_SCENARIOS) {
+        grant(`${scenario}.statements`, 5)
+        grant(`${scenario}.selectStatements`, 5)
+        for (const table of [...PARTY_SNAPSHOT_GROWTH_TABLES, "players_parties"]) {
+            grant(`${scenario}.byTable.${table}.reads`, 1)
+            grant(`${scenario}.byTable.${table}.statements`, 1)
+        }
+    }
+    grant("finish_repeat_clear.statements", 1)
+    grant("finish_repeat_clear.selectStatements", 1)
+    grant("finish_repeat_clear.byTable.players.reads", 1)
+    grant("finish_repeat_clear.byTable.players.statements", 1)
+    return Object.freeze(growth)
+}
+const NAMED_SQL_GROWTH = buildNamedSqlGrowth()
+
 function canonicalizeSql(sql) {
     if (!isPlainObject(sql) || !hasExactFields(sql, SQL_FIELDS)) {
         throw new TypeError("SQL metrics must use the checked baseline schema")
@@ -218,14 +268,9 @@ function evaluateSingleBattleAdmission(current, snapshot, {
         // ② R-07（f54fbd35）abort 响应投影退还后状态 +1 读。
         // 两处均为有意的语义变更，基线快照当时未随再准入。例外按键+额度放行
         // （增长 ≤ 额度），其余场景零增长仍必须拒绝。
-        const NAMED_SQL_GROWTH_EXCEPTIONS = Object.freeze({
-            "abort_entry_item_refund_once.statements": 2,
-            "abort_entry_item_refund_once.selectStatements": 2,
-            "abort_entry_item_refund_once.byTable.players.reads": 2,
-            "abort_entry_item_refund_once.byTable.players.statements": 2,
-        })
-        const allowsSqlGrowth = (key, growth) =>
-            (NAMED_SQL_GROWTH_EXCEPTIONS[key] ?? 0) >= growth
+        const allowsSqlGrowth = (key, growth) => (NAMED_SQL_GROWTH[key] ?? 0) >= growth
+        const allowsNewSqlTable = (scenarioName, table) =>
+            PARTY_SNAPSHOT_SCENARIOS.includes(scenarioName) && table === "players_parties"
         if (allowSqlReduction) {
             for (const field of STRUCTURAL_SQL_FIELDS) {
                 if (currentScenario.canonical.sql[field] > snapshotScenario.canonical.sql[field]) {
@@ -238,13 +283,14 @@ function evaluateSingleBattleAdmission(current, snapshot, {
             const currentTables = currentScenario.canonical.sql.byTable
             const snapshotTables = snapshotScenario.canonical.sql.byTable
             for (const table of sortedOwnKeys(currentTables)) {
-                if (!Object.hasOwn(snapshotTables, table)) {
+                if (!Object.hasOwn(snapshotTables, table) && !allowsNewSqlTable(name, table)) {
                     failures.push(`${name}.byTable.${table} is a new SQL table`)
                     continue
                 }
                 for (const field of TABLE_FIELDS) {
-                    if (currentTables[table][field] > snapshotTables[table][field]) {
-                        const growth = currentTables[table][field] - snapshotTables[table][field]
+                    const previous = snapshotTables[table]?.[field] ?? 0
+                    if (currentTables[table][field] > previous) {
+                        const growth = currentTables[table][field] - previous
                         if (!allowsSqlGrowth(`${name}.byTable.${table}.${field}`, growth)) {
                             failures.push(`${name}.byTable.${table}.${field} structural SQL regression`)
                         }

@@ -293,9 +293,12 @@ test("transaction-owner binds player identity and batches repeated Item and Curr
         ))
     })()
 
-    // 玛纳入账触发任务 40 族窄域结算：钩子自带一次评估用玩家读取
-    // （SAVEPOINT 包裹）；executor 自身的持久化仍不得读取玩家行
-    assert.equal(measured.statements.filter(sql => /SELECT[\s\S]*FROM players\b/i.test(sql)).length, 1)
+    // 恰好两处玩家读取：玛纳入账触发的任务 40 族窄域结算钩子自带一次评估读取
+    // （SAVEPOINT 包裹）；R-G01（7d66d096）玛纳持久化关口按同事务权威钱包
+    //（free+paid）规划容量的一次窄读取。除此之外 executor 不得再读玩家行
+    const playerReads = measured.statements.filter(sql => /SELECT[\s\S]*FROM players\b/i.test(sql))
+    assert.equal(playerReads.length, 2)
+    assert.equal(playerReads.filter(sql => /^SELECT free_mana, paid_mana FROM players\b/i.test(sql)).length, 1)
     assert.equal(measured.statements.filter(sql => /SELECT[\s\S]*FROM players_items\b/i.test(sql)).length, 1)
     assert.equal(measured.statements.filter(sql => /INSERT INTO players_items/i.test(sql)).length, 1)
     assert.equal(measured.statements.filter(sql => /INSERT INTO players_collected_items/i.test(sql)).length, 1)

@@ -33,9 +33,11 @@ test("start uses only the transaction-owned Player read", async () => {
         const measured = await harness.measure(() => harness.post("start", startPayload()))
         if (measured.error) throw measured.error
         assert.equal(measured.value.statusCode, 200)
+        // c572a452 开局加成的冻结队伍快照：/start 多 5 个 SELECT（编队、角色、
+        // 玛纳板、羁绊证、装备；statements 与 SELECT 各 +5，写入与事务数不变）
         assertSql(measured.sql, {
-            statements: 25,
-            selectStatements: 18,
+            statements: 30,
+            selectStatements: 23,
             writeStatements: 3,
             transactionStatements: 4,
             playerReads: 3,

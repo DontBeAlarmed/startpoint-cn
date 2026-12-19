@@ -144,8 +144,8 @@
       },
       "behaviorSha256": "71afdf5a8b372fbecd8bdf814268922510cd10acaab5b6943676445315dab8ee",
       "sql": {
-        "statements": 44,
-        "selectStatements": 29,
+        "statements": 49,
+        "selectStatements": 34,
         "writeStatements": 7,
         "transactionStatements": 8,
         "byTable": {
@@ -170,18 +170,18 @@
             "writes": 1
           },
           "players_characters": {
-            "statements": 1,
-            "reads": 1,
+            "statements": 2,
+            "reads": 2,
             "writes": 0
           },
           "players_characters_bond_tokens": {
-            "statements": 1,
-            "reads": 1,
+            "statements": 2,
+            "reads": 2,
             "writes": 0
           },
           "players_characters_mana_nodes": {
-            "statements": 1,
-            "reads": 1,
+            "statements": 2,
+            "reads": 2,
             "writes": 0
           },
           "players_collected_items": {
@@ -195,8 +195,8 @@
             "writes": 0
           },
           "players_equipment": {
-            "statements": 1,
-            "reads": 1,
+            "statements": 2,
+            "reads": 2,
             "writes": 0
           },
           "players_items": {
@@ -210,6 +210,11 @@
             "writes": 0
           },
           "players_mission_battle_counters": {
+            "statements": 1,
+            "reads": 1,
+            "writes": 0
+          },
+          "players_parties": {
             "statements": 1,
             "reads": 1,
             "writes": 0
@@ -1206,6 +1211,7 @@
             },
             "rush_event": null,
             "score_attack_event": null,
+            "solo_time_attack_event": null,
             "start_time": "fixed-server-time",
             "user_daily_challenge_point_list": [],
             "user_info": {
@@ -1232,10 +1238,10 @@
           "statusCode": 200
         }
       },
-      "behaviorSha256": "1c188bda34b2b23bdd269dd10c99e16d8b66348cc2d82e893073f880d70cc1b4",
+      "behaviorSha256": "75f6451b2539e3f19f935dc950707eedec014e133282f7410aac0e88e61fd070",
       "sql": {
-        "statements": 110,
-        "selectStatements": 63,
+        "statements": 115,
+        "selectStatements": 68,
         "writeStatements": 39,
         "transactionStatements": 8,
         "byTable": {
@@ -1285,18 +1291,18 @@
             "writes": 2
           },
           "players_characters": {
-            "statements": 6,
-            "reads": 5,
+            "statements": 7,
+            "reads": 6,
             "writes": 1
           },
           "players_characters_bond_tokens": {
-            "statements": 6,
-            "reads": 5,
+            "statements": 7,
+            "reads": 6,
             "writes": 1
           },
           "players_characters_mana_nodes": {
-            "statements": 7,
-            "reads": 7,
+            "statements": 8,
+            "reads": 8,
             "writes": 0
           },
           "players_collected_items": {
@@ -1315,8 +1321,8 @@
             "writes": 4
           },
           "players_equipment": {
-            "statements": 2,
-            "reads": 2,
+            "statements": 3,
+            "reads": 3,
             "writes": 0
           },
           "players_items": {
@@ -1337,6 +1343,11 @@
           "players_mission_counters": {
             "statements": 2,
             "reads": 2,
+            "writes": 0
+          },
+          "players_parties": {
+            "statements": 1,
+            "reads": 1,
             "writes": 0
           },
           "players_party_race_clears": {
@@ -1515,8 +1526,8 @@
       },
       "behaviorSha256": "ece93a5759d57939832dd018021034f586638e6c14584eb71c241c6f4ff00a9e",
       "sql": {
-        "statements": 98,
-        "selectStatements": 52,
+        "statements": 103,
+        "selectStatements": 57,
         "writeStatements": 38,
         "transactionStatements": 8,
         "byTable": {
@@ -1561,18 +1572,18 @@
             "writes": 2
           },
           "players_characters": {
-            "statements": 5,
-            "reads": 4,
+            "statements": 6,
+            "reads": 5,
             "writes": 1
           },
           "players_characters_bond_tokens": {
-            "statements": 5,
-            "reads": 4,
+            "statements": 6,
+            "reads": 5,
             "writes": 1
           },
           "players_characters_mana_nodes": {
-            "statements": 5,
-            "reads": 5,
+            "statements": 6,
+            "reads": 6,
             "writes": 0
           },
           "players_collected_items": {
@@ -1591,8 +1602,8 @@
             "writes": 4
           },
           "players_equipment": {
-            "statements": 2,
-            "reads": 2,
+            "statements": 3,
+            "reads": 3,
             "writes": 0
           },
           "players_items": {
@@ -1608,6 +1619,11 @@
           "players_mission_counters": {
             "statements": 2,
             "reads": 2,
+            "writes": 0
+          },
+          "players_parties": {
+            "statements": 1,
+            "reads": 1,
             "writes": 0
           },
           "players_party_race_clears": {
@@ -2224,6 +2240,7 @@
             },
             "rush_event": null,
             "score_attack_event": null,
+            "solo_time_attack_event": null,
             "start_time": "fixed-server-time",
             "user_daily_challenge_point_list": [],
             "user_info": {
@@ -2250,10 +2267,10 @@
           "statusCode": 200
         }
       },
-      "behaviorSha256": "3a0abc02ac26bfde3340ab9f5afb2078d5ac6e1d321f89932e4bb0f6983153f7",
+      "behaviorSha256": "baae7dc0ed911c9226e5bca404030da5b75413d8c082ed7fe6bfc20adabed801",
       "sql": {
-        "statements": 102,
-        "selectStatements": 62,
+        "statements": 107,
+        "selectStatements": 67,
         "writeStatements": 30,
         "transactionStatements": 10,
         "byTable": {
@@ -2308,18 +2325,18 @@
             "writes": 2
           },
           "players_characters": {
-            "statements": 6,
-            "reads": 5,
+            "statements": 7,
+            "reads": 6,
             "writes": 1
           },
           "players_characters_bond_tokens": {
-            "statements": 5,
-            "reads": 5,
+            "statements": 6,
+            "reads": 6,
             "writes": 0
           },
           "players_characters_mana_nodes": {
-            "statements": 6,
-            "reads": 6,
+            "statements": 7,
+            "reads": 7,
             "writes": 0
           },
           "players_collected_items": {
@@ -2338,8 +2355,8 @@
             "writes": 3
           },
           "players_equipment": {
-            "statements": 2,
-            "reads": 2,
+            "statements": 3,
+            "reads": 3,
             "writes": 0
           },
           "players_items": {
@@ -2360,6 +2377,11 @@
           "players_mission_counters": {
             "statements": 2,
             "reads": 2,
+            "writes": 0
+          },
+          "players_parties": {
+            "statements": 1,
+            "reads": 1,
             "writes": 0
           },
           "players_party_race_clears": {
@@ -4299,6 +4321,7 @@
               },
               "rush_event": null,
               "score_attack_event": null,
+              "solo_time_attack_event": null,
               "start_time": "fixed-server-time",
               "user_daily_challenge_point_list": [],
               "user_info": {
@@ -4326,16 +4349,16 @@
           }
         }
       },
-      "behaviorSha256": "ecf4b90004f9f97572364c403ef24817a30dc70a90093633435ec70d197aac3e",
+      "behaviorSha256": "b97b597814835ee4579f3067abf23c34bd78a7a4989c58447a9e9fdcb053dce2",
       "sql": {
-        "statements": 102,
-        "selectStatements": 65,
+        "statements": 108,
+        "selectStatements": 71,
         "writeStatements": 27,
         "transactionStatements": 10,
         "byTable": {
           "players": {
-            "statements": 13,
-            "reads": 9,
+            "statements": 14,
+            "reads": 10,
             "writes": 4
           },
           "players_active_mission_counters": {
@@ -4379,18 +4402,18 @@
             "writes": 2
           },
           "players_characters": {
-            "statements": 6,
-            "reads": 5,
+            "statements": 7,
+            "reads": 6,
             "writes": 1
           },
           "players_characters_bond_tokens": {
-            "statements": 5,
-            "reads": 5,
+            "statements": 6,
+            "reads": 6,
             "writes": 0
           },
           "players_characters_mana_nodes": {
-            "statements": 6,
-            "reads": 6,
+            "statements": 7,
+            "reads": 7,
             "writes": 0
           },
           "players_collected_items": {
@@ -4404,8 +4427,8 @@
             "writes": 1
           },
           "players_equipment": {
-            "statements": 2,
-            "reads": 2,
+            "statements": 3,
+            "reads": 3,
             "writes": 0
           },
           "players_items": {
@@ -4426,6 +4449,11 @@
           "players_mission_counters": {
             "statements": 2,
             "reads": 2,
+            "writes": 0
+          },
+          "players_parties": {
+            "statements": 1,
+            "reads": 1,
             "writes": 0
           },
           "players_party_race_clears": {
@@ -4666,8 +4694,8 @@
       },
       "behaviorSha256": "10188d2d75a9fc197cfc7ec7debe7951308d3f6ef091f00c5e5db2bd78011677",
       "sql": {
-        "statements": 25,
-        "selectStatements": 18,
+        "statements": 30,
+        "selectStatements": 23,
         "writeStatements": 3,
         "transactionStatements": 4,
         "byTable": {
@@ -4692,18 +4720,18 @@
             "writes": 1
           },
           "players_characters": {
-            "statements": 1,
-            "reads": 1,
+            "statements": 2,
+            "reads": 2,
             "writes": 0
           },
           "players_characters_bond_tokens": {
-            "statements": 1,
-            "reads": 1,
+            "statements": 2,
+            "reads": 2,
             "writes": 0
           },
           "players_characters_mana_nodes": {
-            "statements": 1,
-            "reads": 1,
+            "statements": 2,
+            "reads": 2,
             "writes": 0
           },
           "players_collected_items": {
@@ -4717,8 +4745,8 @@
             "writes": 0
           },
           "players_equipment": {
-            "statements": 1,
-            "reads": 1,
+            "statements": 2,
+            "reads": 2,
             "writes": 0
           },
           "players_mails": {
@@ -4727,6 +4755,11 @@
             "writes": 0
           },
           "players_mission_battle_counters": {
+            "statements": 1,
+            "reads": 1,
+            "writes": 0
+          },
+          "players_parties": {
             "statements": 1,
             "reads": 1,
             "writes": 0

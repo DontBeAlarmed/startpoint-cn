@@ -506,6 +506,8 @@ function createAwakeOwnerFocusedScenarios(runtime) {
                     gachaId: 100, isAccountFirst: true, isDailyFirst: true,
                     gachaExchangePoint: 0, crazyDrawCount: 1,
                 })
+                // 乐享 select 每次消耗 1 张乐享十连券（gacha.crazyTenTicketItemId）
+                setInventoryFixtureItemExactSync(player.playerId, 999012, 1)
                 const insert = runtime.getDb().prepare(`
                     INSERT INTO players_gacha_crazy_results (
                         player_id, gacha_id, slot_index, position, character_id,

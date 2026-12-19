@@ -894,7 +894,7 @@
       "snapshotSource": "none",
       "rereadReason": "earlier awake settlement precedes later authoritative reward, active-mission, response-state and active-quest writes",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 62,
+      "sqlReads": 67,
       "sqlWrites": 35,
       "sqlByTable": {
         "players": {
@@ -948,18 +948,18 @@
           "writes": 2
         },
         "players_characters": {
-          "reads": 5,
-          "statements": 6,
+          "reads": 6,
+          "statements": 7,
           "writes": 1
         },
         "players_characters_bond_tokens": {
-          "reads": 5,
-          "statements": 5,
+          "reads": 6,
+          "statements": 6,
           "writes": 0
         },
         "players_characters_mana_nodes": {
-          "reads": 6,
-          "statements": 6,
+          "reads": 7,
+          "statements": 7,
           "writes": 0
         },
         "players_collected_items": {
@@ -978,8 +978,8 @@
           "writes": 4
         },
         "players_equipment": {
-          "reads": 2,
-          "statements": 2,
+          "reads": 3,
+          "statements": 3,
           "writes": 0
         },
         "players_items": {
@@ -1000,6 +1000,11 @@
         "players_mission_counters": {
           "reads": 2,
           "statements": 2,
+          "writes": 0
+        },
+        "players_parties": {
+          "reads": 1,
+          "statements": 1,
           "writes": 0
         },
         "players_party_race_clears": {
@@ -1226,7 +1231,7 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 68,
+      "sqlReads": 73,
       "sqlWrites": 34,
       "sqlByTable": {
         "players": {
@@ -1280,18 +1285,18 @@
           "writes": 2
         },
         "players_characters": {
-          "reads": 5,
-          "statements": 6,
+          "reads": 6,
+          "statements": 7,
           "writes": 1
         },
         "players_characters_bond_tokens": {
-          "reads": 5,
-          "statements": 5,
+          "reads": 6,
+          "statements": 6,
           "writes": 0
         },
         "players_characters_mana_nodes": {
-          "reads": 6,
-          "statements": 6,
+          "reads": 7,
+          "statements": 7,
           "writes": 0
         },
         "players_collected_items": {
@@ -1310,8 +1315,8 @@
           "writes": 1
         },
         "players_equipment": {
-          "reads": 2,
-          "statements": 2,
+          "reads": 3,
+          "statements": 3,
           "writes": 0
         },
         "players_items": {
@@ -1327,6 +1332,11 @@
         "players_mission_counters": {
           "reads": 2,
           "statements": 2,
+          "writes": 0
+        },
+        "players_parties": {
+          "reads": 1,
+          "statements": 1,
           "writes": 0
         },
         "players_party_race_clears": {
@@ -1510,12 +1520,12 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 22,
+      "sqlReads": 23,
       "sqlWrites": 7,
       "sqlByTable": {
         "players": {
-          "reads": 5,
-          "statements": 7,
+          "reads": 6,
+          "statements": 8,
           "writes": 2
         },
         "players_active_missions": {
@@ -1745,12 +1755,12 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 29,
+      "sqlReads": 30,
       "sqlWrites": 7,
       "sqlByTable": {
         "players": {
-          "reads": 5,
-          "statements": 6,
+          "reads": 6,
+          "statements": 7,
           "writes": 1
         },
         "players_active_mission_counters": {
@@ -2464,7 +2474,7 @@
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
       "sqlReads": 42,
-      "sqlWrites": 15,
+      "sqlWrites": 18,
       "sqlByTable": {
         "players": {
           "reads": 8,
@@ -2528,8 +2538,8 @@
         },
         "players_items": {
           "reads": 1,
-          "statements": 2,
-          "writes": 1
+          "statements": 5,
+          "writes": 4
         },
         "players_mails": {
           "reads": 1,
@@ -2981,8 +2991,8 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 26,
-      "sqlWrites": 10,
+      "sqlReads": 27,
+      "sqlWrites": 12,
       "sqlByTable": {
         "players": {
           "reads": 4,
@@ -3039,10 +3049,15 @@
           "statements": 2,
           "writes": 0
         },
-        "players_gacha_info": {
+        "players_gacha_details": {
           "reads": 1,
           "statements": 2,
           "writes": 1
+        },
+        "players_gacha_info": {
+          "reads": 1,
+          "statements": 3,
+          "writes": 2
         },
         "players_mails": {
           "reads": 1,
@@ -3106,7 +3121,12 @@
           "isAccountFirst": true,
           "isDailyFirst": true
         },
-        "items": [],
+        "items": [
+          [
+            999012,
+            1
+          ]
+        ],
         "player": {
           "bondToken": 10,
           "expPool": 0,
@@ -3136,7 +3156,7 @@
           }
         ],
         "gacha": {
-          "crazyDrawCount": 1,
+          "crazyDrawCount": 0,
           "gachaExchangePoint": 0,
           "gachaId": 100,
           "isAccountFirst": true,
@@ -3145,7 +3165,11 @@
         "items": [
           [
             14003,
-            9
+            27
+          ],
+          [
+            999012,
+            0
           ]
         ],
         "player": {
@@ -3194,8 +3218,8 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 32,
-      "sqlWrites": 11,
+      "sqlReads": 34,
+      "sqlWrites": 13,
       "sqlByTable": {
         "players": {
           "reads": 5,
@@ -3267,10 +3291,15 @@
           "statements": 2,
           "writes": 1
         },
-        "players_items": {
+        "players_gacha_info": {
           "reads": 1,
           "statements": 2,
           "writes": 1
+        },
+        "players_items": {
+          "reads": 2,
+          "statements": 4,
+          "writes": 2
         },
         "players_mails": {
           "reads": 1,
@@ -3646,12 +3675,12 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 21,
+      "sqlReads": 22,
       "sqlWrites": 9,
       "sqlByTable": {
         "players": {
-          "reads": 5,
-          "statements": 7,
+          "reads": 6,
+          "statements": 8,
           "writes": 2
         },
         "players_category_mission_stages": {
@@ -3849,12 +3878,12 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 21,
+      "sqlReads": 22,
       "sqlWrites": 9,
       "sqlByTable": {
         "players": {
-          "reads": 5,
-          "statements": 7,
+          "reads": 6,
+          "statements": 8,
           "writes": 2
         },
         "players_category_mission_stages": {
@@ -4221,12 +4250,12 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 22,
+      "sqlReads": 23,
       "sqlWrites": 7,
       "sqlByTable": {
         "players": {
-          "reads": 5,
-          "statements": 7,
+          "reads": 6,
+          "statements": 8,
           "writes": 2
         },
         "players_category_mission_stages": {
@@ -4430,12 +4459,12 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 33,
+      "sqlReads": 34,
       "sqlWrites": 11,
       "sqlByTable": {
         "players": {
-          "reads": 8,
-          "statements": 10,
+          "reads": 9,
+          "statements": 11,
           "writes": 2
         },
         "players_category_mission_stages": {
@@ -4653,7 +4682,7 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 31,
+      "sqlReads": 32,
       "sqlWrites": 11,
       "sqlByTable": {
         "json_each": {
@@ -4662,8 +4691,8 @@
           "writes": 0
         },
         "players": {
-          "reads": 5,
-          "statements": 6,
+          "reads": 6,
+          "statements": 7,
           "writes": 1
         },
         "players_active_mission_counters": {
@@ -4920,7 +4949,7 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 38,
+      "sqlReads": 39,
       "sqlWrites": 19,
       "sqlByTable": {
         "json_each": {
@@ -4929,8 +4958,8 @@
           "writes": 0
         },
         "players": {
-          "reads": 6,
-          "statements": 7,
+          "reads": 7,
+          "statements": 8,
           "writes": 1
         },
         "players_active_mission_counters": {
@@ -5486,7 +5515,12 @@
             "stack": 0
           }
         ],
-        "items": [],
+        "items": [
+          [
+            999012,
+            1
+          ]
+        ],
         "player": {
           "bondToken": 10,
           "expPool": 0,
@@ -5534,8 +5568,8 @@
       "snapshotSource": "none",
       "rereadReason": "no owner snapshot is injected; load the bounded post-write scope",
       "freshPostWriteEvaluationRequired": true,
-      "sqlReads": 17,
-      "sqlWrites": 10,
+      "sqlReads": 18,
+      "sqlWrites": 13,
       "sqlByTable": {
         "players": {
           "reads": 4,
@@ -5572,10 +5606,20 @@
           "statements": 2,
           "writes": 0
         },
+        "players_collected_items": {
+          "reads": 0,
+          "statements": 1,
+          "writes": 1
+        },
         "players_equipment": {
           "reads": 1,
           "statements": 1,
           "writes": 0
+        },
+        "players_items": {
+          "reads": 1,
+          "statements": 2,
+          "writes": 1
         },
         "players_mails": {
           "reads": 0,
@@ -5589,8 +5633,8 @@
         },
         "players_receive_history": {
           "reads": 0,
-          "statements": 2,
-          "writes": 2
+          "statements": 3,
+          "writes": 3
         },
         "players_tutorial_step_receipts": {
           "reads": 1,
