@@ -120,7 +120,137 @@ function parseValuesClass(filePath) {
 
     const enumRefs = [...new Set([...body.matchAll(/QuestReferenceIdKind|([A-Za-z]+Kind)\./g)]
         .map(m => m[1]).filter(Boolean))]
-    return { columns, clientMaxColumn, enumRefs, raw: { classLines: lines.length } }
+    // 结构字面量绑定的列追加在具名字段之后；与具名字段同名的不再重复收录
+    const typedNames = new Set(columns.map(column => column.name))
+    const literalColumns = parseStructureLiterals(lines, constructorStart)
+        .filter(column => !typedNames.has(column.name))
+    return {
+        columns: [...columns, ...literalColumns],
+        clientMaxColumn,
+        enumRefs,
+        raw: { classLines: lines.length },
+    }
+}
+
+// 静态函数区段（parseAtN 逐列解析器）：名字、声明返回类型、起止行
+function staticFunctionRegions(lines, constructorStart) {
+    const regions = []
+    for (let i = constructorStart; i < lines.length; i++) {
+        const match = /^\s*public static function ([A-Za-z0-9_]+)\(param1:Array\)\s*(?::\s*([A-Za-z0-9_.<>]+))?\s*\{?\s*$/.exec(lines[i])
+        if (!match) continue
+        let depth = 0
+        let opened = false
+        let end = i
+        for (let j = i; j < lines.length; j++) {
+            for (const ch of lines[j]) {
+                if (ch === "{") { depth += 1; opened = true } else if (ch === "}") depth -= 1
+            }
+            if (opened && depth === 0) { end = j; break }
+        }
+        regions.push({ name: match[1], ret: match[2] ?? null, start: i, end })
+        i = end
+    }
+    return regions
+}
+
+// 字面量路径的次序：真正的键路径在前（以函数名为根的兜底路径在后），浅的在前，再按字典序
+function compareLiteralPaths(left, right) {
+    const synthetic = /^parseAt\d+\./
+    const rank = value => (synthetic.test(value) ? 1 : 0)
+    if (rank(left) !== rank(right)) return rank(left) - rank(right)
+    const depth = left.split(".").length - right.split(".").length
+    if (depth !== 0) return depth
+    return left < right ? -1 : left > right ? 1 : 0
+}
+
+// 结构字面量列的解析规则以静态函数声明的返回类型为准（函数体多语句，逐句分类会误判）；
+// 返回类型是 Object 或未声明时才看函数体
+function literalParseRule(returnType, bodyText) {
+    if (returnType === null || returnType === "Object") return classifyExpression(bodyText) ?? "composite"
+    if (returnType === "Array") return "array"
+    if (returnType === "Number") return "float"
+    if (returnType === "int" || returnType === "uint") return "int"
+    if (returnType === "Boolean") return "bool"
+    if (returnType === "String") return "string"
+    if (returnType === "Option") return classifyExpression(bodyText) ?? "option-string"
+    return "composite"
+}
+
+// 结构字面量绑定的列：`"key": <Class>.parseAtN(param1)`。客户端的动态记录与枚举载荷
+// 走这种写法，键名与列号都是客户端原文，这里不做任何推断。列名规则：
+// - 构造器里的字面量键是行级列，名字即键名；
+// - 静态 parseAtP 里的字面量键是 P 所在列的子列，名字为 <P 的名字>.<键名>
+//   （P 未被任何字面量键引用时以 parseAtP 为根）；
+// - 同一键名绑到多个列号时追加 @列号（amount@8、amount@14）。
+function parseStructureLiterals(lines, constructorStart) {
+    const regions = staticFunctionRegions(lines, constructorStart)
+    const byName = new Map(regions.map(region => [region.name, region]))
+    const enclosing = line => {
+        const region = regions.find(item => line >= item.start && line <= item.end)
+        return region === undefined ? null : region.name
+    }
+
+    const entries = []
+    const literal = /"([a-z_0-9]+)"\s*:\s*[A-Za-z0-9_]+\.parseAt(\d+)\(param1\)/g
+    for (let i = constructorStart; i < lines.length; i++) {
+        for (const match of lines[i].matchAll(literal)) {
+            entries.push({ key: match[1], target: `parseAt${match[2]}`, enclosing: enclosing(i) })
+        }
+    }
+
+    // 路径传播（不动点）：构造器里的键是根路径；静态函数里的键挂在"引用该函数的键"之下
+    const pathsByStatic = new Map()
+    const addPath = (target, keyPath) => {
+        const paths = pathsByStatic.get(target) ?? new Set()
+        if (paths.has(keyPath)) return false
+        paths.add(keyPath)
+        pathsByStatic.set(target, paths)
+        return true
+    }
+    let changed = true
+    while (changed) {
+        changed = false
+        for (const entry of entries) {
+            if (entry.enclosing === null) {
+                changed = addPath(entry.target, entry.key) || changed
+                continue
+            }
+            for (const parent of pathsByStatic.get(entry.enclosing) ?? []) {
+                changed = addPath(entry.target, `${parent}.${entry.key}`) || changed
+            }
+        }
+    }
+    // 没被任何字面量键引用的静态函数（由具名字段的代码直接调用）：以函数名为根
+    for (const entry of entries) {
+        if (entry.enclosing !== null && (pathsByStatic.get(entry.enclosing) ?? new Set()).size === 0) {
+            addPath(entry.target, `${entry.enclosing}.${entry.key}`)
+        }
+    }
+
+    const columns = [...pathsByStatic]
+        .map(([target, paths]) => {
+            const sorted = [...paths].sort(compareLiteralPaths)
+            const region = byName.get(target)
+            return {
+                index: Number(target.slice("parseAt".length)),
+                name: sorted[0],
+                paths: sorted,
+                as3Type: region?.ret ?? null,
+                parseRule: region === undefined
+                    ? "composite"
+                    : literalParseRule(region.ret, lines.slice(region.start, region.end + 1).join("\n")),
+                binding: "structure-literal",
+            }
+        })
+        .sort((left, right) => left.index - right.index || compareLiteralPaths(left.name, right.name))
+
+    // 同名多列：追加 @列号
+    const nameCounts = new Map()
+    for (const column of columns) nameCounts.set(column.name, (nameCounts.get(column.name) ?? 0) + 1)
+    for (const column of columns) {
+        if (nameCounts.get(column.name) > 1) column.name = `${column.name}@${column.index}`
+    }
+    return columns
 }
 
 function classifyExpression(expr) {
@@ -349,6 +479,10 @@ function buildEntry(inventoryEntry) {
             name: column.name,
             as3Type: column.as3Type,
             parseRule: column.parseRule,
+            // 结构字面量列：标出绑定方式与全部路径（同列可被多个键名引用）
+            ...(column.binding === "structure-literal"
+                ? { binding: column.binding, paths: column.paths }
+                : {}),
             status,
             ...(stat !== null ? { sample: {
                 distinctCount: stat.distinctCount,
@@ -428,4 +562,4 @@ function missingGeneratorInputs() {
 
 if (require.main === module) main()
 
-module.exports = { missingGeneratorInputs, indexBundle }
+module.exports = { missingGeneratorInputs, indexBundle, parseValuesClass, parseStructureLiterals }

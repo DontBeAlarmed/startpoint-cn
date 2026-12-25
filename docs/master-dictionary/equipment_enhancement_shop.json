@@ -61,6 +61,314 @@
       "as3Type": "int",
       "parseRule": "int",
       "status": "server-used"
+    },
+    {
+      "index": 5,
+      "name": "list_order",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "list_order"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 6,
+      "name": "name",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "name"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 7,
+      "name": "description",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "description"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 8,
+      "name": "short_description",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "short_description"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 9,
+      "name": "thumbnail_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "thumbnail_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 10,
+      "name": "rarity",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "rarity"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 11,
+      "name": "price",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "price"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 13,
+      "name": "cost_item_schedule_id",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "cost_item_schedule_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 14,
+      "name": "cost_item1",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "cost_item1"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 16,
+      "name": "cost_item2",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "cost_item2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 18,
+      "name": "cost_item3",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "cost_item3"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 20,
+      "name": "cost_item4",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "cost_item4"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 22,
+      "name": "start_time",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "start_time"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 23,
+      "name": "end_time",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "end_time"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 24,
+      "name": "release_rank",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "release_rank"
+      ],
+      "status": "server-used"
+    },
+    {
+      "index": 25,
+      "name": "buy_max_count",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "buy_max_count"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 26,
+      "name": "max_frequency",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "max_frequency"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 27,
+      "name": "daily_stock",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "daily_stock"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 28,
+      "name": "monthly_stock",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "monthly_stock"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 29,
+      "name": "equipment_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "server-used"
+    },
+    {
+      "index": 30,
+      "name": "enhancement_max_level",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "enhancement_max_level"
+      ],
+      "status": "server-used"
+    },
+    {
+      "index": 31,
+      "name": "require_awakening_level",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "require_awakening_level"
+      ],
+      "status": "server-used"
+    },
+    {
+      "index": 32,
+      "name": "kind1",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "kind1"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 35,
+      "name": "kind2",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "kind2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 38,
+      "name": "kind3",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "kind3"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 41,
+      "name": "kind4",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "kind4"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 44,
+      "name": "kind5",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "kind5"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 47,
+      "name": "kind6",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "kind6"
+      ],
+      "status": "client-only"
     }
   ]
 }

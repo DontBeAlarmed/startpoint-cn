@@ -240,6 +240,207 @@
         "intMin": 1,
         "intMax": 4
       }
+    },
+    {
+      "index": 5,
+      "name": "character_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 476,
+        "noneOrEmpty": 1502,
+        "intMin": 1,
+        "intMax": 512001
+      }
+    },
+    {
+      "index": 6,
+      "name": "story_character_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "story_character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 539,
+        "noneOrEmpty": 1435
+      }
+    },
+    {
+      "index": 7,
+      "name": "npc_character_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "npc_character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 66,
+        "noneOrEmpty": 1910
+      }
+    },
+    {
+      "index": 8,
+      "name": "has_pixel_art",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "has_pixel_art"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 3,
+        "noneOrEmpty": 1910
+      }
+    },
+    {
+      "index": 9,
+      "name": "voice_actor",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "voice_actor"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 52,
+        "noneOrEmpty": 1919
+      }
+    },
+    {
+      "index": 10,
+      "name": "race",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "race"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 12,
+        "noneOrEmpty": 1915
+      }
+    },
+    {
+      "index": 11,
+      "name": "gender",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "gender"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 1916
+      }
+    },
+    {
+      "index": 12,
+      "name": "chapter_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "chapter_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 13,
+        "noneOrEmpty": 1965,
+        "intMin": 1,
+        "intMax": 12
+      }
+    },
+    {
+      "index": 13,
+      "name": "event",
+      "as3Type": "EventIdKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "event"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 1954,
+        "intMin": 0,
+        "intMax": 6
+      }
+    },
+    {
+      "index": 15,
+      "name": "world_banner",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "world_banner"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 14,
+        "noneOrEmpty": 1964
+      }
+    },
+    {
+      "index": 16,
+      "name": "world_header_background",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "world_header_background"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 37,
+        "noneOrEmpty": 1941
+      }
+    },
+    {
+      "index": 17,
+      "name": "name",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "name"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 663,
+        "noneOrEmpty": 1312
+      }
+    },
+    {
+      "index": 18,
+      "name": "furigana",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "furigana"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 24,
+        "noneOrEmpty": 1312
+      }
     }
   ]
 }

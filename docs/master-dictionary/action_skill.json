@@ -146,6 +146,230 @@
         "intMin": 0,
         "intMax": 4
       }
+    },
+    {
+      "index": 9,
+      "name": "area_shape@9",
+      "as3Type": "AutoplayActionSkillAreaShapeKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 6,
+        "noneOrEmpty": 316,
+        "intMin": 0,
+        "intMax": 4
+      }
+    },
+    {
+      "index": 10,
+      "name": "area_shape.p1@10",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.p1"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 53,
+        "noneOrEmpty": 316,
+        "intMin": 10,
+        "intMax": 3000
+      }
+    },
+    {
+      "index": 11,
+      "name": "area_shape.p2@11",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.p2"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 32,
+        "noneOrEmpty": 649,
+        "intMin": 20,
+        "intMax": 4000
+      }
+    },
+    {
+      "index": 12,
+      "name": "area_shape.offset_x@12",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.offset_x"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 2,
+        "noneOrEmpty": 316,
+        "intMin": 0,
+        "intMax": 0
+      }
+    },
+    {
+      "index": 13,
+      "name": "area_shape.offset_y@13",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.offset_y"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 34,
+        "noneOrEmpty": 316,
+        "intMin": -450,
+        "intMax": 1320
+      }
+    },
+    {
+      "index": 14,
+      "name": "area_shape.direction_kind@14",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.direction_kind"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 649,
+        "intMin": 0,
+        "intMax": 2
+      }
+    },
+    {
+      "index": 15,
+      "name": "area_shape.direction_degrees@15",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.direction_degrees"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 3,
+        "noneOrEmpty": 649,
+        "intMin": 0,
+        "intMax": 45
+      }
+    },
+    {
+      "index": 17,
+      "name": "area_shape@17",
+      "as3Type": "AutoplayActionSkillAreaShapeKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 1098
+      }
+    },
+    {
+      "index": 18,
+      "name": "area_shape.p1@18",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.p1"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 1098
+      }
+    },
+    {
+      "index": 19,
+      "name": "area_shape.p2@19",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.p2"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 1098
+      }
+    },
+    {
+      "index": 20,
+      "name": "area_shape.offset_x@20",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.offset_x"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 1098
+      }
+    },
+    {
+      "index": 21,
+      "name": "area_shape.offset_y@21",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.offset_y"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 1098
+      }
+    },
+    {
+      "index": 22,
+      "name": "area_shape.direction_kind@22",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.direction_kind"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 1098
+      }
+    },
+    {
+      "index": 23,
+      "name": "area_shape.direction_degrees@23",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.direction_degrees"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 1098
+      }
     }
   ]
 }

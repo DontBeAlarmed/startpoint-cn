@@ -131,6 +131,83 @@
       "as3Type": "int",
       "parseRule": "int",
       "status": "client-only"
+    },
+    {
+      "index": 7,
+      "name": "value",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "value"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 8,
+      "name": "is_display_at_empty",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "is_display_at_empty"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 9,
+      "name": "target_character_rarity",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "target_character_rarity"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 10,
+      "name": "target_equipment_rarity",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "target_equipment_rarity"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 11,
+      "name": "is_allow_below_rarity",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "is_allow_below_rarity"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 12,
+      "name": "element",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "element"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 13,
+      "name": "gacha_ticket_type",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "gacha_ticket_type"
+      ],
+      "status": "client-only"
     }
   ]
 }

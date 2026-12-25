@@ -258,6 +258,754 @@
       "as3Type": "int",
       "parseRule": "int",
       "status": "client-only"
+    },
+    {
+      "index": 51,
+      "name": "battle_play_win",
+      "as3Type": "BattleWinPlayKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_play_win"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 56,
+      "name": "battle_startable_use_item_mode",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_use_item_mode"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 57,
+      "name": "battle_startable_use_item_mode.item_ids",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_use_item_mode.item_ids"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 58,
+      "name": "battle_startable_use_item_mode.item_counts",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_use_item_mode.item_counts"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 59,
+      "name": "battle_startable_party_rarity_ids",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_rarity_ids"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 60,
+      "name": "battle_startable_party_character_ids",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_character_ids"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 61,
+      "name": "battle_startable_party_without_unison_character_ids",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_without_unison_character_ids"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 62,
+      "name": "battle_startable_party_unison_deny",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_unison_deny"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 63,
+      "name": "battle_startable_party_limit_member_min",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_limit_member_min"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 64,
+      "name": "battle_startable_party_limit_member_max",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_limit_member_max"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 65,
+      "name": "battle_startable_party_race_ids",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_race_ids"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 66,
+      "name": "battle_startable_party_speciality_ids",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_speciality_ids"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 67,
+      "name": "battle_startable_party_gender",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_gender"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 68,
+      "name": "battle_startable_party_character_tag_ids",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_character_tag_ids"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 69,
+      "name": "battle_startable_party_element",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_startable_party_element"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 70,
+      "name": "battle_stamina_cost",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_stamina_cost"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 71,
+      "name": "battle_score_reward_group_id",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_score_reward_group_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 72,
+      "name": "battle_rank_ss_reward_id",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_ss_reward_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 73,
+      "name": "battle_recommended_element",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_recommended_element"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 74,
+      "name": "battle_hide_recommended_element",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_hide_recommended_element"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 75,
+      "name": "battle_enemy_condition_1",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_1"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 76,
+      "name": "battle_enemy_condition_1.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_1.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 77,
+      "name": "battle_enemy_condition_2",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 78,
+      "name": "battle_enemy_condition_2.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_2.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 79,
+      "name": "battle_enemy_condition_3",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_3"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 80,
+      "name": "battle_enemy_condition_3.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_3.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 81,
+      "name": "battle_enemy_condition_4",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_4"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 82,
+      "name": "battle_enemy_condition_4.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_4.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 83,
+      "name": "battle_enemy_condition_5",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_5"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 84,
+      "name": "battle_enemy_condition_5.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_condition_5.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 85,
+      "name": "battle_rank_b_time",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_b_time"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 86,
+      "name": "battle_rank_a_time",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_a_time"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 87,
+      "name": "battle_rank_s_time",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_s_time"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 88,
+      "name": "battle_rank_ss_time",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_ss_time"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 89,
+      "name": "battle_rank_c_item_count",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_c_item_count"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 90,
+      "name": "battle_rank_b_item_count",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_b_item_count"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 91,
+      "name": "battle_rank_a_item_count",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_a_item_count"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 92,
+      "name": "battle_rank_s_item_count",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_s_item_count"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 93,
+      "name": "battle_rank_ss_item_count",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_rank_ss_item_count"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 94,
+      "name": "battle_reward_rp",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_reward_rp"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 95,
+      "name": "battle_reward_exp",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_reward_exp"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 96,
+      "name": "battle_reward_mana",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_reward_mana"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 97,
+      "name": "battle_reward_pool_exp",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_reward_pool_exp"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 98,
+      "name": "battle_hp_correction_value_zako",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_hp_correction_value_zako"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 99,
+      "name": "battle_hp_correction_value_funnel",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_hp_correction_value_funnel"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 100,
+      "name": "battle_hp_correction_value_boss",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_hp_correction_value_boss"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 101,
+      "name": "battle_atk_correction_value_zako",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_atk_correction_value_zako"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 102,
+      "name": "battle_atk_correction_value_funnel",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_atk_correction_value_funnel"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 103,
+      "name": "battle_atk_correction_value_boss",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_atk_correction_value_boss"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 104,
+      "name": "battle_tp_correction_value_zako",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_tp_correction_value_zako"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 105,
+      "name": "battle_tp_correction_value_funnel",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_tp_correction_value_funnel"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 106,
+      "name": "battle_tp_correction_value_boss",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_tp_correction_value_boss"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 107,
+      "name": "battle_enemy_level",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_level"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 108,
+      "name": "battle_quest_rank",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_quest_rank"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 109,
+      "name": "battle_initial_fever_gauge_limit",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_initial_fever_gauge_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 110,
+      "name": "battle_field_data_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_field_data_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 111,
+      "name": "battle_bgm_prefix",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_bgm_prefix"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 112,
+      "name": "battle_time_limit",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_time_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 113,
+      "name": "battle_assist_character",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_assist_character"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 116,
+      "name": "battle_assist_character_2",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_assist_character_2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 119,
+      "name": "battle_fixed_party",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_fixed_party"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 120,
+      "name": "battle_max_continue_count",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_max_continue_count"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 121,
+      "name": "battle_max_mana_reward",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_max_mana_reward"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 122,
+      "name": "story_outline",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "story_outline"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 123,
+      "name": "story_movie_path",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "story_movie_path"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 124,
+      "name": "story_movie_ui_scale_path",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "story_movie_ui_scale_path"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 125,
+      "name": "story_scenario_path",
+      "as3Type": "Object",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "story_scenario_path"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 126,
+      "name": "story_is_continuous",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "story_is_continuous"
+      ],
+      "status": "client-only"
     }
   ]
 }

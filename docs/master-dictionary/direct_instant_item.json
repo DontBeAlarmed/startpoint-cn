@@ -26,6 +26,39 @@
       "as3Type": "DirectInstantItemKind",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 1,
+      "name": "executable_instant_item_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "executable_instant_item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 2,
+      "name": "obtainable_instant_item_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "obtainable_instant_item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 3,
+      "name": "frames_to_repop",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "frames_to_repop"
+      ],
+      "status": "client-only"
     }
   ]
 }

@@ -235,6 +235,193 @@
       "as3Type": "String",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 5,
+      "name": "once_cost",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "once_cost"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 6,
+      "name": "ten_times_cost",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "ten_times_cost"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 7,
+      "name": "daily_payment_cost",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "daily_payment_cost"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 8,
+      "name": "ten_times_per_account_payment_cost",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "ten_times_per_account_payment_cost"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 14,
+      "name": "character_odds_rarity_3",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "character_odds_rarity_3"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 15,
+      "name": "character_odds_rarity_4",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "character_odds_rarity_4"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 16,
+      "name": "character_odds_rarity_5",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "character_odds_rarity_5"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 17,
+      "name": "movie_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "movie_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 18,
+      "name": "guarantee_movie_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "guarantee_movie_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 19,
+      "name": "to_use_odds_up_as_trial_reading",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "to_use_odds_up_as_trial_reading"
+      ],
+      "status": "server-used"
+    },
+    {
+      "index": 20,
+      "name": "wildcard_character_ticket_available",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "wildcard_character_ticket_available"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 21,
+      "name": "canbe_start_dash_exchange",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "canbe_start_dash_exchange"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 22,
+      "name": "equipment_odds_rarity_3",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_odds_rarity_3"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 23,
+      "name": "equipment_odds_rarity_4",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_odds_rarity_4"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 24,
+      "name": "equipment_odds_rarity_5",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_odds_rarity_5"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 25,
+      "name": "equipment_movie_probability_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_movie_probability_id"
+      ],
+      "status": "server-used"
+    },
+    {
+      "index": 26,
+      "name": "wildcard_equipment_ticket_available",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "wildcard_equipment_ticket_available"
+      ],
+      "status": "client-only"
     }
   ]
 }

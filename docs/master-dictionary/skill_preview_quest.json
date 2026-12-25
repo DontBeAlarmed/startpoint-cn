@@ -61,6 +61,226 @@
       "as3Type": "Option",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 6,
+      "name": "battle_recommended_element",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_recommended_element"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 7,
+      "name": "battle_hide_recommended_element",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_hide_recommended_element"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 9,
+      "name": "parseAt8.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "parseAt8.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 11,
+      "name": "parseAt10.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "parseAt10.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 13,
+      "name": "parseAt12.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "parseAt12.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 15,
+      "name": "parseAt14.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "parseAt14.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 17,
+      "name": "parseAt16.strength",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "parseAt16.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 18,
+      "name": "battle_hp_correction_value_zako",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_hp_correction_value_zako"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 19,
+      "name": "battle_hp_correction_value_funnel",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_hp_correction_value_funnel"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 20,
+      "name": "battle_hp_correction_value_boss",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_hp_correction_value_boss"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 21,
+      "name": "battle_atk_correction_value_zako",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_atk_correction_value_zako"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 22,
+      "name": "battle_atk_correction_value_funnel",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_atk_correction_value_funnel"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 23,
+      "name": "battle_atk_correction_value_boss",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_atk_correction_value_boss"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 24,
+      "name": "battle_tp_correction_value_zako",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_tp_correction_value_zako"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 25,
+      "name": "battle_tp_correction_value_funnel",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_tp_correction_value_funnel"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 26,
+      "name": "battle_tp_correction_value_boss",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_tp_correction_value_boss"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 27,
+      "name": "battle_enemy_level",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_enemy_level"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 28,
+      "name": "battle_quest_rank",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_quest_rank"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 29,
+      "name": "battle_initial_fever_gauge_limit",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_initial_fever_gauge_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 30,
+      "name": "battle_field_data_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_field_data_id"
+      ],
+      "status": "client-only"
     }
   ]
 }

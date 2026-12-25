@@ -40,6 +40,28 @@
       "as3Type": "CharacterSpeechKind",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 1,
+      "name": "constraint",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "constraint"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 2,
+      "name": "evolution_level",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "evolution_level"
+      ],
+      "status": "client-only"
     }
   ]
 }

@@ -1356,6 +1356,51 @@
         "distinctCount": 3,
         "noneOrEmpty": 1049
       }
+    },
+    {
+      "index": 13,
+      "name": "immune_poison",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "immune_poison"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 3,
+        "noneOrEmpty": 1049
+      }
+    },
+    {
+      "index": 14,
+      "name": "receivable_conditons",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "receivable_conditons"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 3,
+        "noneOrEmpty": 1049
+      }
+    },
+    {
+      "index": 15,
+      "name": "displays_damage",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "displays_damage"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 1114
+      }
     }
   ]
 }

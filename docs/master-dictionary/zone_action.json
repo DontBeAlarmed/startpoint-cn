@@ -59,6 +59,81 @@
         "distinctCount": 1,
         "noneOrEmpty": 41
       }
+    },
+    {
+      "index": 1,
+      "name": "frame",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "frame"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 41
+      }
+    },
+    {
+      "index": 2,
+      "name": "yakumono_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "yakumono_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 40,
+        "noneOrEmpty": 2
+      }
+    },
+    {
+      "index": 5,
+      "name": "replay_log_path",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "replay_log_path"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 41
+      }
+    },
+    {
+      "index": 6,
+      "name": "video_dialog_contents",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "video_dialog_contents"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 3,
+        "noneOrEmpty": 39
+      }
+    },
+    {
+      "index": 7,
+      "name": "scenario_path",
+      "as3Type": "Object",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "scenario_path"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 41
+      }
     }
   ]
 }

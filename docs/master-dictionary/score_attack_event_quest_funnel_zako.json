@@ -47,6 +47,28 @@
       "as3Type": "FunnelMetalOverrideKind",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 4,
+      "name": "immune_poison",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "immune_poison"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 5,
+      "name": "receivable_conditons",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "receivable_conditons"
+      ],
+      "status": "client-only"
     }
   ]
 }

@@ -30,6 +30,50 @@
       "as3Type": "BattleBgmGroupKind",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 1,
+      "name": "path_prefix",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "path_prefix"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 2,
+      "name": "normal_path",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "normal_path"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 3,
+      "name": "tsunagi_path",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "tsunagi_path"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 4,
+      "name": "boss_path",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "boss_path"
+      ],
+      "status": "client-only"
     }
   ]
 }

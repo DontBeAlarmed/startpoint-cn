@@ -187,6 +187,237 @@
         "intMin": 1003,
         "intMax": 100002001
       }
+    },
+    {
+      "index": 16,
+      "name": "footer_button_kind",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "footer_button_kind"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 77
+      }
+    },
+    {
+      "index": 17,
+      "name": "specific_contents_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "specific_contents_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 74
+      }
+    },
+    {
+      "index": 18,
+      "name": "title",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "title"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 2,
+        "noneOrEmpty": 76
+      }
+    },
+    {
+      "index": 19,
+      "name": "message",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "message"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 29,
+        "noneOrEmpty": 48
+      }
+    },
+    {
+      "index": 20,
+      "name": "video_dialog_contents_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "video_dialog_contents_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 46,
+        "noneOrEmpty": 32
+      }
+    },
+    {
+      "index": 21,
+      "name": "target_scene",
+      "as3Type": "SceneReference",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "target_scene"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 77
+      }
+    },
+    {
+      "index": 22,
+      "name": "scenario_title",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "scenario_title"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 74
+      }
+    },
+    {
+      "index": 23,
+      "name": "story_outline",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "story_outline"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 74
+      }
+    },
+    {
+      "index": 24,
+      "name": "story_movie_path",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "story_movie_path"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 74
+      }
+    },
+    {
+      "index": 25,
+      "name": "story_movie_ui_scale_path",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "story_movie_ui_scale_path"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 2,
+        "noneOrEmpty": 77
+      }
+    },
+    {
+      "index": 26,
+      "name": "story_scenario_path",
+      "as3Type": "Object",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "story_scenario_path"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 74
+      }
+    },
+    {
+      "index": 28,
+      "name": "target_scenes",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "target_scenes"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 31,
+        "noneOrEmpty": 4,
+        "intMin": 9,
+        "intMax": 169
+      }
+    },
+    {
+      "index": 29,
+      "name": "event",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "event"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 5,
+        "noneOrEmpty": 68,
+        "intMin": 0,
+        "intMax": 13
+      }
+    },
+    {
+      "index": 31,
+      "name": "equipment_enhancement_shop_category",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_enhancement_shop_category"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 5,
+        "noneOrEmpty": 74,
+        "intMin": 1,
+        "intMax": 4
+      }
+    },
+    {
+      "index": 32,
+      "name": "specific_trigger_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "specific_trigger_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 5,
+        "noneOrEmpty": 73
+      }
     }
   ]
 }

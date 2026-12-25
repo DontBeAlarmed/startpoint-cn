@@ -47,6 +47,39 @@
       "as3Type": "MissionClientCheckDirection",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 1,
+      "name": "target",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "target"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 3,
+      "name": "frame",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "frame"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 4,
+      "name": "keys",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "keys"
+      ],
+      "status": "client-only"
     }
   ]
 }

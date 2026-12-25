@@ -666,6 +666,36 @@
         "distinctCount": 1,
         "noneOrEmpty": 6
       }
+    },
+    {
+      "index": 52,
+      "name": "item_ids",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "item_ids"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 6
+      }
+    },
+    {
+      "index": 53,
+      "name": "item_counts",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "item_counts"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 6
+      }
     }
   ]
 }

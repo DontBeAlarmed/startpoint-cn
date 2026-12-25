@@ -150,6 +150,83 @@
       "as3Type": "Option",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 13,
+      "name": "area_shape",
+      "as3Type": "AutoplayActionSkillAreaShapeKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 14,
+      "name": "area_shape.p1",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.p1"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 15,
+      "name": "area_shape.p2",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.p2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 16,
+      "name": "area_shape.offset_x",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.offset_x"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 17,
+      "name": "area_shape.offset_y",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.offset_y"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 18,
+      "name": "area_shape.direction_kind",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.direction_kind"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 19,
+      "name": "area_shape.direction_degrees",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "area_shape.direction_degrees"
+      ],
+      "status": "client-only"
     }
   ]
 }

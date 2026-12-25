@@ -224,6 +224,50 @@
       "as3Type": "Option",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 5,
+      "name": "statistics",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "statistics"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 6,
+      "name": "statistics_max_value",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "statistics_max_value"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 7,
+      "name": "battle_kind",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "battle_kind"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 8,
+      "name": "client_check",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "client_check"
+      ],
+      "status": "client-only"
     }
   ]
 }

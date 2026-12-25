@@ -98,6 +98,39 @@
       "as3Type": "Number",
       "parseRule": "float",
       "status": "client-only"
+    },
+    {
+      "index": 11,
+      "name": "interval",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "interval"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 12,
+      "name": "frame_limit",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "frame_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 13,
+      "name": "number_per_frame",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "number_per_frame"
+      ],
+      "status": "client-only"
     }
   ]
 }

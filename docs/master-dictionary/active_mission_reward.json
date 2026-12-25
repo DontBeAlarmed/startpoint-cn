@@ -158,6 +158,336 @@
         "distinctCount": 9,
         "noneOrEmpty": 81
       }
+    },
+    {
+      "index": 8,
+      "name": "amount@8",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 31,
+        "noneOrEmpty": 0,
+        "intMin": 1,
+        "intMax": 320000
+      }
+    },
+    {
+      "index": 9,
+      "name": "item_id@9",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 32,
+        "noneOrEmpty": 34,
+        "intMin": 1,
+        "intMax": 999005
+      }
+    },
+    {
+      "index": 10,
+      "name": "character_id@10",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 8,
+        "noneOrEmpty": 89,
+        "intMin": 121033,
+        "intMax": 251003
+      }
+    },
+    {
+      "index": 11,
+      "name": "equipment_id@11",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 3,
+        "noneOrEmpty": 94,
+        "intMin": 5010012,
+        "intMax": 5020017
+      }
+    },
+    {
+      "index": 12,
+      "name": "degree_id@12",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 96
+      }
+    },
+    {
+      "index": 14,
+      "name": "amount@14",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 7,
+        "noneOrEmpty": 76,
+        "intMin": 1,
+        "intMax": 759976
+      }
+    },
+    {
+      "index": 15,
+      "name": "item_id@15",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 10,
+        "noneOrEmpty": 87,
+        "intMin": 5,
+        "intMax": 54
+      }
+    },
+    {
+      "index": 16,
+      "name": "character_id@16",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 8,
+        "noneOrEmpty": 89,
+        "intMin": 121007,
+        "intMax": 351001
+      }
+    },
+    {
+      "index": 17,
+      "name": "equipment_id@17",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 3,
+        "noneOrEmpty": 94,
+        "intMin": 5020022,
+        "intMax": 5040019
+      }
+    },
+    {
+      "index": 18,
+      "name": "degree_id@18",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 96
+      }
+    },
+    {
+      "index": 20,
+      "name": "amount@20",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 6,
+        "noneOrEmpty": 80,
+        "intMin": 1,
+        "intMax": 226480
+      }
+    },
+    {
+      "index": 21,
+      "name": "item_id@21",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 10,
+        "noneOrEmpty": 87,
+        "intMin": 9,
+        "intMax": 55
+      }
+    },
+    {
+      "index": 22,
+      "name": "character_id@22",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 93,
+        "intMin": 211044,
+        "intMax": 361004
+      }
+    },
+    {
+      "index": 23,
+      "name": "equipment_id@23",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 93,
+        "intMin": 5030023,
+        "intMax": 5080018
+      }
+    },
+    {
+      "index": 24,
+      "name": "degree_id@24",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 96
+      }
+    },
+    {
+      "index": 26,
+      "name": "amount@26",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 3,
+        "noneOrEmpty": 94,
+        "intMin": 1,
+        "intMax": 5
+      }
+    },
+    {
+      "index": 27,
+      "name": "item_id@27",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 96
+      }
+    },
+    {
+      "index": 28,
+      "name": "character_id@28",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 2,
+        "noneOrEmpty": 95,
+        "intMin": 211012,
+        "intMax": 211012
+      }
+    },
+    {
+      "index": 29,
+      "name": "equipment_id@29",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 2,
+        "noneOrEmpty": 95,
+        "intMin": 5030029,
+        "intMax": 5030029
+      }
+    },
+    {
+      "index": 30,
+      "name": "degree_id@30",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 96
+      }
     }
   ]
 }

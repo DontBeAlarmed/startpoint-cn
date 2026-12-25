@@ -141,6 +141,314 @@
         "intMin": 1,
         "intMax": 10
       }
+    },
+    {
+      "index": 7,
+      "name": "amount@7",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 37,
+        "noneOrEmpty": 0,
+        "intMin": 1,
+        "intMax": 600000
+      }
+    },
+    {
+      "index": 8,
+      "name": "item_id@8",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 63,
+        "noneOrEmpty": 205,
+        "intMin": 1,
+        "intMax": 10000079
+      }
+    },
+    {
+      "index": 9,
+      "name": "character_id@9",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 2,
+        "noneOrEmpty": 996,
+        "intMin": 213001,
+        "intMax": 213001
+      }
+    },
+    {
+      "index": 10,
+      "name": "equipment_id@10",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 5,
+        "noneOrEmpty": 962,
+        "intMin": 5090001,
+        "intMax": 5090007
+      }
+    },
+    {
+      "index": 11,
+      "name": "degree_id@11",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 13,
+      "name": "amount@13",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 14,
+      "name": "item_id@14",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 15,
+      "name": "character_id@15",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 16,
+      "name": "equipment_id@16",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 17,
+      "name": "degree_id@17",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 19,
+      "name": "amount@19",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 20,
+      "name": "item_id@20",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 21,
+      "name": "character_id@21",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 22,
+      "name": "equipment_id@22",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 23,
+      "name": "degree_id@23",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 25,
+      "name": "amount@25",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 26,
+      "name": "item_id@26",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 27,
+      "name": "character_id@27",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 28,
+      "name": "equipment_id@28",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
+    },
+    {
+      "index": 29,
+      "name": "degree_id@29",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 997
+      }
     }
   ]
 }

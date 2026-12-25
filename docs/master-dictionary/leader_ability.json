@@ -49,6 +49,1062 @@
       "as3Type": "AbilityAwakeKind",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 2,
+      "name": "level",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "level"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 4,
+      "name": "precondition",
+      "as3Type": "AbilityPreconditionMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 5,
+      "name": "precondition.trigger_puller",
+      "as3Type": "DuringAbilityTriggerPullerMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition.trigger_puller"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 6,
+      "name": "precondition.trigger_puller.character_groups",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition.trigger_puller.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 7,
+      "name": "precondition.threshold",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition.threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 9,
+      "name": "precondition.character_groups",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 10,
+      "name": "precondition.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 11,
+      "name": "precondition2",
+      "as3Type": "AbilityPreconditionMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 12,
+      "name": "precondition2.trigger_puller",
+      "as3Type": "DuringAbilityTriggerPullerMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition2.trigger_puller"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 13,
+      "name": "precondition2.trigger_puller.character_groups",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition2.trigger_puller.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 14,
+      "name": "precondition2.threshold",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition2.threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 16,
+      "name": "precondition2.character_groups",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition2.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 17,
+      "name": "precondition2.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition2.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 18,
+      "name": "precondition3",
+      "as3Type": "AbilityPreconditionMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition3"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 19,
+      "name": "precondition3.trigger_puller",
+      "as3Type": "DuringAbilityTriggerPullerMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition3.trigger_puller"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 20,
+      "name": "precondition3.trigger_puller.character_groups",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition3.trigger_puller.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 21,
+      "name": "precondition3.threshold",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition3.threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 23,
+      "name": "precondition3.character_groups",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition3.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 24,
+      "name": "precondition3.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "precondition3.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 25,
+      "name": "instant_trigger",
+      "as3Type": "InstantAbilityTriggerMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 26,
+      "name": "instant_trigger.trigger_puller",
+      "as3Type": "InstantAbilityTriggerPullerMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger.trigger_puller"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 27,
+      "name": "instant_trigger.trigger_puller.character_groups",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger.trigger_puller.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 28,
+      "name": "instant_trigger.threshold",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger.threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 30,
+      "name": "instant_trigger.threshold2",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger.threshold2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 32,
+      "name": "instant_trigger.trigger_limit",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger.trigger_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 33,
+      "name": "instant_trigger.cooltime",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger.cooltime"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 34,
+      "name": "instant_trigger.character_groups",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 35,
+      "name": "instant_trigger.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 36,
+      "name": "instant_trigger.multiball_group_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_trigger.multiball_group_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 37,
+      "name": "instant_precontent",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_precontent"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 38,
+      "name": "instant_precontent.target",
+      "as3Type": "InstantAbilityPrecontentTarget",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_precontent.target"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 40,
+      "name": "instant_precontent.threshold",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_precontent.threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 42,
+      "name": "instant_precontent.limit",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_precontent.limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 43,
+      "name": "instant_precontent.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_precontent.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 44,
+      "name": "instant_delay",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_delay"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 45,
+      "name": "instant_content",
+      "as3Type": "InstantAbilityContentMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 46,
+      "name": "instant_content.target",
+      "as3Type": "AbilityTargetMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.target"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 47,
+      "name": "instant_content.target.character_groups",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.target.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 48,
+      "name": "instant_content.target.multiball_group_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.target.multiball_group_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 49,
+      "name": "instant_content.strength",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 51,
+      "name": "instant_content.strength2",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.strength2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 55,
+      "name": "instant_content.frame",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.frame"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 57,
+      "name": "instant_content.number",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.number"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 59,
+      "name": "instant_content.max_accumulation",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.max_accumulation"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 60,
+      "name": "instant_content.flip_limit",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.flip_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 61,
+      "name": "instant_content.power_flip_limit",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.power_flip_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 62,
+      "name": "instant_content.end_power_flip_limit",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.end_power_flip_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 63,
+      "name": "instant_content.end_power_flip_accepted_levels",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.end_power_flip_accepted_levels"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 64,
+      "name": "instant_content.character_groups",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 65,
+      "name": "instant_content.cancelable",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.cancelable"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 66,
+      "name": "instant_content.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 67,
+      "name": "instant_content.time",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.time"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 68,
+      "name": "instant_content.string_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.string_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 69,
+      "name": "instant_content.action_path",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.action_path"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 70,
+      "name": "instant_content.by_each_trigger_puller",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.by_each_trigger_puller"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 71,
+      "name": "instant_content.element",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.element"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 72,
+      "name": "instant_content.initial_multiply",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.initial_multiply"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 73,
+      "name": "instant_content.multiply_trigger",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.multiply_trigger"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 74,
+      "name": "instant_content.multiply_trigger.additional_multiply",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.multiply_trigger.additional_multiply"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 75,
+      "name": "instant_content.multiply_trigger.trigger_puller",
+      "as3Type": "InstantAbilityTriggerPullerMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.multiply_trigger.trigger_puller"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 76,
+      "name": "instant_content.multiply_trigger.trigger_puller.character_groups",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.multiply_trigger.trigger_puller.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 77,
+      "name": "instant_content.multiply_trigger.threshold",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.multiply_trigger.threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 79,
+      "name": "instant_content.multiply_trigger.trigger_limit",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.multiply_trigger.trigger_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 80,
+      "name": "instant_content.powerflip_override",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "instant_content.powerflip_override"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 83,
+      "name": "during_accumulation_trigger",
+      "as3Type": "Option",
+      "parseRule": "option-string",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 84,
+      "name": "during_accumulation_trigger.trigger_puller",
+      "as3Type": "InstantAbilityTriggerPullerMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger.trigger_puller"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 85,
+      "name": "during_accumulation_trigger.trigger_puller.character_groups",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger.trigger_puller.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 86,
+      "name": "during_accumulation_trigger.threshold",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger.threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 88,
+      "name": "during_accumulation_trigger.threshold2",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger.threshold2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 90,
+      "name": "during_accumulation_trigger.trigger_limit",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger.trigger_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 91,
+      "name": "during_accumulation_trigger.cooltime",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger.cooltime"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 92,
+      "name": "during_accumulation_trigger.character_groups",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 93,
+      "name": "during_accumulation_trigger.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 94,
+      "name": "during_accumulation_trigger.multiball_group_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_accumulation_trigger.multiball_group_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 95,
+      "name": "during_trigger",
+      "as3Type": "DuringAbilityTriggerMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "during_trigger"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 96,
+      "name": "during_trigger.trigger_puller",
+      "as3Type": "DuringAbilityTriggerPullerMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "during_trigger.trigger_puller"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 97,
+      "name": "during_trigger.trigger_puller.character_groups",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "during_trigger.trigger_puller.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 98,
+      "name": "during_trigger.threshold",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "during_trigger.threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 100,
+      "name": "during_trigger.trigger_limit",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_trigger.trigger_limit"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 101,
+      "name": "during_trigger.character_groups",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "during_trigger.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 102,
+      "name": "during_trigger.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_trigger.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 103,
+      "name": "during_trigger.start_threshold",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "during_trigger.start_threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 105,
+      "name": "during_trigger.multiball_group_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_trigger.multiball_group_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 106,
+      "name": "even_if_owner_dead",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "even_if_owner_dead"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 107,
+      "name": "during_content",
+      "as3Type": "CommonAbilityContentMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 108,
+      "name": "during_content.target",
+      "as3Type": "AbilityTargetMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content.target"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 109,
+      "name": "during_content.target.character_groups",
+      "as3Type": "Option",
+      "parseRule": "option-array",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content.target.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 110,
+      "name": "during_content.target.multiball_group_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content.target.multiball_group_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 111,
+      "name": "during_content.strength",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content.strength"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 113,
+      "name": "during_content.strength2",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content.strength2"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 115,
+      "name": "during_content.character_groups",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content.character_groups"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 116,
+      "name": "during_content.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 117,
+      "name": "during_content.element",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content.element"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 118,
+      "name": "during_content.powerflip_override",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "during_content.powerflip_override"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 121,
+      "name": "opening",
+      "as3Type": "OpeningAbilityMasterValue",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "opening"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 122,
+      "name": "opening.strength",
+      "as3Type": "Object",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "opening.strength"
+      ],
+      "status": "client-only"
     }
   ]
 }

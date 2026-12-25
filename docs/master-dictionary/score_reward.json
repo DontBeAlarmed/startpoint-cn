@@ -54,6 +54,74 @@
         "distinctCount": 324,
         "noneOrEmpty": 0
       }
+    },
+    {
+      "index": 2,
+      "name": "common_kind",
+      "as3Type": "QuestRewardKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "common_kind"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 4,
+        "noneOrEmpty": 936,
+        "intMin": 0,
+        "intMax": 5
+      }
+    },
+    {
+      "index": 5,
+      "name": "common_weight",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "common_weight"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 62,
+        "noneOrEmpty": 936,
+        "intMin": 5,
+        "intMax": 1000
+      }
+    },
+    {
+      "index": 6,
+      "name": "rare_group_string_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "rare_group_string_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 688,
+        "noneOrEmpty": 1064,
+        "intMin": 2101,
+        "intMax": 21004015
+      }
+    },
+    {
+      "index": 7,
+      "name": "rare_drop_probability",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "rare_drop_probability"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 34,
+        "noneOrEmpty": 1064,
+        "intMin": 0.004,
+        "intMax": 1
+      }
     }
   ]
 }

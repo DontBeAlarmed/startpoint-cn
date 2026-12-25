@@ -335,6 +335,81 @@
         "distinctCount": 1,
         "noneOrEmpty": 291
       }
+    },
+    {
+      "index": 20,
+      "name": "strength@20",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "strength"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 291
+      }
+    },
+    {
+      "index": 22,
+      "name": "strength@22",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "strength"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 291
+      }
+    },
+    {
+      "index": 24,
+      "name": "strength@24",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "strength"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 291
+      }
+    },
+    {
+      "index": 26,
+      "name": "strength@26",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "strength"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 291
+      }
+    },
+    {
+      "index": 28,
+      "name": "strength@28",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "strength"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 291
+      }
     }
   ]
 }

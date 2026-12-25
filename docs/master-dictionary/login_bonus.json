@@ -335,6 +335,351 @@
         "intMin": 1,
         "intMax": 50000
       }
+    },
+    {
+      "index": 7,
+      "name": "amount@7",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 17,
+        "noneOrEmpty": 0,
+        "intMin": 1,
+        "intMax": 50000
+      }
+    },
+    {
+      "index": 8,
+      "name": "item_id@8",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 16,
+        "noneOrEmpty": 903,
+        "intMin": 4,
+        "intMax": 999003
+      }
+    },
+    {
+      "index": 9,
+      "name": "character_id@9",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 2,
+        "noneOrEmpty": 972,
+        "intMin": 333001,
+        "intMax": 333001
+      }
+    },
+    {
+      "index": 11,
+      "name": "amount@11",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 10,
+        "noneOrEmpty": 958,
+        "intMin": 1,
+        "intMax": 30000
+      }
+    },
+    {
+      "index": 12,
+      "name": "item_id@12",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 11,
+        "noneOrEmpty": 962,
+        "intMin": 1,
+        "intMax": 999004
+      }
+    },
+    {
+      "index": 13,
+      "name": "character_id@13",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 973
+      }
+    },
+    {
+      "index": 15,
+      "name": "amount@15",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 10,
+        "noneOrEmpty": 961,
+        "intMin": 1,
+        "intMax": 800000
+      }
+    },
+    {
+      "index": 16,
+      "name": "item_id@16",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 9,
+        "noneOrEmpty": 965,
+        "intMin": 5,
+        "intMax": 999004
+      }
+    },
+    {
+      "index": 17,
+      "name": "character_id@17",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 973
+      }
+    },
+    {
+      "index": 19,
+      "name": "amount@19",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 8,
+        "noneOrEmpty": 966,
+        "intMin": 1,
+        "intMax": 1000000
+      }
+    },
+    {
+      "index": 20,
+      "name": "item_id@20",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 7,
+        "noneOrEmpty": 967,
+        "intMin": 9,
+        "intMax": 12002
+      }
+    },
+    {
+      "index": 21,
+      "name": "character_id@21",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 973
+      }
+    },
+    {
+      "index": 23,
+      "name": "amount@23",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 6,
+        "noneOrEmpty": 968,
+        "intMin": 50,
+        "intMax": 30000
+      }
+    },
+    {
+      "index": 24,
+      "name": "item_id@24",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 5,
+        "noneOrEmpty": 969,
+        "intMin": 13,
+        "intMax": 16
+      }
+    },
+    {
+      "index": 25,
+      "name": "character_id@25",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 973
+      }
+    },
+    {
+      "index": 27,
+      "name": "amount@27",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 6,
+        "noneOrEmpty": 968,
+        "intMin": 50,
+        "intMax": 30000
+      }
+    },
+    {
+      "index": 28,
+      "name": "item_id@28",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 5,
+        "noneOrEmpty": 969,
+        "intMin": 46,
+        "intMax": 49
+      }
+    },
+    {
+      "index": 29,
+      "name": "character_id@29",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 973
+      }
+    },
+    {
+      "index": 31,
+      "name": "amount@31",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 6,
+        "noneOrEmpty": 968,
+        "intMin": 1,
+        "intMax": 500
+      }
+    },
+    {
+      "index": 32,
+      "name": "item_id@32",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 6,
+        "noneOrEmpty": 968,
+        "intMin": 42,
+        "intMax": 10003
+      }
+    },
+    {
+      "index": 33,
+      "name": "character_id@33",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 973
+      }
     }
   ]
 }

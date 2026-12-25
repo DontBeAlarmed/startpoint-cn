@@ -79,6 +79,193 @@
       "as3Type": "FeatureGuideDialogFrequencyKind",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 11,
+      "name": "news_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "news_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 12,
+      "name": "comic_kind",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "comic_kind"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 13,
+      "name": "multi_pickup_event_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "multi_pickup_event_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 14,
+      "name": "collect_item_event_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "collect_item_event_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 15,
+      "name": "gacha_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "gacha_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 16,
+      "name": "event",
+      "as3Type": "EventIdKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "event"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 18,
+      "name": "special_exchange_campaign_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "special_exchange_campaign_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 19,
+      "name": "treasure_vault_exchange_campaign_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "treasure_vault_exchange_campaign_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 20,
+      "name": "start_dash_exchange_campaign_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "start_dash_exchange_campaign_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 21,
+      "name": "character_election_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_election_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 22,
+      "name": "feature_banner_dialog_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "feature_banner_dialog_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 23,
+      "name": "active_mission_event_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "active_mission_event_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 24,
+      "name": "multi_special_exchange_campaign_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "multi_special_exchange_campaign_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 25,
+      "name": "player_history_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "player_history_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 26,
+      "name": "payment_page_id",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "payment_page_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 27,
+      "name": "main_quest_id",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "main_quest_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 28,
+      "name": "stars_gacha_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "stars_gacha_id"
+      ],
+      "status": "client-only"
     }
   ]
 }

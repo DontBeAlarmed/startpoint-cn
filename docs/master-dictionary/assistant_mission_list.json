@@ -68,6 +68,50 @@
       "as3Type": "String",
       "parseRule": "string",
       "status": "client-only"
+    },
+    {
+      "index": 1,
+      "name": "int_id",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "int_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 2,
+      "name": "box_gacha_box_id",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "box_gacha_box_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 3,
+      "name": "box_gacha_reward_id",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "box_gacha_reward_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 4,
+      "name": "quest_id",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "quest_id"
+      ],
+      "status": "client-only"
     }
   ]
 }

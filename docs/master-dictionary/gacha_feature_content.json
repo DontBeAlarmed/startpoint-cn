@@ -43,6 +43,102 @@
         "distinctCount": 65,
         "noneOrEmpty": 1923
       }
+    },
+    {
+      "index": 1,
+      "name": "image",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "image"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 65,
+        "noneOrEmpty": 1923
+      }
+    },
+    {
+      "index": 2,
+      "name": "movie",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "movie"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 517,
+        "noneOrEmpty": 924
+      }
+    },
+    {
+      "index": 3,
+      "name": "skill_preview_source",
+      "as3Type": "GachaSkillPreviewSourceKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "skill_preview_source"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 3,
+        "noneOrEmpty": 1153,
+        "intMin": 0,
+        "intMax": 1
+      }
+    },
+    {
+      "index": 5,
+      "name": "character_id@5",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 335,
+        "noneOrEmpty": 1153,
+        "intMin": 111003,
+        "intMax": 361015
+      }
+    },
+    {
+      "index": 7,
+      "name": "character_id@7",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 336,
+        "noneOrEmpty": 310,
+        "intMin": 111002,
+        "intMax": 361015
+      }
+    },
+    {
+      "index": 8,
+      "name": "link",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "link"
+      ],
+      "status": "always-empty",
+      "sample": {
+        "distinctCount": 1,
+        "noneOrEmpty": 2000
+      }
     }
   ]
 }

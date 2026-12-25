@@ -60,6 +60,116 @@
       "as3Type": "int",
       "parseRule": "int",
       "status": "client-only"
+    },
+    {
+      "index": 3,
+      "name": "amount@3",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 4,
+      "name": "item_id@4",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 5,
+      "name": "character_id@5",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 6,
+      "name": "equipment_id@6",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 7,
+      "name": "degree_id@7",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 9,
+      "name": "amount@9",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 10,
+      "name": "item_id@10",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 11,
+      "name": "character_id@11",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 12,
+      "name": "equipment_id@12",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "equipment_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 13,
+      "name": "degree_id@13",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "degree_id"
+      ],
+      "status": "client-only"
     }
   ]
 }

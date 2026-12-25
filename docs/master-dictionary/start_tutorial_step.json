@@ -37,6 +37,61 @@
       "as3Type": "StartTutorialStepKind",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 1,
+      "name": "quest_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "quest_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 2,
+      "name": "free_vmoney_num",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "free_vmoney_num"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 3,
+      "name": "character_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "character_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 4,
+      "name": "item_id",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 5,
+      "name": "item_num",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_num"
+      ],
+      "status": "client-only"
     }
   ]
 }

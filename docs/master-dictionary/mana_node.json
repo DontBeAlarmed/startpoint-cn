@@ -43,6 +43,61 @@
       "as3Type": "ManaNodeKind",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 2,
+      "name": "required_item_ids",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "required_item_ids"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 3,
+      "name": "required_item_counts",
+      "as3Type": "Array",
+      "parseRule": "array",
+      "binding": "structure-literal",
+      "paths": [
+        "required_item_counts"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 4,
+      "name": "required_mana",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "required_mana"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 5,
+      "name": "effect",
+      "as3Type": "AbilityEffectKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "effect"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 6,
+      "name": "effect.skill_slot_index",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "effect.skill_slot_index"
+      ],
+      "status": "client-only"
     }
   ]
 }

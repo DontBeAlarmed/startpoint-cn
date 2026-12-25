@@ -108,6 +108,39 @@
       "as3Type": "int",
       "parseRule": "int",
       "status": "client-only"
+    },
+    {
+      "index": 3,
+      "name": "orb_full_size_image",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "orb_full_size_image"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 4,
+      "name": "orb_thumbnail_image",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "orb_thumbnail_image"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 5,
+      "name": "orb_flavor_text",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "orb_flavor_text"
+      ],
+      "status": "client-only"
     }
   ]
 }

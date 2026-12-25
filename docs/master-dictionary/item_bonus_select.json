@@ -75,6 +75,138 @@
       "as3Type": "ItemBonusSelectKind",
       "parseRule": "composite",
       "status": "client-only"
+    },
+    {
+      "index": 2,
+      "name": "amount@2",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 3,
+      "name": "item_id@3",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 5,
+      "name": "amount@5",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 6,
+      "name": "item_id@6",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 8,
+      "name": "amount@8",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 9,
+      "name": "item_id@9",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 11,
+      "name": "amount@11",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 12,
+      "name": "item_id@12",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 14,
+      "name": "amount@14",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 15,
+      "name": "item_id@15",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 17,
+      "name": "amount@17",
+      "as3Type": "Object",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "amount"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 18,
+      "name": "item_id@18",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "item_id"
+      ],
+      "status": "client-only"
     }
   ]
 }

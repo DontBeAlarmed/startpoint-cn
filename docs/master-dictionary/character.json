@@ -225,6 +225,94 @@
       "as3Type": "Option",
       "parseRule": "option-int",
       "status": "client-only"
+    },
+    {
+      "index": 10,
+      "name": "condition",
+      "as3Type": "ConditionMasterKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "condition"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 11,
+      "name": "condition.unique_condition_id",
+      "as3Type": "int",
+      "parseRule": "int",
+      "binding": "structure-literal",
+      "paths": [
+        "condition.unique_condition_id"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 12,
+      "name": "multiballs",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "multiballs"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 13,
+      "name": "threshold",
+      "as3Type": "Number",
+      "parseRule": "float",
+      "binding": "structure-literal",
+      "paths": [
+        "threshold"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 15,
+      "name": "no_voice",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "no_voice"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 16,
+      "name": "no_ready_voice",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "no_ready_voice"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 34,
+      "name": "kind",
+      "as3Type": "CharacterManaNodeAutoKind",
+      "parseRule": "composite",
+      "binding": "structure-literal",
+      "paths": [
+        "kind"
+      ],
+      "status": "client-only"
+    },
+    {
+      "index": 35,
+      "name": "has_board2",
+      "as3Type": "Boolean",
+      "parseRule": "bool",
+      "binding": "structure-literal",
+      "paths": [
+        "has_board2"
+      ],
+      "status": "client-only"
     }
   ]
 }

@@ -71,6 +71,38 @@
         "intMin": 0,
         "intMax": 5
       }
+    },
+    {
+      "index": 1,
+      "name": "element",
+      "as3Type": "Option",
+      "parseRule": "option-int",
+      "binding": "structure-literal",
+      "paths": [
+        "element"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 8,
+        "noneOrEmpty": 75,
+        "intMin": 0,
+        "intMax": 5
+      }
+    },
+    {
+      "index": 2,
+      "name": "path",
+      "as3Type": "String",
+      "parseRule": "string",
+      "binding": "structure-literal",
+      "paths": [
+        "path"
+      ],
+      "status": "client-only",
+      "sample": {
+        "distinctCount": 69,
+        "noneOrEmpty": 71
+      }
     }
   ]
 }
