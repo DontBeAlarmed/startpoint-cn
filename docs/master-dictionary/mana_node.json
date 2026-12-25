@@ -42,7 +42,7 @@
       "name": "kind",
       "as3Type": "ManaNodeKind",
       "parseRule": "composite",
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 2,
@@ -53,7 +53,7 @@
       "paths": [
         "required_item_ids"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 3,
@@ -64,7 +64,7 @@
       "paths": [
         "required_item_counts"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 4,
@@ -75,7 +75,7 @@
       "paths": [
         "required_mana"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 5,
@@ -86,7 +86,7 @@
       "paths": [
         "effect"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 6,
@@ -97,7 +97,7 @@
       "paths": [
         "effect.skill_slot_index"
       ],
-      "status": "client-only"
+      "status": "server-used"
     }
   ]
 }

@@ -663,7 +663,7 @@
       "name": "battle_reward_group_id",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 50,
         "noneOrEmpty": 0,

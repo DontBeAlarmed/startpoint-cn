@@ -36,7 +36,7 @@
       "name": "lottery",
       "as3Type": "QuestRewardLotteryKind",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 936,
@@ -64,7 +64,7 @@
       "paths": [
         "common_kind"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 936,
@@ -81,7 +81,7 @@
       "paths": [
         "common_weight"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 62,
         "noneOrEmpty": 936,
@@ -98,7 +98,7 @@
       "paths": [
         "rare_group_string_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 688,
         "noneOrEmpty": 1064,
@@ -115,7 +115,7 @@
       "paths": [
         "rare_drop_probability"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 34,
         "noneOrEmpty": 1064,

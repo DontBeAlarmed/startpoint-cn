@@ -684,7 +684,7 @@
       "paths": [
         "battle_reward_group_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 60,
         "noneOrEmpty": 0,
@@ -900,7 +900,7 @@
       "paths": [
         "battle_reward_rp"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 9,
         "noneOrEmpty": 0,
@@ -917,7 +917,7 @@
       "paths": [
         "battle_reward_exp"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 9,
         "noneOrEmpty": 0,
@@ -934,7 +934,7 @@
       "paths": [
         "battle_reward_mana"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 1,
         "noneOrEmpty": 0,
@@ -951,7 +951,7 @@
       "paths": [
         "battle_reward_pool_exp"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 9,
         "noneOrEmpty": 0,

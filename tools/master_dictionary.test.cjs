@@ -48,38 +48,17 @@ function aliasTargets(aliased) {
 // 键集合与路径的收集在生成器里（indexBundle），与字典状态标记共用同一实现
 const { indexBundle } = require("./master-dictionary/generate.cjs")
 
-test("completeness audit: high-value tables' server-carried fields are all inventoried", () => {
+test("completeness audit: every bundled master table's server-carried fields are inventoried", () => {
+    // 审计对象 = 清单内每一张在仓库里有内置资产的表（新增内置资产自动纳入），外加几张
+    // 不在清单内但有字典的表。逐表名单曾按批次手工维护，到 75 张为止；生成器补上结构
+    // 字面量列后剩下的表也能登记，名单改为按资产存在与否得出。
     const audited = [
-        "boss_battle_quest", "config", "mission_regular", "mission_daily", "mission_event",
-        "main_quest", "ex_quest", "character_quest", "raid_event_quest", "item",
-        "gacha", "mail",
-        // 关卡类第二批：客户端 Values 类以具名字段承载战斗列的表。其余关卡表的
-        // 战斗列在客户端是结构字面量绑定（生成器尚未收割），字典里没有对应列，
-        // 待生成器补齐后再登记。
-        "world_story_event_boss_battle_quest", "solo_time_attack_event_quest",
-        "daily_exp_mana_event_quest", "daily_week_event_quest", "carnival_event_quest",
-        "rush_event_quest", "score_attack_event_quest",
-        // 第三批：其余不受该缺口影响的内置资产表（别名逐键按 Values 构造器原文
-        // 核对列号；只带行键的表一并列出，新增携带字段时审计会报出来）
-        "ability", "ability_soul", "bond_token_exchange", "boss_coin_shop", "box_gacha",
-        "box_reward", "carnival_event_total_score_reward", "character", "character_election",
-        "character_level", "clear_reward", "encyclopedia",
-        "equipment_gacha_movie_probability", "event_item_shop", "ex_ability", "ex_boost",
-        "ex_status", "general_shop", "growth_fund", "hard_multi_event", "leader_ability",
-        "level_required_mana_node", "mana_board2_open_condition", "mana_board",
-        "mana_node_awake", "mana_shop", "pass_card_event", "pass_card_reward",
-        "periodic_reward", "periodic_reward_point", "player_history",
-        "player_history_card_background", "player_history_challenge_single_boss",
-        "player_history_topic", "raid_event", "raid_event_overall_reward",
-        "ranking_event_ranking_reward", "rare_score_reward", "reward_campaign",
-        "reward_element_map", "rush_event_quest_folder", "rush_event_ranking_reward",
-        "score_attack_border_reward", "shop_cost_item_schedule",
-        "solo_time_attack_clear_time_reward", "special_exchange_campaign",
-        "special_exchange_campaign_character", "special_exchange_campaign_equipment",
-        "special_pack_shop", "stamina_campaign", "star_crumb_exchange",
-        "star_crumb_exchange_cost", "star_grain_shop", "stars_gacha_campaign",
-        "story_join_character", "treasure_shop",
-    ]
+        ...["config", "mail", "mission_regular", "mission_daily", "mission_event"],
+        ...inventory.entries
+            .map(entry => entry.tableName)
+            .filter(tableName => fs.existsSync(path.join(projectRoot, "assets", `${tableName}.json`))),
+    ].sort()
+    assert.ok(audited.length >= 80, `审计对象数量异常（${audited.length}）`)
     for (const serverTable of audited) {
         const bundlePath = path.join(projectRoot, "assets", `${serverTable}.json`)
         if (!fs.existsSync(bundlePath)) continue

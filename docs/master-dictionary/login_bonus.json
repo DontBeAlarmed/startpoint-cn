@@ -91,7 +91,7 @@
       "name": "last_login_time_condition_for_comeback",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 946,
@@ -165,7 +165,7 @@
       "name": "comeback_bonus_group_id",
       "as3Type": "Option",
       "parseRule": "option-string",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 965
@@ -189,7 +189,7 @@
       "name": "bonus_group_type",
       "as3Type": "int",
       "parseRule": "int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 7,
         "noneOrEmpty": 0,
@@ -202,7 +202,7 @@
       "name": "bonus7_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 61,
         "noneOrEmpty": 835
@@ -213,7 +213,7 @@
       "name": "bonus6_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 968,
@@ -226,7 +226,7 @@
       "name": "bonus5_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 968,
@@ -239,7 +239,7 @@
       "name": "bonus4_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 968,
@@ -252,7 +252,7 @@
       "name": "bonus3_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 3,
         "noneOrEmpty": 966,
@@ -265,7 +265,7 @@
       "name": "bonus2_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 961,
@@ -278,7 +278,7 @@
       "name": "bonus1_kind",
       "as3Type": "Option",
       "parseRule": "composite",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 4,
         "noneOrEmpty": 958,
@@ -345,7 +345,7 @@
       "paths": [
         "amount"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 17,
         "noneOrEmpty": 0,
@@ -362,7 +362,7 @@
       "paths": [
         "item_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 16,
         "noneOrEmpty": 903,
@@ -379,7 +379,7 @@
       "paths": [
         "character_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 2,
         "noneOrEmpty": 972,
@@ -396,7 +396,7 @@
       "paths": [
         "amount"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 10,
         "noneOrEmpty": 958,
@@ -413,7 +413,7 @@
       "paths": [
         "item_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 11,
         "noneOrEmpty": 962,
@@ -445,7 +445,7 @@
       "paths": [
         "amount"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 10,
         "noneOrEmpty": 961,
@@ -462,7 +462,7 @@
       "paths": [
         "item_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 9,
         "noneOrEmpty": 965,
@@ -494,7 +494,7 @@
       "paths": [
         "amount"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 8,
         "noneOrEmpty": 966,
@@ -511,7 +511,7 @@
       "paths": [
         "item_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 7,
         "noneOrEmpty": 967,
@@ -543,7 +543,7 @@
       "paths": [
         "amount"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 968,
@@ -560,7 +560,7 @@
       "paths": [
         "item_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 5,
         "noneOrEmpty": 969,
@@ -592,7 +592,7 @@
       "paths": [
         "amount"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 968,
@@ -609,7 +609,7 @@
       "paths": [
         "item_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 5,
         "noneOrEmpty": 969,
@@ -641,7 +641,7 @@
       "paths": [
         "amount"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 968,
@@ -658,7 +658,7 @@
       "paths": [
         "item_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 6,
         "noneOrEmpty": 968,

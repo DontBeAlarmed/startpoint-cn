@@ -14,6 +14,11 @@
 
 本基座把客户端**权威列字典**（`wf-cn-client-as3-20261014/scripts/pinball/master/generated/*Values.as`——每表一个，字段声明序=列序，构造器逐列写出解析表达式）全量收割为服务端可查的 JSON 字典，配守卫测试防回归。
 
+字典里的列有两个来源：
+
+- **具名字段**：Values 类的 `public var` 声明，列在字典里按声明序排列；
+- **结构字面量列**（列上标 `binding: structure-literal`，并列出全部路径 `paths`）：客户端的动态记录与枚举载荷写成 `"键名": XxxValues.parseAtN(param1)`，由静态函数 `parseAtN` 逐列解析。构造器里的键是行级列，名字即键名（`battle_rank_b_time`）；静态函数里的键是所在列的子列，名字为 `父路径.键名`（`battle_enemy_condition_1.strength`）；同一键名绑到多个列号时追加 `@列号`（`amount@8`、`amount@14`）。这类列的名字与列号都是客户端原文，不经推断。
+
 ## 2. 产出物
 
 | 产物 | 位置 |
@@ -34,11 +39,9 @@
 - `unknown-semantics`：超出客户端读取上界（param1 最大索引）的尾巴列——客户端也不解析
 - `unparsed-fragment`：Values 构造器存在反编译未还原片段，如实标记不猜
 
-bundle 键名分类标记（`bundle-key-aliases.json`）：`__server-derived__`（服务端计算字段，如 availableFromMs）、`__cross-table__`（登记时认定客户端权威列在伴随表）、`__server-only__`（服务端自用键：客户端表里没有对应列，如 support_url，以及关卡统一结构里服务端恒置 0 的 bRankTime 等 rank time 键）。
+bundle 键名分类标记（`bundle-key-aliases.json`）：`__server-derived__`（服务端计算字段，如 availableFromMs、由若干列拼成的容器键 `rewards`）、`__server-only__`（服务端自带、不读客户端列的键：如 support_url；客户端表里没有对应列、服务端为统一结构恒置 0 的键，如塔楼关卡的 rank time；以及 practice_quest 这种手工维护的静态内置资产）、`__cross-table__`（值取自别的表，现只有 character_election 的 keywordIds——取自 encyclopedia 的行键）。
 
-别名的键可以是裸键名，也可以是键路径（`rewards[].id`、`userCost.amount`；数组段记作 `[]`，行主键段不记），路径别名优先于裸键名——`rewards[].id` 与 `costs[].id` 是不同的列族。别名的目标可以是单个列名、列名数组（服务端把 N 个同构槽位归一化成数组键时，如 `rewards[].kind` ↔ `reward1_kind … reward6_kind`），或上列三个分类标记。行主键（纯数字，或数字用下划线拼成的复合键）与顶层的 `id`/`player_id`/`version`/`_comment` 不审计；嵌套在奖励条目里的 `id` 是携带字段，照常审计。
-
-`__cross-table__` 现存于 main_quest、ex_quest、character_quest、raid_event_quest 的战斗族键上。这批登记不实：它们的权威列就在本表 Values 类里，只是以结构字面量绑定（见第 6 节），当时字典没收割到。生成器补齐后应改为按列名登记。
+别名的键可以是裸键名，也可以是键路径（`rewards[].id`、`userCost.amount`；数组段记作 `[]`，行主键段不记），路径别名优先于裸键名——`rewards[].id` 与 `costs[].id` 是不同的列族。别名的目标可以是单个列名、列名数组（服务端把 N 个同构槽位归一化成数组键时，如 `rewards[].kind` ↔ `reward1_kind … reward6_kind`），或上列三个分类标记；带 `@列号` 的列名照常可作目标。登记别名的证据是列号相等：服务端转换器读的列号，等于客户端 Values 构造器里读同一列号的那个键或具名字段。行主键（纯数字，或数字用下划线拼成的复合键）与顶层的 `id`/`player_id`/`version`/`_comment` 不审计；嵌套在奖励条目里的 `id` 是携带字段，照常审计。
 
 ## 4. 激活工作流（遇到新内容需求时）
 
@@ -69,8 +72,6 @@ apk/com.leiting.wf.apk
 - wf-assets-cn 视图版本 1.4.54；内容版本升级后重跑生成器即可刷新抽样与 always-empty 判定；
 - 补全版源码存在少量 §§ 未还原片段，涉及表标 `unparsed-fragment`；
 - 生成器输入按相对路径定位（`../wf-cn-client-as3-20261014`、`../wf-assets-cn/orderedmap`），只有主检出布局下可得：CI 与 `.worktrees/` 下幂等守卫显式跳过，重跑字典与该守卫须在主检出布局执行；
-- 完备性审计覆盖 75 张表名，其中 73 张在仓库里有内置资产——清单内 83 张表覆盖 70 张，另有 3 张不在清单内的任务表（mission_regular、mission_daily、mission_event）；44 张登记了键名别名，其余只带行键或键名与字典列一一对应。未纳入的 13 张都受本节末尾的生成器缺口影响：advent_event_quest、challenge_dungeon_event_quest、expert_single_event_quest、hard_multi_event_quest、practice_quest、ranking_event_single_quest、story_event_single_quest、tower_dungeon_event_quest、world_story_event_quest、score_reward、login_bonus、mana_node、equipment_enhancement_shop。
-- 完备性审计的对象是仓库内提交的 `assets/*.json` 快照；部署时由 content sync 按现行转换器重新生成。快照可能落后于转换器——`treasure_shop.json` 是 2026-07 的产物，比现行输出多一个 `userCost.id`（代价货币的道具 id，属 price 列族，已照此登记）。
-- **生成器有两处已知缺陷，引用字典列号前以 Values 构造器原文为准：**
-  1. 只收割 `public var` 具名字段。89 张表的 Values 类把一部分列绑在结构字面量与静态 `parseAtN` 上（如 `NormalQuestKind.Battle({"battle_rank_b_time": MainQuestValues.parseAt84(param1), …})`），这些列共 1435 列不在字典中——main_quest 126 列只收录 32 列，`battle_*` 族全部缺席；item 缺 7 列、gacha 缺 17 列。其余关卡表（world_story_event_quest、advent_event_quest、challenge_dungeon_event_quest、story_event_single_quest、expert_single_event_quest、hard_multi_event_quest、ranking_event_single_quest、tower_dungeon_event_quest 等）因此暂不能纳入完备性审计，清单见上一条。
-  2. 具名字段经局部变量间接绑定时，列号按"字段赋值之前最近一次 `_locN_ … param1[N]`"推断，局部变量被复用时会错配。例：world_story_event_boss_battle_quest 的 battle_enemy_condition_3/4/5 记为 80/82/84，实际是 78/80/82；solo_time_attack_event_quest 的 start_time/end_time 记为 7/8，实际是 6/7。166 张表存在多列绑定同一列号的情况（一部分是枚举判别列的合法共用，一部分是错配）。键名别名按**列名**登记，不受列号错配影响。
+- 完备性审计覆盖清单内全部 83 张有内置资产的表——审计对象按"仓库里有没有 `assets/<表>.json`"得出，新增内置资产自动纳入；另含不在清单内的 config、mail 与三张任务表（mission_regular、mission_daily、mission_event）。其中 57 张登记了键名别名，其余只带行键或键名与字典列一一对应。
+- 完备性审计的对象是仓库内提交的 `assets/*.json` 快照；部署时由 content sync 按现行转换器重新生成。快照可能落后于转换器——`treasure_shop.json` 是 2026-07 的产物，比现行输出多一个 `userCost.id`（代价货币的道具 id，属 price 列族，已照此登记）。`practice_quest.json` 不是内容转换器的产物——仓库里没有生成它的代码，它是 2026-06-12 随提交直接加入的静态表（98 行、15 种取值模板），各键都不读客户端列，别名按 `__server-only__` 登记。
+- **生成器有一处已知缺陷——具名字段的列号靠推断，会错配；结构字面量列的列号是客户端原文，可直接引用。** 具名字段经局部变量间接绑定时，列号按"字段赋值之前最近一次 `_locN_ … param1[N]`"推断，找不到时退到"赋值块里最小的列号"，两种情形都会错：前者在局部变量被复用时出错（world_story_event_boss_battle_quest 的 battle_enemy_condition_3/4/5 记为 80/82/84，实际是 78/80/82；solo_time_attack_event_quest 的 start_time/end_time 记为 7/8，实际是 6/7），后者把构造器后段的一组字段一并归到字面量区里最小的那个列号（ability 的 trigger 与 awake_kind 都记在 4 列，而 4 列是 `level`；boss_battle_quest 的 is_both_boss、both_boss_hidden、battle_assist_character(_2) 都记在 56 列，而 56 列是 `item_ids`）。补收割字面量列后错配的规模可见：89 个类里都有具名字段落在某个字面量列的列号上，共 200 个；166 张表有多个具名字段共用同一列号（其中一部分是枚举判别列的合法共用）。键名别名按**列名**登记，不受列号错配影响。

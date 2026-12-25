@@ -159,7 +159,7 @@
       "paths": [
         "cost_item1"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 16,
@@ -170,7 +170,7 @@
       "paths": [
         "cost_item2"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 18,
@@ -181,7 +181,7 @@
       "paths": [
         "cost_item3"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 20,
@@ -192,7 +192,7 @@
       "paths": [
         "cost_item4"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 22,
@@ -203,7 +203,7 @@
       "paths": [
         "start_time"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 23,
@@ -214,7 +214,7 @@
       "paths": [
         "end_time"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 24,
@@ -236,7 +236,7 @@
       "paths": [
         "buy_max_count"
       ],
-      "status": "client-only"
+      "status": "server-used"
     },
     {
       "index": 26,

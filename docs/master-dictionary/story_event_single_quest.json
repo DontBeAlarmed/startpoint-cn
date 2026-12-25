@@ -406,7 +406,7 @@
       "name": "first_time_clear_reward_id",
       "as3Type": "Option",
       "parseRule": "option-int",
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 29,
         "noneOrEmpty": 5,
@@ -693,7 +693,7 @@
       "paths": [
         "battle_score_reward_group_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 70,
         "noneOrEmpty": 25,
@@ -710,7 +710,7 @@
       "paths": [
         "battle_rank_ss_reward_id"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 21,
         "noneOrEmpty": 90,
@@ -727,7 +727,7 @@
       "paths": [
         "battle_recommended_element"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 7,
         "noneOrEmpty": 25,
@@ -909,7 +909,7 @@
       "paths": [
         "battle_rank_b_time"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 16,
         "noneOrEmpty": 25,
@@ -926,7 +926,7 @@
       "paths": [
         "battle_rank_a_time"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 16,
         "noneOrEmpty": 25,
@@ -943,7 +943,7 @@
       "paths": [
         "battle_rank_s_time"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 15,
         "noneOrEmpty": 25,
@@ -960,7 +960,7 @@
       "paths": [
         "battle_rank_ss_time"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 14,
         "noneOrEmpty": 25,
@@ -1062,7 +1062,7 @@
       "paths": [
         "battle_reward_rp"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 22,
         "noneOrEmpty": 25,
@@ -1079,7 +1079,7 @@
       "paths": [
         "battle_reward_exp"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 27,
         "noneOrEmpty": 25,
@@ -1096,7 +1096,7 @@
       "paths": [
         "battle_reward_mana"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 25,
         "noneOrEmpty": 25,
@@ -1113,7 +1113,7 @@
       "paths": [
         "battle_reward_pool_exp"
       ],
-      "status": "client-only",
+      "status": "server-used",
       "sample": {
         "distinctCount": 26,
         "noneOrEmpty": 25,
